@@ -1,3 +1,8 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
+  "/lets-talk/page": "app/lets-talk/page.js",
+  "/about/page": "app/about/page.js",
+  "/point-of-view/page": "app/point-of-view/page.js",
+  "/advisory/page": "app/advisory/page.js",
   "/page": "app/page.js"
 }

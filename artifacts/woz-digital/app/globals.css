@@ -6,7 +6,8 @@
   --color-sage: #566B68;
   --color-cream: #FAFBF3;
   --color-dark-grey: #333333;
-  --color-mid-grey: #595959;
+  --color-mid-grey: #7D7D7D;
+  --color-accessible-grey: #595959;
 }
 
 @layer base {
