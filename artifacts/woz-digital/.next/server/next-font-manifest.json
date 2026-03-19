@@ -1,18 +1,10 @@
 {
   "app": {
-    "[project]/artifacts/woz-digital/app/about/page": [
-      "static/media/c825fd02acae0153-s.p.1692d83b.woff2",
-      "static/media/e8f2fbee2754df70-s.p.9b7a96b4.woff2"
-    ],
-    "[project]/artifacts/woz-digital/app/lets-talk/page": [
+    "[project]/artifacts/woz-digital/app/advisory/page": [
       "static/media/c825fd02acae0153-s.p.1692d83b.woff2",
       "static/media/e8f2fbee2754df70-s.p.9b7a96b4.woff2"
     ],
     "[project]/artifacts/woz-digital/app/page": [
-      "static/media/c825fd02acae0153-s.p.1692d83b.woff2",
-      "static/media/e8f2fbee2754df70-s.p.9b7a96b4.woff2"
-    ],
-    "[project]/artifacts/woz-digital/app/privacy/page": [
       "static/media/c825fd02acae0153-s.p.1692d83b.woff2",
       "static/media/e8f2fbee2754df70-s.p.9b7a96b4.woff2"
     ]

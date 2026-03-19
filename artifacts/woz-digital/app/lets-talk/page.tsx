@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
 import { GradientNavyToCream } from '@/components/Dividers';
+import FooterCTABand from '@/components/FooterCTABand';
 
 export const metadata: Metadata = {
   title: "Let's Talk",
@@ -32,6 +33,8 @@ export default function LetsTalkPage() {
           <ContactForm />
         </div>
       </section>
+
+      <FooterCTABand />
     </>
   );
 }

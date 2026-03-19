@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { WaveNavyToCream, DiagonalCreamToNavy, ArcNavyToCream } from '@/components/Dividers';
+import FooterCTABand from '@/components/FooterCTABand';
 
 export const metadata: Metadata = {
   title: 'What We Believe',
@@ -266,6 +267,8 @@ export default function PointOfViewPage() {
           </div>
         </div>
       </section>
+
+      <FooterCTABand />
     </>
   );
 }

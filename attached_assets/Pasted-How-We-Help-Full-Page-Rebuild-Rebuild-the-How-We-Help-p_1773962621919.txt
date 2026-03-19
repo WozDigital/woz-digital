@@ -1,0 +1,102 @@
+How We Help — Full Page Rebuild
+Rebuild the "How We Help" page from scratch. The current page has a services grid with 4 cards (Strategic Orientation, Conviction Framework, Retained Advisory, Team Alignment Workshops). Delete all of that. This page is being completely redesigned around the WOZ Approach methodology with a scroll-driven vertical narrative. It should feel like a premium, editorial experience — not a services menu.
+
+Brand Standards (apply globally)
+
+Navy: #001A57
+Slate Blue: #4A6FA5
+Sage: #566B68
+Cream: #FAFBF3
+Headlines: Raleway
+Body: Montserrat
+Design tone: Premium, restrained. Subtle motion. Intelligent, not flashy.
+
+
+Page Flow (top to bottom)
+Section 1: Hero
+Rework the headline. The current "Advisory built for decisions, not deliverables" no longer fits — Advisory has been removed from this page. Replace with something methodology-focused that sets up the WOZ Approach. Directional examples:
+
+"We don't implement AI. We redesign how your organization works with it."
+"From first win to full transformation — a methodology built for how leaders actually move."
+"AI transformation isn't a project. It's a sequence of the right moves at the right time."
+
+The subtext should frame this page as "here's how we work with leaders through three phases of AI adoption" — not a list of services.
+Keep the same visual treatment as the current hero (navy background, white text, wave divider at bottom). Match the hero height/style of the "What We Believe" page.
+
+Section 2: The WOZ Approach — Scroll-Driven Phases
+This is the core of the page and where the design investment should go. Three phases — Warm-Up → Operate → Zoom — presented as a vertical scroll experience with Apple-style interaction (elements that fade/slide in, pin, or layer as the user scrolls).
+Interaction concept: As the user scrolls, each phase takes over the viewport with a subtle transition. The previous phase recedes or compresses as the next one layers in. Each phase should feel like its own moment — not three cards competing for attention. Think of how Apple's product pages reveal features as you scroll through them.
+Color progression as you scroll:
+
+Warm-Up: Slate Blue (#4A6FA5) accent
+Operate: Sage (#566B68) accent
+Zoom: Navy (#001A57) accent
+
+Each phase section includes:
+
+Phase name + number (01, 02, 03) — similar typographic treatment to the "Core Beliefs" cards on the What We Believe page but larger scale
+A one-line philosophy statement (the mindset, not a service description)
+1–2 service cards nested underneath with medium detail
+
+Geometric icon or graphic per phase — abstract, line-style, matching the network-node aesthetic in the site footer. Not stock icons. Each phase should have a distinct but related visual element that reinforces the progression.
+
+Phase 1: Warm-Up
+Philosophy: "Build confidence before scale. The best AI strategies start with people, not platforms."
+Service: AI Workshop / Training
+Half-day or full-day hands-on sessions designed for teams that have tools they aren't using, or leaders who need their people up to speed fast. Includes keynote-style delivery + practical exercises.
+
+Outcomes: Shared AI vocabulary across the team, immediate confidence with tools already available, clear picture of quick wins hiding in plain sight
+
+Service: Executive Briefing
+A focused strategic session for leadership teams. Not a demo day — a decision-framing session that builds alignment before any commitment is made.
+
+Outcomes: Leadership alignment on AI priorities, clear "go/no-go" framework for AI investments, board-ready narrative on your AI position
+
+
+Phase 2: Operate
+Philosophy: "Embed AI into how work actually gets done. This is where speed compounds and costs shrink."
+Service: Discovery + Pilot
+A structured 6-week engagement: assess your highest-leverage opportunities, architect a solution, and prove it works — with measurable results your team can see.
+
+Outcomes: Validated AI use case with real data, internal buy-in built on proof not promises, clear roadmap for what to scale next
+
+Service: AI Asset Factory
+Sprint-based AI builds — automations, agents, custom GPTs, workflows. For organizations past discovery with a backlog of use cases ready to execute.
+
+Outcomes: Production-ready AI assets delivered in focused sprints, measurable impact per build, compounding operational advantage
+
+
+Phase 3: Zoom
+Philosophy: "Connect the dots across the organization. AI becomes part of how the company thinks, not just how individuals work."
+Service: Fractional AI Leadership
+Full embedded Chief AI Officer support — building, governing, and coaching across the organization. For companies serious about sustained transformation, not one-off projects.
+
+Outcomes: AI governance and strategy operating at the executive level, cross-department AI coordination, sustainable capability that outlasts any single engagement
+
+
+Section 3: Closing CTA (Compressed)
+IMPORTANT: Reduce the vertical padding by roughly 50% compared to the current "window for competitive advantage" section. This should feel like a natural close, not a landing page takeover. The page is about methodology and credibility — the CTA should be confident but not aggressive.
+
+Headline: "Every engagement begins with a no-obligation strategy call."
+Subtext: "This is a real conversation, not a sales pitch."
+Button: "Request a Strategy Call" (Slate Blue background, white text — same style as nav button)
+Navy (#001A57) background, same as current but with significantly less vertical space above and below
+
+
+Imagery & Graphics
+
+Use geometric/abstract graphics throughout — network nodes, connection lines, subtle grid patterns. Match the style already in the site footer.
+Line-style icons per service card and per WOZ phase. Keep them simple and consistent.
+No stock photography. No photos of people.
+The scroll transitions between phases can use subtle parallax, opacity shifts, or scale changes on the geometric elements to reinforce the sense of progression.
+
+
+What to Remove
+
+Delete the 4-card services grid (Strategic Orientation, Conviction Framework, Retained Advisory, Team Alignment Workshops) entirely
+Delete the "Every engagement begins with a no-obligation strategy call" mid-page CTA that currently sits between the cards and the bottom section (the compressed version at the bottom replaces it)
+The bottom CTA section stays but gets compressed as described above
+
+
+Reference
+For visual tone and consistency, match the design language of the "What We Believe" page — same wave dividers, same typography hierarchy, same card styling where cards are used. The scroll interaction on this page should be the most dynamic element on the entire site, but still restrained and premium. Think Apple product pages, not SaaS landing pages.

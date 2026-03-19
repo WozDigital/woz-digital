@@ -3,7 +3,6 @@ import { Raleway, Montserrat } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import FooterCTABand from '@/components/FooterCTABand';
 import ScrollRevealProvider from '@/components/ScrollRevealProvider';
 
 const raleway = Raleway({
@@ -54,7 +53,6 @@ export default function RootLayout({
         <ScrollRevealProvider>
           <main>{children}</main>
         </ScrollRevealProvider>
-        <FooterCTABand />
         <Footer />
       </body>
     </html>

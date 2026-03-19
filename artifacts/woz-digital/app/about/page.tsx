@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArcNavyToCream } from '@/components/Dividers';
+import FooterCTABand from '@/components/FooterCTABand';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -112,6 +113,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <FooterCTABand />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GradientNavyToCream } from '@/components/Dividers';
 import Link from 'next/link';
+import FooterCTABand from '@/components/FooterCTABand';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -33,6 +34,8 @@ export default function TermsPage() {
           </p>
         </div>
       </section>
+
+      <FooterCTABand />
     </>
   );
 }

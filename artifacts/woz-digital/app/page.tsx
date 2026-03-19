@@ -6,6 +6,7 @@ import {
   DiagonalCreamToNavy,
   ArcNavyToCream,
 } from '@/components/Dividers';
+import FooterCTABand from '@/components/FooterCTABand';
 
 export const metadata: Metadata = {
   title: 'Woz Digital — AI Strategy & Executive Advisory',
@@ -191,6 +192,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FooterCTABand />
     </>
   );
 }
