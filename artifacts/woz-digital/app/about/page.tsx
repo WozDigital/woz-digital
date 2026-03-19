@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArcNavyToCream } from '@/components/Dividers';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -24,10 +25,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div
-        className="h-32"
-        style={{ background: 'linear-gradient(to bottom, #001A57, #FAFBF3)' }}
-      />
+      <ArcNavyToCream />
 
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
         <div className="max-w-7xl mx-auto">

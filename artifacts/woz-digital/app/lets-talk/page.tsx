@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
+import { GradientNavyToCream } from '@/components/Dividers';
 
 export const metadata: Metadata = {
   title: "Let's Talk",
@@ -24,10 +25,7 @@ export default function LetsTalkPage() {
         </div>
       </section>
 
-      <div
-        className="h-32"
-        style={{ background: 'linear-gradient(to bottom, #001A57, #FAFBF3)' }}
-      />
+      <GradientNavyToCream />
 
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
         <div className="max-w-2xl mx-auto">

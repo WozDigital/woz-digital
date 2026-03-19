@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import {
+  WaveNavyToCream,
+  DiagonalCreamToNavy,
+  ArcNavyToCream,
+} from '@/components/Dividers';
 
 export const metadata: Metadata = {
   title: 'Woz Digital — AI Strategy & Executive Advisory',
@@ -11,8 +16,6 @@ export const metadata: Metadata = {
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=80&auto=format&fit=crop';
 
-const NAVY_TO_CREAM = 'linear-gradient(to bottom, #001A57, #FAFBF3)';
-const CREAM_TO_NAVY = 'linear-gradient(to bottom, #FAFBF3, #001A57)';
 
 const stats = [
   { value: '26/day', label: 'Researched leads generated automatically' },
@@ -89,7 +92,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="h-32" style={{ background: NAVY_TO_CREAM }} />
+      <WaveNavyToCream />
 
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto">
@@ -118,7 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="h-32" style={{ background: CREAM_TO_NAVY }} />
+      <DiagonalCreamToNavy />
 
       <section className="bg-[#001A57] py-16 lg:py-20 px-6">
         <div className="max-w-7xl mx-auto">
@@ -137,7 +140,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="h-32" style={{ background: NAVY_TO_CREAM }} />
+      <ArcNavyToCream />
 
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto text-center">

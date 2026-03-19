@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { DiagonalNavyToCream } from '@/components/Dividers';
 
 export const metadata: Metadata = {
   title: 'Executive Advisory',
@@ -77,10 +78,7 @@ export default function AdvisoryPage() {
         </div>
       </section>
 
-      <div
-        className="h-32"
-        style={{ background: 'linear-gradient(to bottom, #001A57, #FAFBF3)' }}
-      />
+      <DiagonalNavyToCream />
 
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
         <div className="max-w-7xl mx-auto">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { GradientNavyToCream } from '@/components/Dividers';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -19,11 +20,7 @@ export default function PrivacyPage() {
           </h1>
         </div>
       </section>
-
-      <div
-        className="h-32"
-        style={{ background: 'linear-gradient(to bottom, #001A57, #FAFBF3)' }}
-      />
+      <GradientNavyToCream />
 
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
         <div className="max-w-3xl mx-auto">
