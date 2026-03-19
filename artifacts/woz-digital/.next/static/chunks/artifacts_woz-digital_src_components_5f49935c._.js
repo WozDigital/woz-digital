@@ -28,11 +28,11 @@ const navLinks = [
     },
     {
         href: '/point-of-view',
-        label: 'Point of View'
+        label: 'What We Believe'
     },
     {
         href: '/advisory',
-        label: 'Executive Advisory'
+        label: 'How We Help'
     },
     {
         href: '/about',
