@@ -1,12 +1,29 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { WaveNavyToCream } from '@/components/Dividers';
+import { WaveNavyToCream, DiagonalCreamToNavy, ArcNavyToCream } from '@/components/Dividers';
 
 export const metadata: Metadata = {
-  title: 'Point of View',
+  title: 'What We Believe',
   description:
-    'Woz Digital\'s perspective on AI strategy, executive decision-making, and the forces reshaping industries.',
+    "Woz Digital's perspective on AI strategy, executive decision-making, and the forces reshaping industries.",
 };
+
+const pillars = [
+  {
+    number: '01',
+    title: 'Human-First AI',
+    body: "AI should amplify what makes your people valuable, not replace it. We teach, not replace. We build capability, not dependency. The leaders who understand this will build teams that outlast every technology cycle.",
+  },
+  {
+    number: '02',
+    title: 'Operational Intelligence',
+    body: "The real ROI of AI isn't automation — it's better decisions, faster. When AI is embedded in how work actually happens, everything compounds. Speed improves. Costs shrink. And your best people stop drowning in noise.",
+  },
+  {
+    number: '03',
+    title: 'Prove It First',
+    body: 'Start with singles, not grand slams. Build small, measure real results, then scale what works. The organizations that win with AI aren\'t the ones with the biggest pilots — they\'re the ones with the clearest proof.',
+  },
+];
 
 const articles = [
   {
@@ -14,14 +31,14 @@ const articles = [
     date: 'March 2026',
     title: 'Why Your AI Roadmap Is a Fiction',
     excerpt:
-      'Most AI roadmaps are written to manage optics, not to drive decisions. Here\'s what a real strategic orientation looks like.',
+      "Most AI roadmaps are written to manage optics, not to drive decisions. Here's what a real strategic orientation looks like.",
   },
   {
     tag: 'Leadership',
     date: 'February 2026',
-    title: 'The Executive\'s Dilemma: Conviction Without Certainty',
+    title: "The Executive's Dilemma: Conviction Without Certainty",
     excerpt:
-      'The organizations moving fastest on AI aren\'t the ones with more data. They\'re the ones whose leaders learned to act on incomplete information.',
+      "The organizations moving fastest on AI aren't the ones with more data. They're the ones whose leaders learned to act on incomplete information.",
   },
   {
     tag: 'Markets',
@@ -30,36 +47,16 @@ const articles = [
     excerpt:
       'Competitive moats are forming right now, in real time. The executives who act with conviction in the next 18 months will define their industries.',
   },
-  {
-    tag: 'Strategy',
-    date: 'January 2026',
-    title: 'What "AI-Ready" Actually Means for a Senior Leadership Team',
-    excerpt:
-      'It isn\'t about prompt engineering skills or data infrastructure. It\'s about the quality of questions your leadership team is asking.',
-  },
-  {
-    tag: 'Culture',
-    date: 'January 2026',
-    title: 'The Talent Trap: Why Hiring AI Engineers Won\'t Save You',
-    excerpt:
-      'The limiting factor in most enterprise AI initiatives isn\'t technical talent. It\'s executive clarity about what problem is actually being solved.',
-  },
-  {
-    tag: 'Advisory',
-    date: 'December 2025',
-    title: 'Board-Level AI: Making the Case Without the Jargon',
-    excerpt:
-      'How to present AI strategy to a board that\'s simultaneously skeptical and afraid of being left behind.',
-  },
 ];
 
 export default function PointOfViewPage() {
   return (
     <>
+      {/* ── 1. Hero ─────────────────────────────────────────── */}
       <section className="bg-[#001A57] pt-36 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-5">
-            Point of View
+            What We Believe
           </p>
           <h1 className="font-[family-name:var(--font-raleway)] font-bold text-4xl lg:text-5xl text-white mb-6 max-w-2xl leading-tight">
             What we actually think about AI.
@@ -73,9 +70,84 @@ export default function PointOfViewPage() {
 
       <WaveNavyToCream />
 
-      <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
+      {/* ── 2. The Thesis ───────────────────────────────────── */}
+      <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
+        <div className="max-w-3xl mx-auto">
+          <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#566B68] mb-6">
+            Our Thesis
+          </p>
+          <div className="space-y-6">
+            <p className="font-[family-name:var(--font-raleway)] text-xl lg:text-2xl text-[#001A57] leading-relaxed font-semibold">
+              The AI shift isn&rsquo;t about adding tools. It&rsquo;s about redesigning how organizations think, decide, and execute.
+            </p>
+            <p className="font-[family-name:var(--font-montserrat)] text-base text-[#333333] leading-relaxed">
+              Most companies are experimenting. Very few are transforming. The gap isn&rsquo;t budget, and it isn&rsquo;t technology — it&rsquo;s leadership. Organizations fail at AI not because they chose the wrong model, but because no one in the room asked the right questions before the contract was signed. Every failed implementation we&rsquo;ve seen had one thing in common: decisions were delegated to people who couldn&rsquo;t afford to say &ldquo;I don&rsquo;t know.&rdquo;
+            </p>
+            <p className="font-[family-name:var(--font-montserrat)] text-base text-[#333333] leading-relaxed">
+              The companies that move now — with intention, not panic — will define the next decade. Not because they moved fastest, but because they moved with conviction. Conviction comes from clarity. Clarity comes from asking better questions than your competitors are willing to ask.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. Three Pillars ────────────────────────────────── */}
+      <section className="bg-[#FAFBF3] pb-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="border-t border-[#001A57]/10 pt-16">
+            <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#566B68] mb-10 text-center">
+              Core Beliefs
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {pillars.map((p) => (
+                <div
+                  key={p.number}
+                  className="bg-white border border-[#001A57]/8 rounded-lg p-8 hover-lift reveal-on-scroll"
+                >
+                  <div className="font-[family-name:var(--font-raleway)] font-bold text-5xl text-[#001A57]/10 mb-4 leading-none">
+                    {p.number}
+                  </div>
+                  <h3 className="font-[family-name:var(--font-raleway)] font-bold text-xl text-[#001A57] mb-4 leading-snug">
+                    {p.title}
+                  </h3>
+                  <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed">
+                    {p.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <DiagonalCreamToNavy />
+
+      {/* ── 4. Pull Quote ───────────────────────────────────── */}
+      <section className="bg-[#001A57] py-24 lg:py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="font-[family-name:var(--font-raleway)] text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight mb-8 reveal-on-scroll">
+            &ldquo;The most dangerous thing a leader can do right now is wait for AI to become clear.
+            <span className="text-[#4A6FA5]"> It&rsquo;s already clear — you just need the right lens.</span>&rdquo;
+          </div>
+          <p className="font-[family-name:var(--font-montserrat)] text-white/50 text-sm tracking-widest uppercase">
+            — Matt Wozniak, Founder
+          </p>
+        </div>
+      </section>
+
+      <ArcNavyToCream />
+
+      {/* ── 5. Article Cards ────────────────────────────────── */}
+      <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12">
+            <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#566B68] mb-3">
+              Recent Thinking
+            </p>
+            <h2 className="font-[family-name:var(--font-raleway)] font-bold text-3xl text-[#001A57]">
+              From Our Desk
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {articles.map((article, i) => (
               <article
                 key={i}
@@ -89,10 +161,10 @@ export default function PointOfViewPage() {
                     {article.date}
                   </span>
                 </div>
-                <h2 className="font-[family-name:var(--font-raleway)] font-bold text-xl text-[#001A57] mb-3 leading-snug">
+                <h3 className="font-[family-name:var(--font-raleway)] font-bold text-xl text-[#001A57] mb-3 leading-snug flex-1">
                   {article.title}
-                </h2>
-                <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed flex-1 mb-6">
+                </h3>
+                <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed mb-6">
                   {article.excerpt}
                 </p>
                 <span className="font-[family-name:var(--font-montserrat)] text-sm font-medium text-[#4A6FA5] hover:text-[#001A57] transition-colors cursor-pointer">

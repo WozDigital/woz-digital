@@ -1,0 +1,52 @@
+Update the "What We Believe" page (/point-of-view):
+
+## Page Structure Change
+This page should be a single-page manifesto with article cards at 
+the bottom — NOT a blog/articles listing page. Here's the structure 
+top to bottom:
+
+### 1. Hero (keep as-is)
+The "What we actually think about AI" hero section is good. Keep it.
+
+### 2. The Thesis (full content section)
+A meaty content block — 2-3 paragraphs articulating our core belief. 
+Direction:
+- The AI shift isn't about adding tools. It's about redesigning how 
+  organizations think, decide, and execute.
+- Most companies are experimenting. Very few are transforming. The 
+  gap is leadership, not technology.
+- The companies that move now — with intention, not panic — will 
+  define the next decade.
+
+### 3. Three Pillars
+3-column layout (similar to the homepage cards style). These are 
+our core beliefs:
+
+- Pillar 1 — "Human-First AI": AI should amplify what makes your 
+  people valuable, not replace it. We teach, not replace. We build 
+  capability, not dependency.
+- Pillar 2 — "Operational Intelligence": The real ROI of AI isn't 
+  automation — it's better decisions, faster. When AI is embedded 
+  in how work actually happens, everything compounds.
+- Pillar 3 — "Prove It First": Start with singles, not grand slams. 
+  Build small, measure real results, then scale what works.
+
+### 4. Pull Quote
+Large typographic quote on navy background. Something like: 
+"The most dangerous thing a leader can do right now is wait for 
+AI to become clear. It's already clear — you just need the right 
+lens." — Matt Wozniak, Founder
+
+### 5. Article Cards (3 cards at the bottom)
+Keep the 3 article cards that are currently on the page, but move 
+them to the bottom AFTER all the manifesto content above. Add a 
+small section header above them like "Recent Thinking" or 
+"From Our Desk." These cards will eventually become the blog — 
+for now they're placeholder content teasers. Keep the current 
+card design with the category tag, date, title, and excerpt.
+
+### 6. CTA Band + Footer (as-is)
+
+Remove any other sections that don't fit this structure. The page 
+should flow: hero → thesis → pillars → quote → article cards → 
+CTA → footer.
