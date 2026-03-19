@@ -21,7 +21,36 @@ const pillars = [
   {
     number: '03',
     title: 'Prove It First',
-    body: 'Start with singles, not grand slams. Build small, measure real results, then scale what works. The organizations that win with AI aren\'t the ones with the biggest pilots — they\'re the ones with the clearest proof.',
+    body: "Start with singles, not grand slams. Build small, measure real results, then scale what works. The organizations that win with AI aren't the ones with the biggest pilots — they're the ones with the clearest proof.",
+  },
+  {
+    number: '04',
+    title: 'Vendor Neutrality',
+    body: "We don't sell software. We sell clarity. The best AI strategy isn't about picking the right vendor — it's about knowing what to ask for. Our independence is the only thing that makes our advice worth taking.",
+  },
+];
+
+const wozPhases = [
+  {
+    letter: 'W',
+    phase: 'Warm-Up',
+    color: '#4A6FA5',
+    label: 'Individual Adoption',
+    body: 'Help people get comfortable with AI tools and start seeing personal wins. Build confidence before you build scale. This is where mindset shifts happen.',
+  },
+  {
+    letter: 'O',
+    phase: 'Operate',
+    color: '#566B68',
+    label: 'Team & Department Scaling',
+    body: "Embed AI into how work actually gets done — workflows, decisions, collaboration. This is where operational intelligence compounds and real ROI becomes visible.",
+  },
+  {
+    letter: 'Z',
+    phase: 'Zoom',
+    color: '#001A57',
+    label: 'Organization-Wide Transformation',
+    body: "Connect the dots across departments. AI becomes part of how the company thinks, not just how individuals work. Strategy and execution finally speak the same language.",
   },
 ];
 
@@ -90,23 +119,23 @@ export default function PointOfViewPage() {
         </div>
       </section>
 
-      {/* ── 3. Three Pillars ────────────────────────────────── */}
+      {/* ── 3. Core Beliefs (4 cards) ───────────────────────── */}
       <section className="bg-[#FAFBF3] pb-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="border-t border-[#001A57]/10 pt-16">
             <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#566B68] mb-10 text-center">
               Core Beliefs
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {pillars.map((p) => (
                 <div
                   key={p.number}
-                  className="bg-white border border-[#001A57]/8 rounded-lg p-8 hover-lift reveal-on-scroll"
+                  className="bg-white border border-[#001A57]/8 rounded-lg p-7 hover-lift reveal-on-scroll"
                 >
                   <div className="font-[family-name:var(--font-raleway)] font-bold text-5xl text-[#001A57]/10 mb-4 leading-none">
                     {p.number}
                   </div>
-                  <h3 className="font-[family-name:var(--font-raleway)] font-bold text-xl text-[#001A57] mb-4 leading-snug">
+                  <h3 className="font-[family-name:var(--font-raleway)] font-bold text-lg text-[#001A57] mb-3 leading-snug">
                     {p.title}
                   </h3>
                   <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed">
@@ -119,9 +148,71 @@ export default function PointOfViewPage() {
         </div>
       </section>
 
+      {/* ── 4. The WOZ Approach ─────────────────────────────── */}
+      <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6 border-t border-[#001A57]/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-14 text-center">
+            <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#566B68] mb-3">
+              Our Methodology
+            </p>
+            <h2 className="font-[family-name:var(--font-raleway)] font-bold text-3xl lg:text-4xl text-[#001A57]">
+              The WOZ Approach
+            </h2>
+            <p className="font-[family-name:var(--font-montserrat)] text-[#595959] text-base mt-4 max-w-xl mx-auto leading-relaxed">
+              A three-phase path from individual hesitation to organization-wide transformation.
+            </p>
+          </div>
+
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-0">
+            {/* Connecting line visible on md+ */}
+            <div
+              className="hidden md:block absolute top-[3.25rem] left-[calc(16.66%+1.5rem)] right-[calc(16.66%+1.5rem)] h-px"
+              style={{ background: 'linear-gradient(to right, #4A6FA5, #566B68, #001A57)' }}
+              aria-hidden="true"
+            />
+
+            {wozPhases.map((phase, i) => (
+              <div key={phase.letter} className="relative flex flex-col items-center text-center px-8 pb-10 md:pb-0">
+                {/* Phase circle */}
+                <div
+                  className="relative z-10 w-24 h-24 rounded-full flex items-center justify-center mb-6 shadow-sm"
+                  style={{ background: phase.color }}
+                >
+                  <span
+                    className="font-[family-name:var(--font-raleway)] font-bold text-4xl text-white"
+                  >
+                    {phase.letter}
+                  </span>
+                </div>
+
+                {/* Connector arrow between cards (mobile only) */}
+                {i < wozPhases.length - 1 && (
+                  <div className="md:hidden text-[#001A57]/25 text-2xl mb-6">↓</div>
+                )}
+
+                {/* Label chip */}
+                <span
+                  className="inline-block px-3 py-1 rounded-full text-xs font-medium font-[family-name:var(--font-montserrat)] tracking-wide mb-3"
+                  style={{ background: `${phase.color}18`, color: phase.color }}
+                >
+                  {phase.label}
+                </span>
+
+                <h3 className="font-[family-name:var(--font-raleway)] font-bold text-2xl text-[#001A57] mb-3">
+                  {phase.phase}
+                </h3>
+                <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed max-w-xs mx-auto">
+                  {phase.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <DiagonalCreamToNavy />
 
-      {/* ── 4. Pull Quote ───────────────────────────────────── */}
+      {/* ── 5. Pull Quote ───────────────────────────────────── */}
       <section className="bg-[#001A57] py-24 lg:py-32 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <div className="font-[family-name:var(--font-raleway)] text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight mb-8 reveal-on-scroll">
@@ -136,7 +227,7 @@ export default function PointOfViewPage() {
 
       <ArcNavyToCream />
 
-      {/* ── 5. Article Cards ────────────────────────────────── */}
+      {/* ── 6. Article Cards ────────────────────────────────── */}
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-12">

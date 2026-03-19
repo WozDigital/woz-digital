@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function FooterCTABand() {
   return (
-    <section className="bg-[#001A57] py-20 lg:py-28 px-6">
+    <section className="bg-[#001A57] py-10 lg:py-14 px-6">
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="font-[family-name:var(--font-raleway)] font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-6 leading-tight">
           The window for competitive advantage is closing.

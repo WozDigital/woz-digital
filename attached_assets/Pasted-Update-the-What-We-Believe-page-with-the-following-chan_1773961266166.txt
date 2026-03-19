@@ -1,0 +1,18 @@
+Update the "What We Believe" page with the following changes:
+1. Add W-O-Z Philosophy Section (NEW — required, high priority)
+Between the Core Beliefs cards and the "From Our Desk" blog preview, add a new section called "The WOZ Approach" that explains our three-phase methodology:
+
+Warm-Up — Individual AI adoption. Help people get comfortable with AI tools and start seeing personal wins. Build confidence before scale.
+Operate — Team and department scaling. Embed AI into how work actually gets done — workflows, decisions, collaboration. This is where operational intelligence compounds.
+Zoom — Organization-wide transformation. Connect the dots across departments. AI becomes part of how the company thinks, not just how individuals work.
+
+Design notes: Use a visual progression (left-to-right or top-to-bottom) that shows these as sequential phases. Match the existing page's design language — Navy (#001A57), Slate Blue (#4A6FA5), Sage (#566B68), Cream (#FAFBF3). Raleway for headings, Montserrat for body. Keep it clean and premium, not overly designed. A simple horizontal three-step layout with icons or numbers would work well, similar in feel to the Core Beliefs cards above but visually distinct so it doesn't feel repetitive.
+2. Shrink the Bottom CTA Section
+The "The window for competitive advantage is closing" + "Request a Strategy Call" CTA section is taking up too much vertical space — nearly a full viewport. Reduce the vertical padding by roughly 50%. Keep the headline, the subtext ("This is a real conversation, not a sales pitch."), and the button, but compress the breathing room significantly. This page is about intellectual authority, not hard conversion — the CTA should feel like a natural close, not a landing page takeover.
+3. Consider a 4th Core Belief Card (optional)
+The spec allows for 3–4 contrarian beliefs. If you can add a 4th card that fits naturally, consider one of these angles:
+
+Vendor Neutrality — "We don't sell software. We sell clarity." The best AI strategy isn't about picking the right vendor — it's about knowing what to ask for.
+Leadership Over Technology — "AI doesn't fail because of bad models. It fails because of bad questions." The gap isn't technical — it's strategic.
+
+Only add this if it doesn't crowd the layout. Three strong cards > four mediocre ones.
