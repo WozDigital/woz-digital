@@ -1,0 +1,67 @@
+Create a Next.js website project for a premium AI consulting firm called "Woz Digital."
+
+## Tech Stack
+- Next.js (App Router)
+- Tailwind CSS
+- Google Fonts: Raleway (headings) + Montserrat (body)
+- Deploy-ready for Vercel
+
+## Design System
+
+### Color Palette (set as Tailwind theme + CSS variables)
+- Navy (primary): #001A57 — headers, dark sections, hero overlays
+- Slate Blue: #4A6FA5 — CTAs, buttons, links, interactive elements
+- Sage: #566B68 — subtle accent, used sparingly
+- Cream: #FAFBF3 — light section backgrounds
+- Black: #000000 — primary body text
+- Dark Grey: #333333 — secondary text
+- Grey: #7D7D7D — captions, footers
+
+### Typography
+- Headlines: Raleway — Bold (700) for H1/H2, SemiBold (600) for H3
+- Body/UI: Montserrat — Regular (400) body, Medium (500) emphasis
+- Base body size: 16-18px
+
+### Visual Tone
+- Premium, restrained, modern. Think McKinsey's authority meets Stripe's clarity, but warmer.
+- Dark navy dominant sections alternating with cream/white sections
+- Generous whitespace. Never crowded.
+- Subtle scroll-reveal animations (fade/slide in gently, never bounce)
+- Hover states: slight lift + color shift, deliberate not playful
+- WCAG 2.1 AA minimum (4.5:1 contrast ratio)
+- Mobile-first responsive
+
+## Global Components to Build
+
+### Navigation Bar (sticky)
+- Left: "Woz Digital" wordmark in Raleway Bold (white on dark, navy on light)
+- Center links: Home | Point of View | Executive Advisory | About | Let's Talk
+- Right: "Request a Strategy Call" button — Slate Blue (#4A6FA5) background, white text, subtle hover lift
+- Transparent background over hero sections, transitions to solid (navy or white) on scroll
+- Mobile: hamburger menu
+
+### Footer
+- Background: Dark Navy (#001A57)
+- 3-column layout:
+  - Col 1: "Woz Digital" wordmark + short tagline in grey
+  - Col 2: "Navigation" heading + links (Point of View, Executive Advisory, About, Let's Talk)
+  - Col 3: "Legal" heading + Privacy Policy, Terms of Service + social icons (LinkedIn, X) + "© 2026 Woz Digital. All Rights Reserved."
+- Subtle node-and-line network pattern in background at very low opacity if possible (SVG or CSS)
+
+### Footer CTA Band (reusable, appears above footer on every page)
+- Full-width Navy or Slate Blue background
+- Bold headline (belief-level, not "contact us")
+- "Request a Strategy Call" button
+- Subtext: "This is a real conversation, not a sales pitch."
+
+## Page Structure
+Set up empty page routes for these V1 pages (we'll build content next):
+- / (Home)
+- /point-of-view
+- /advisory
+- /about
+- /lets-talk
+
+Each page should use a shared layout with the nav and footer already wired in.
+
+Don't add page content yet — just get the skeleton, design system, and global components looking right. I'll provide page-specific content in the next step.
