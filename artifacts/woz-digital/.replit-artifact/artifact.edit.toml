@@ -1,0 +1,26 @@
+kind = "web"
+previewPath = "/"
+title = "Woz Digital"
+version = "1.0.0"
+id = "artifacts/woz-digital"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21150
+
+[services.development]
+run = "pnpm --filter @workspace/woz-digital run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/woz-digital", "run", "build" ]
+run = "pnpm --filter @workspace/woz-digital run start"
+
+[services.env]
+PORT = "21150"
+BASE_PATH = "/"

@@ -51,14 +51,12 @@ export default function Footer() {
             <div className="font-[family-name:var(--font-raleway)] font-bold text-xl text-white mb-3">
               Woz Digital
             </div>
-            {/* white/80 on navy ≈ 9.5:1 — passes AA */}
             <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed max-w-[220px]">
               Helping executives cut through AI noise and take decisive action.
             </p>
           </div>
 
           <div>
-            {/* white/50 is used for decorative label, acceptable at large/bold weight */}
             <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/50 mb-5">
               Navigation
             </div>
@@ -72,7 +70,6 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  /* white/80 on navy ≈ 9.5:1 — passes AA */
                   className="font-[family-name:var(--font-montserrat)] text-sm text-white/80 hover:text-white transition-colors duration-200"
                 >
                   {link.label}
@@ -126,7 +123,6 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* white/55 on navy ≈ 6.5:1 — passes AA */}
             <p className="font-[family-name:var(--font-montserrat)] text-xs text-white/55">
               © 2026 Woz Digital. All Rights Reserved.
             </p>
