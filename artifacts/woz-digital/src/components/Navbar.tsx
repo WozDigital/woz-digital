@@ -80,25 +80,44 @@ export default function Navbar() {
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#001A57] flex flex-col pt-20 px-6 md:hidden">
-          <ul className="flex flex-col gap-6 mt-6">
-            {navLinks.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className="font-[family-name:var(--font-raleway)] text-2xl font-semibold text-white block py-2 border-b border-white/10"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <Link href="/lets-talk" className="btn-primary w-full justify-center">
-              Request a Strategy Call
-            </Link>
+        <>
+          <div
+            className="fixed inset-0 z-40 bg-black/50 md:hidden"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="mobile-drawer-enter fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-[#001A57] flex flex-col pt-6 px-6 pb-10 md:hidden shadow-2xl">
+            <div className="flex items-center justify-between mb-10">
+              <span className="font-[family-name:var(--font-raleway)] font-bold text-lg text-white">
+                Woz Digital
+              </span>
+              <button
+                className="flex items-center justify-center w-9 h-9 text-white rounded-full border border-white/20 hover:border-white/50 transition-colors"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <ul className="flex flex-col gap-1">
+              {navLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="font-[family-name:var(--font-raleway)] text-xl font-semibold text-white block py-3 border-b border-white/10 hover:text-[#4A6FA5] transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Link href="/lets-talk" className="btn-primary w-full justify-center">
+                Request a Strategy Call
+              </Link>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </>
   );

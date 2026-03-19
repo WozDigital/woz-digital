@@ -6,7 +6,7 @@
   --color-sage: #566B68;
   --color-cream: #FAFBF3;
   --color-dark-grey: #333333;
-  --color-mid-grey: #7D7D7D;
+  --color-mid-grey: #595959;
 }
 
 @layer base {
@@ -45,7 +45,22 @@
   img { display: block; max-width: 100%; }
 }
 
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 @layer utilities {
+  .mobile-drawer-enter {
+    animation: slideInFromRight 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
   .reveal-on-scroll {
     opacity: 0;
     transform: translateY(24px);

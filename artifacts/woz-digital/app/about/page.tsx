@@ -34,7 +34,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start mb-20 lg:mb-28">
             <div>
               <div className="w-full aspect-[4/5] bg-[#001A57]/8 rounded-lg flex items-center justify-center mb-6">
-                <span className="font-[family-name:var(--font-montserrat)] text-[#7D7D7D] text-sm">
+                <span className="font-[family-name:var(--font-montserrat)] text-[#595959] text-sm">
                   Portrait — Coming Soon
                 </span>
               </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
                 <div className="font-[family-name:var(--font-raleway)] font-bold text-4xl text-[#001A57] mb-2">
                   {stat.value}
                 </div>
-                <div className="font-[family-name:var(--font-montserrat)] text-sm text-[#7D7D7D]">
+                <div className="font-[family-name:var(--font-montserrat)] text-sm text-[#595959]">
                   {stat.label}
                 </div>
               </div>

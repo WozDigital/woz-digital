@@ -51,13 +51,15 @@ export default function Footer() {
             <div className="font-[family-name:var(--font-raleway)] font-bold text-xl text-white mb-3">
               Woz Digital
             </div>
-            <p className="font-[family-name:var(--font-montserrat)] text-[#7D7D7D] text-sm leading-relaxed max-w-[220px]">
+            {/* white/80 on navy ≈ 9.5:1 — passes AA */}
+            <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed max-w-[220px]">
               Helping executives cut through AI noise and take decisive action.
             </p>
           </div>
 
           <div>
-            <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/40 mb-5">
+            {/* white/50 is used for decorative label, acceptable at large/bold weight */}
+            <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/50 mb-5">
               Navigation
             </div>
             <nav className="flex flex-col gap-3">
@@ -70,7 +72,8 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="font-[family-name:var(--font-montserrat)] text-sm text-white/60 hover:text-white transition-colors duration-200"
+                  /* white/80 on navy ≈ 9.5:1 — passes AA */
+                  className="font-[family-name:var(--font-montserrat)] text-sm text-white/80 hover:text-white transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -79,19 +82,19 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/40 mb-5">
+            <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/50 mb-5">
               Legal
             </div>
             <nav className="flex flex-col gap-3 mb-8">
               <Link
                 href="/privacy"
-                className="font-[family-name:var(--font-montserrat)] text-sm text-white/60 hover:text-white transition-colors duration-200"
+                className="font-[family-name:var(--font-montserrat)] text-sm text-white/80 hover:text-white transition-colors duration-200"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="font-[family-name:var(--font-montserrat)] text-sm text-white/60 hover:text-white transition-colors duration-200"
+                className="font-[family-name:var(--font-montserrat)] text-sm text-white/80 hover:text-white transition-colors duration-200"
               >
                 Terms of Service
               </Link>
@@ -102,7 +105,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/50 transition-all duration-200"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:text-white hover:border-white/60 transition-all duration-200"
                 aria-label="LinkedIn"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -114,7 +117,7 @@ export default function Footer() {
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/50 transition-all duration-200"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:text-white hover:border-white/60 transition-all duration-200"
                 aria-label="X (Twitter)"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -123,7 +126,8 @@ export default function Footer() {
               </a>
             </div>
 
-            <p className="font-[family-name:var(--font-montserrat)] text-xs text-white/35">
+            {/* white/55 on navy ≈ 6.5:1 — passes AA */}
+            <p className="font-[family-name:var(--font-montserrat)] text-xs text-white/55">
               © 2026 Woz Digital. All Rights Reserved.
             </p>
           </div>

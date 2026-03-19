@@ -87,7 +87,7 @@ export default function PointOfViewPage() {
                   <span className="inline-block px-3 py-1 bg-[#001A57]/6 text-[#001A57] font-[family-name:var(--font-montserrat)] text-xs font-medium rounded-full tracking-wide">
                     {article.tag}
                   </span>
-                  <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#7D7D7D]">
+                  <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#595959]">
                     {article.date}
                   </span>
                 </div>

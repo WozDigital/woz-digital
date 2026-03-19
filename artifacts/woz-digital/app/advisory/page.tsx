@@ -102,7 +102,7 @@ export default function AdvisoryPage() {
                   {service.description}
                 </p>
                 <div>
-                  <p className="font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#7D7D7D] mb-3">
+                  <p className="font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#595959] mb-3">
                     Deliverables
                   </p>
                   <ul className="flex flex-col gap-2">
@@ -122,7 +122,7 @@ export default function AdvisoryPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#7D7D7D] mb-6">
+            <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#595959] mb-6">
               Every engagement begins with a no-obligation strategy call.
             </p>
             <Link href="/lets-talk" className="btn-primary px-8 py-4 text-base">

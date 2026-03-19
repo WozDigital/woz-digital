@@ -37,7 +37,7 @@ export default function ContactForm() {
       <h2 className="font-[family-name:var(--font-raleway)] font-bold text-2xl text-[#001A57] mb-2">
         Request a Strategy Call
       </h2>
-      <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#7D7D7D] mb-8">
+      <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#595959] mb-8">
         We respond within one business day.
       </p>
 
@@ -117,7 +117,7 @@ export default function ContactForm() {
           {formState === 'submitting' ? 'Sending...' : 'Request a Strategy Call'}
         </button>
 
-        <p className="font-[family-name:var(--font-montserrat)] text-xs text-[#7D7D7D] text-center">
+        <p className="font-[family-name:var(--font-montserrat)] text-xs text-[#595959] text-center">
           We respond within one business day.
         </p>
       </form>
