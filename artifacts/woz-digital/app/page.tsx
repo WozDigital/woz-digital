@@ -11,6 +11,12 @@ export const metadata: Metadata = {
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=80&auto=format&fit=crop';
 
+const NAVY_TO_CREAM =
+  'linear-gradient(to bottom, rgb(0,26,87) 0%, rgb(11,36,94) 12.5%, rgb(39,61,111) 25%, rgb(79,97,136) 37.5%, rgb(125,138,165) 50%, rgb(171,180,194) 62.5%, rgb(211,216,219) 75%, rgb(239,241,236) 87.5%, rgb(250,251,243) 100%)';
+
+const CREAM_TO_NAVY =
+  'linear-gradient(to bottom, rgb(250,251,243) 0%, rgb(239,241,236) 12.5%, rgb(211,216,219) 25%, rgb(171,180,194) 37.5%, rgb(125,138,165) 50%, rgb(79,97,136) 62.5%, rgb(39,61,111) 75%, rgb(11,36,94) 87.5%, rgb(0,26,87) 100%)';
+
 const stats = [
   { value: '200+', label: 'Executive Engagements' },
   { value: '94%', label: 'Decision Confidence Rate' },
@@ -20,7 +26,7 @@ const stats = [
 const beliefs = [
   {
     title: 'AI is a leadership problem, not a technology problem.',
-    body: 'The organizations winning with AI aren\'t those with the best models. They\'re the ones whose leaders asked the right questions first.',
+    body: "The organizations winning with AI aren't those with the best models. They're the ones whose leaders asked the right questions first.",
   },
   {
     title: 'Clarity before velocity.',
@@ -49,12 +55,19 @@ export default function HomePage() {
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(105deg, rgba(0,26,87,0.92) 0%, rgba(0,26,87,0.78) 50%, rgba(0,26,87,0.45) 100%)',
+                'linear-gradient(105deg, rgba(0,26,87,0.94) 0%, rgba(0,26,87,0.80) 45%, rgba(0,26,87,0.55) 75%, rgba(0,26,87,0.30) 100%)',
+            }}
+          />
+          <div
+            className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(0,26,87,0) 0%, rgba(0,26,87,0.55) 50%, rgba(0,26,87,0.90) 100%)',
             }}
           />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-20 lg:pt-36 lg:pb-28 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-32 lg:pt-36 lg:pb-48 w-full">
           <div className="max-w-2xl">
             <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-6">
               AI Strategy · Executive Advisory
@@ -79,13 +92,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div
-        className="h-24"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(0,26,87,0.45) 0%, #FAFBF3 100%)',
-        }}
-      />
+      <div className="h-40" style={{ background: NAVY_TO_CREAM }} />
 
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto">
@@ -114,13 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div
-        className="h-20"
-        style={{
-          background:
-            'linear-gradient(to bottom, #FAFBF3 0%, #001A57 100%)',
-        }}
-      />
+      <div className="h-40" style={{ background: CREAM_TO_NAVY }} />
 
       <section className="bg-[#001A57] py-16 lg:py-20 px-6">
         <div className="max-w-7xl mx-auto">
@@ -139,13 +140,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div
-        className="h-20"
-        style={{
-          background:
-            'linear-gradient(to bottom, #001A57 0%, #FAFBF3 100%)',
-        }}
-      />
+      <div className="h-40" style={{ background: NAVY_TO_CREAM }} />
 
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto text-center">
@@ -160,7 +155,7 @@ export default function HomePage() {
               {
                 step: '01',
                 title: 'Strategic Orientation',
-                body: 'A structured deep-dive into your organization\'s AI readiness, competitive position, and decision-making bottlenecks.',
+                body: "A structured deep-dive into your organization's AI readiness, competitive position, and decision-making bottlenecks.",
               },
               {
                 step: '02',

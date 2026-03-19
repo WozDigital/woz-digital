@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
@@ -43,11 +44,15 @@ export default function Navbar() {
         }`}
       >
         <nav className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16 lg:h-[72px]">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-raleway)] font-bold text-xl text-white tracking-tight shrink-0"
-          >
-            Woz Digital
+          <Link href="/" className="shrink-0 flex items-center">
+            <Image
+              src="/logo-white.png"
+              alt="Woz Digital"
+              width={120}
+              height={48}
+              className="h-10 w-auto object-contain"
+              priority
+            />
           </Link>
 
           <ul className="hidden md:flex items-center gap-8">
@@ -88,9 +93,13 @@ export default function Navbar() {
           />
           <div className="mobile-drawer-enter fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-[#001A57] flex flex-col pt-6 px-6 pb-10 md:hidden shadow-2xl">
             <div className="flex items-center justify-between mb-10">
-              <span className="font-[family-name:var(--font-raleway)] font-bold text-lg text-white">
-                Woz Digital
-              </span>
+              <Image
+                src="/logo-white.png"
+                alt="Woz Digital"
+                width={100}
+                height={40}
+                className="h-8 w-auto object-contain"
+              />
               <button
                 className="flex items-center justify-center w-9 h-9 text-white rounded-full border border-white/20 hover:border-white/50 transition-colors"
                 onClick={() => setMenuOpen(false)}

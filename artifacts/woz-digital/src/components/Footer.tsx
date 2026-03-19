@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 const networkSvg = `
 <svg width="100%" height="100%" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
@@ -48,9 +49,15 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
           <div>
-            <div className="font-[family-name:var(--font-raleway)] font-bold text-xl text-white mb-3">
-              Woz Digital
-            </div>
+            <Link href="/" className="inline-block mb-4">
+              <Image
+                src="/logo-white.png"
+                alt="Woz Digital"
+                width={130}
+                height={52}
+                className="h-11 w-auto object-contain"
+              />
+            </Link>
             <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed max-w-[220px]">
               Helping executives cut through AI noise and take decisive action.
             </p>

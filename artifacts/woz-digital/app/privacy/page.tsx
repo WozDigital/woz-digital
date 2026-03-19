@@ -21,8 +21,8 @@ export default function PrivacyPage() {
       </section>
 
       <div
-        className="h-16"
-        style={{ background: 'linear-gradient(to bottom, #001A57 0%, #FAFBF3 100%)' }}
+        className="h-40"
+        style={{ background: 'linear-gradient(to bottom, rgb(0,26,87) 0%, rgb(11,36,94) 12.5%, rgb(39,61,111) 25%, rgb(79,97,136) 37.5%, rgb(125,138,165) 50%, rgb(171,180,194) 62.5%, rgb(211,216,219) 75%, rgb(239,241,236) 87.5%, rgb(250,251,243) 100%)' }}
       />
 
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
