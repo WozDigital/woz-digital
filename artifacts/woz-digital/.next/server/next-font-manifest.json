@@ -1,15 +1,1 @@
-{
-  "app": {
-    "[project]/artifacts/woz-digital/app/advisory/page": [
-      "static/media/c825fd02acae0153-s.p.1692d83b.woff2",
-      "static/media/e8f2fbee2754df70-s.p.9b7a96b4.woff2"
-    ],
-    "[project]/artifacts/woz-digital/app/lets-talk/page": [
-      "static/media/c825fd02acae0153-s.p.1692d83b.woff2",
-      "static/media/e8f2fbee2754df70-s.p.9b7a96b4.woff2"
-    ]
-  },
-  "appUsingSizeAdjust": true,
-  "pages": {},
-  "pagesUsingSizeAdjust": false
-}
+{"pages":{},"app":{"/home/runner/workspace/artifacts/woz-digital/app/layout":["static/media/904be59b21bd51cb-s.p.woff2","static/media/630c17af355fa44e-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}
