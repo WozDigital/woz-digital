@@ -1,4 +1,4 @@
-import { Link } from 'wouter';
+import Link from 'next/link';
 
 const networkSvg = `
 <svg width="100%" height="100%" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
@@ -48,25 +48,16 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
           <div>
-            <div
-              className="font-raleway font-bold text-xl text-white mb-3"
-              style={{ fontFamily: 'var(--font-raleway)' }}
-            >
+            <div className="font-[family-name:var(--font-raleway)] font-bold text-xl text-white mb-3">
               Woz Digital
             </div>
-            <p
-              className="text-[#7D7D7D] text-sm leading-relaxed max-w-[220px]"
-              style={{ fontFamily: 'var(--font-montserrat)' }}
-            >
+            <p className="font-[family-name:var(--font-montserrat)] text-[#7D7D7D] text-sm leading-relaxed max-w-[220px]">
               Helping executives cut through AI noise and take decisive action.
             </p>
           </div>
 
           <div>
-            <div
-              className="font-raleway font-semibold text-xs uppercase tracking-widest text-white/40 mb-5"
-              style={{ fontFamily: 'var(--font-raleway)' }}
-            >
+            <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/40 mb-5">
               Navigation
             </div>
             <nav className="flex flex-col gap-3">
@@ -79,8 +70,7 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-white/60 hover:text-white transition-colors duration-200"
-                  style={{ fontFamily: 'var(--font-montserrat)' }}
+                  className="font-[family-name:var(--font-montserrat)] text-sm text-white/60 hover:text-white transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -89,24 +79,19 @@ export default function Footer() {
           </div>
 
           <div>
-            <div
-              className="font-raleway font-semibold text-xs uppercase tracking-widest text-white/40 mb-5"
-              style={{ fontFamily: 'var(--font-raleway)' }}
-            >
+            <div className="font-[family-name:var(--font-raleway)] font-semibold text-xs uppercase tracking-widest text-white/40 mb-5">
               Legal
             </div>
             <nav className="flex flex-col gap-3 mb-8">
               <Link
                 href="/privacy"
-                className="text-sm text-white/60 hover:text-white transition-colors duration-200"
-                style={{ fontFamily: 'var(--font-montserrat)' }}
+                className="font-[family-name:var(--font-montserrat)] text-sm text-white/60 hover:text-white transition-colors duration-200"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="text-sm text-white/60 hover:text-white transition-colors duration-200"
-                style={{ fontFamily: 'var(--font-montserrat)' }}
+                className="font-[family-name:var(--font-montserrat)] text-sm text-white/60 hover:text-white transition-colors duration-200"
               >
                 Terms of Service
               </Link>
@@ -138,10 +123,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <p
-              className="text-xs text-white/35"
-              style={{ fontFamily: 'var(--font-montserrat)' }}
-            >
+            <p className="font-[family-name:var(--font-montserrat)] text-xs text-white/35">
               © 2026 Woz Digital. All Rights Reserved.
             </p>
           </div>
