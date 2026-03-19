@@ -11,16 +11,13 @@ export const metadata: Metadata = {
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=80&auto=format&fit=crop';
 
-const NAVY_TO_CREAM =
-  'linear-gradient(to bottom, rgb(0,26,87) 0%, rgb(11,36,94) 12.5%, rgb(39,61,111) 25%, rgb(79,97,136) 37.5%, rgb(125,138,165) 50%, rgb(171,180,194) 62.5%, rgb(211,216,219) 75%, rgb(239,241,236) 87.5%, rgb(250,251,243) 100%)';
-
-const CREAM_TO_NAVY =
-  'linear-gradient(to bottom, rgb(250,251,243) 0%, rgb(239,241,236) 12.5%, rgb(211,216,219) 25%, rgb(171,180,194) 37.5%, rgb(125,138,165) 50%, rgb(79,97,136) 62.5%, rgb(39,61,111) 75%, rgb(11,36,94) 87.5%, rgb(0,26,87) 100%)';
+const NAVY_TO_CREAM = 'linear-gradient(to bottom, #001A57, #FAFBF3)';
+const CREAM_TO_NAVY = 'linear-gradient(to bottom, #FAFBF3, #001A57)';
 
 const stats = [
-  { value: '200+', label: 'Executive Engagements' },
-  { value: '94%', label: 'Decision Confidence Rate' },
-  { value: '18 mo', label: 'Avg. Implementation Horizon' },
+  { value: '26/day', label: 'Researched leads generated automatically' },
+  { value: '4 weeks', label: 'From concept to fully operational AI sales engine' },
+  { value: '1 session', label: 'Full AI Sales Playbook delivered' },
 ];
 
 const beliefs = [
@@ -92,7 +89,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="h-40" style={{ background: NAVY_TO_CREAM }} />
+      <div className="h-32" style={{ background: NAVY_TO_CREAM }} />
 
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto">
@@ -121,7 +118,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="h-40" style={{ background: CREAM_TO_NAVY }} />
+      <div className="h-32" style={{ background: CREAM_TO_NAVY }} />
 
       <section className="bg-[#001A57] py-16 lg:py-20 px-6">
         <div className="max-w-7xl mx-auto">
@@ -140,7 +137,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="h-40" style={{ background: NAVY_TO_CREAM }} />
+      <div className="h-32" style={{ background: NAVY_TO_CREAM }} />
 
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
         <div className="max-w-7xl mx-auto text-center">

@@ -11,7 +11,6 @@ const navLinks = [
   { href: '/point-of-view', label: 'Point of View' },
   { href: '/advisory', label: 'Executive Advisory' },
   { href: '/about', label: 'About' },
-  { href: '/lets-talk', label: "Let's Talk" },
 ];
 
 export default function Navbar() {

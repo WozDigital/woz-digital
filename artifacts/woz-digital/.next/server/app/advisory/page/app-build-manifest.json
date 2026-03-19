@@ -1,0 +1,20 @@
+{
+  "pages": {
+    "/advisory/page": [
+      "static/chunks/[root-of-the-server]__81df3b26._.css",
+      "static/chunks/node_modules__pnpm_917908a8._.js",
+      "static/chunks/artifacts_woz-digital_src_components_5f49935c._.js",
+      "static/chunks/artifacts_woz-digital_app_layout_tsx_5352c48e._.js",
+      "static/chunks/6d36c_next_dist_client_components_builtin_global-error_1f731937.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_c0ba4b03._.js",
+      "static/chunks/6d36c_next_dist_compiled_react-dom_013fd45d._.js",
+      "static/chunks/6d36c_next_dist_compiled_next-devtools_index_1f986fc1.js",
+      "static/chunks/6d36c_next_dist_compiled_aa982069._.js",
+      "static/chunks/6d36c_next_dist_client_0230890f._.js",
+      "static/chunks/6d36c_next_dist_058d9546._.js",
+      "static/chunks/69652_@swc_helpers_cjs_77b72907._.js",
+      "static/chunks/artifacts_woz-digital_a0ff3932._.js",
+      "static/chunks/turbopack-artifacts_woz-digital_61e30f54._.js"
+    ]
+  }
+}
