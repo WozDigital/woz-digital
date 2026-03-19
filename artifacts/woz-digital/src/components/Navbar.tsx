@@ -47,9 +47,9 @@ export default function Navbar() {
             <Image
               src="/logo-white.png"
               alt="Woz Digital"
-              width={120}
-              height={48}
-              className="h-10 w-auto object-contain"
+              width={150}
+              height={60}
+              className="h-14 w-auto object-contain"
               priority
             />
           </Link>
@@ -95,9 +95,9 @@ export default function Navbar() {
               <Image
                 src="/logo-white.png"
                 alt="Woz Digital"
-                width={100}
-                height={40}
-                className="h-8 w-auto object-contain"
+                width={130}
+                height={52}
+                className="h-11 w-auto object-contain"
               />
               <button
                 className="flex items-center justify-center w-9 h-9 text-white rounded-full border border-white/20 hover:border-white/50 transition-colors"

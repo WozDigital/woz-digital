@@ -53,9 +53,9 @@ export default function Footer() {
               <Image
                 src="/logo-white.png"
                 alt="Woz Digital"
-                width={130}
-                height={52}
-                className="h-11 w-auto object-contain"
+                width={160}
+                height={64}
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed max-w-[220px]">
@@ -69,10 +69,10 @@ export default function Footer() {
             </div>
             <nav className="flex flex-col gap-3">
               {[
-                { label: 'Point of View', href: '/point-of-view' },
-                { label: 'Executive Advisory', href: '/advisory' },
+                { label: 'Home', href: '/' },
+                { label: 'What We Believe', href: '/point-of-view' },
+                { label: 'How We Help', href: '/advisory' },
                 { label: 'About', href: '/about' },
-                { label: "Let's Talk", href: '/lets-talk' },
               ].map((link) => (
                 <Link
                   key={link.href}
