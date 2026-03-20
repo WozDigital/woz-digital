@@ -133,10 +133,20 @@ export default function AdvisoryPage() {
               </div>
               <div className="flex-1 h-px" style={{ background: '#001A57' }} />
             </div>
-            <div className="flex justify-between mt-3 px-6">
-              <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#4A6FA5] font-medium">Warm-Up</span>
-              <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#566B68] font-medium">Operate</span>
-              <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#001A57] font-medium">Zoom</span>
+            <div className="flex mt-3">
+              <div className="flex-1" />
+              <div className="w-12 flex justify-center shrink-0">
+                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#4A6FA5] font-medium whitespace-nowrap">Warm-Up</span>
+              </div>
+              <div className="flex-1" />
+              <div className="w-12 flex justify-center shrink-0">
+                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#566B68] font-medium whitespace-nowrap">Operate</span>
+              </div>
+              <div className="flex-1" />
+              <div className="w-12 flex justify-center shrink-0">
+                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#001A57] font-medium whitespace-nowrap">Zoom</span>
+              </div>
+              <div className="flex-1" />
             </div>
           </div>
         </div>
