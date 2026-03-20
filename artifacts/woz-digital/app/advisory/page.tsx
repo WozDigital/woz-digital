@@ -108,45 +108,41 @@ export default function AdvisoryPage() {
           </div>
 
           {/* Phase progress indicator */}
-          <div className="max-w-xl mx-auto mb-4">
-            <div className="flex items-center">
-              <div className="flex-1 h-px" style={{ background: '#4A6FA5' }} />
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center font-[family-name:var(--font-raleway)] font-bold text-xl text-white shrink-0 shadow-sm"
-                style={{ background: '#4A6FA5' }}
-              >
-                W
+          <div className="max-w-xl mx-auto mb-4 relative">
+            {/* Connecting line behind circles */}
+            <div
+              className="absolute top-6 left-[16.7%] right-[16.7%] h-px"
+              style={{ background: 'linear-gradient(to right, #4A6FA5, #566B68, #001A57)' }}
+              aria-hidden="true"
+            />
+            <div className="grid grid-cols-3">
+              <div className="flex flex-col items-center gap-2">
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center font-[family-name:var(--font-raleway)] font-bold text-xl text-white shadow-sm relative z-10"
+                  style={{ background: '#4A6FA5' }}
+                >
+                  W
+                </div>
+                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#4A6FA5] font-medium">Warm-Up</span>
               </div>
-              <div className="flex-1 h-px" style={{ background: 'linear-gradient(to right, #4A6FA5, #566B68)' }} />
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center font-[family-name:var(--font-raleway)] font-bold text-xl text-white shrink-0 shadow-sm"
-                style={{ background: '#566B68' }}
-              >
-                O
+              <div className="flex flex-col items-center gap-2">
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center font-[family-name:var(--font-raleway)] font-bold text-xl text-white shadow-sm relative z-10"
+                  style={{ background: '#566B68' }}
+                >
+                  O
+                </div>
+                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#566B68] font-medium">Operate</span>
               </div>
-              <div className="flex-1 h-px" style={{ background: 'linear-gradient(to right, #566B68, #001A57)' }} />
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center font-[family-name:var(--font-raleway)] font-bold text-xl text-white shrink-0 shadow-sm"
-                style={{ background: '#001A57' }}
-              >
-                Z
+              <div className="flex flex-col items-center gap-2">
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center font-[family-name:var(--font-raleway)] font-bold text-xl text-white shadow-sm relative z-10"
+                  style={{ background: '#001A57' }}
+                >
+                  Z
+                </div>
+                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#001A57] font-medium">Zoom</span>
               </div>
-              <div className="flex-1 h-px" style={{ background: '#001A57' }} />
-            </div>
-            <div className="flex mt-3">
-              <div className="flex-1" />
-              <div className="w-12 flex justify-center shrink-0">
-                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#4A6FA5] font-medium whitespace-nowrap">Warm-Up</span>
-              </div>
-              <div className="flex-1" />
-              <div className="w-12 flex justify-center shrink-0">
-                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#566B68] font-medium whitespace-nowrap">Operate</span>
-              </div>
-              <div className="flex-1" />
-              <div className="w-12 flex justify-center shrink-0">
-                <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#001A57] font-medium whitespace-nowrap">Zoom</span>
-              </div>
-              <div className="flex-1" />
             </div>
           </div>
         </div>
