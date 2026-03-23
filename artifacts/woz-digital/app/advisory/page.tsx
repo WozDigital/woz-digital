@@ -5,7 +5,7 @@ import { WaveNavyToCream, DiagonalCreamToNavy } from '@/components/Dividers';
 export const metadata: Metadata = {
   title: 'How We Help',
   description:
-    'The WOZ Approach — three phases of AI adoption from individual confidence to organization-wide transformation. Woz Digital works with executive leaders through every stage.',
+    'The WOZ Approach: three phases of AI adoption from individual confidence to organization-wide transformation. Woz Digital works with executive leaders through every stage.',
 };
 
 function WarmUpIcon() {
@@ -84,7 +84,7 @@ export default function AdvisoryPage() {
             AI transformation isn&rsquo;t a project. It&rsquo;s a sequence of the right moves at the right time.
           </h1>
           <p className="font-[family-name:var(--font-montserrat)] text-white/65 text-base max-w-xl leading-relaxed">
-            We work with leaders through three phases of AI adoption — from building
+            We work with leaders through three phases of AI adoption, from building
             individual confidence all the way to organization-wide transformation. Here&rsquo;s how we do it.
           </p>
         </div>
@@ -181,7 +181,7 @@ export default function AdvisoryPage() {
               </h2>
               <div className="h-1 w-16 rounded-full mb-8 reveal-on-scroll" style={{ background: '#4A6FA5' }} />
               <p className="font-[family-name:var(--font-montserrat)] text-base lg:text-lg leading-relaxed mb-14 reveal-on-scroll" style={{ color: '#4A6FA5' }}>
-                Build confidence before scale. The best AI strategies start with people, not platforms.
+                It starts when one person has a real win on real work. That confidence is what makes everything else possible.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -237,7 +237,7 @@ export default function AdvisoryPage() {
                     Executive Briefing
                   </h3>
                   <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed mb-6">
-                    A decision-framing session for leadership teams. Not a demo day — a structured session that builds alignment before any commitment is made.
+                    A decision-framing session for leadership teams. Not a demo day. A structured session that builds alignment before any commitment is made.
                   </p>
                   <div>
                     <p className="font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#595959] mb-3">
@@ -294,7 +294,7 @@ export default function AdvisoryPage() {
               </h2>
               <div className="h-1 w-16 rounded-full mb-8 reveal-on-scroll" style={{ background: '#566B68' }} />
               <p className="font-[family-name:var(--font-montserrat)] text-base lg:text-lg leading-relaxed mb-14 reveal-on-scroll" style={{ color: '#566B68' }}>
-                Embed AI into how work actually gets done. This is where speed compounds and costs shrink.
+                One person using AI well is 10x. Ten people is 100x. The gap between them isn&rsquo;t technology. It&rsquo;s change management.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -312,7 +312,7 @@ export default function AdvisoryPage() {
                     Discovery + Pilot
                   </h3>
                   <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed mb-6">
-                    Assess your highest-leverage opportunities, architect a solution, and prove it works — with measurable results your team can see.
+                    Assess your highest-leverage opportunities, architect a solution, and prove it works. Measurable results your team can see.
                   </p>
                   <div>
                     <p className="font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#595959] mb-3">
@@ -417,10 +417,10 @@ export default function AdvisoryPage() {
               </h2>
               <div className="h-1 w-16 rounded-full mb-8 reveal-on-scroll" style={{ background: '#001A57' }} />
               <p className="font-[family-name:var(--font-montserrat)] text-base lg:text-lg leading-relaxed mb-14 reveal-on-scroll" style={{ color: '#001A57', opacity: 0.65 }}>
-                Connect the dots across the organization. AI becomes part of how the company thinks, not just how individuals work.
+                AI isn&rsquo;t a separate initiative anymore. It&rsquo;s how your organization runs. Now the question is: what can you do that no one else in your industry can?
               </p>
 
-              {/* Single service — Fractional AI Leadership — full width */}
+              {/* Single service: Fractional AI Leadership (full width) */}
               <div className="bg-white border border-[#001A57]/8 rounded-lg p-8 lg:p-10 hover-lift reveal-on-scroll">
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-start">
                   <div>
@@ -436,7 +436,7 @@ export default function AdvisoryPage() {
                       Fractional AI Leadership
                     </h3>
                     <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed">
-                      Full embedded Chief AI Officer support — building, governing, and coaching across the organization. For companies serious about sustained transformation, not one-off projects.
+                      Full embedded Chief AI Officer support: building, governing, and coaching across the organization. For companies serious about sustained transformation, not one-off projects.
                     </p>
                   </div>
                   <div className="md:w-64 shrink-0">

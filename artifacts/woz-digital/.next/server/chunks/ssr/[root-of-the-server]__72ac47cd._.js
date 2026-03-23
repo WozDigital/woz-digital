@@ -267,7 +267,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$artifacts$2f$woz$2d$digital$
 ;
 const metadata = {
     title: 'How We Help',
-    description: 'The WOZ Approach — three phases of AI adoption from individual confidence to organization-wide transformation. Woz Digital works with executive leaders through every stage.'
+    description: 'The WOZ Approach: three phases of AI adoption from individual confidence to organization-wide transformation. Woz Digital works with executive leaders through every stage.'
 };
 function WarmUpIcon() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -852,7 +852,7 @@ function AdvisoryPage() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "font-[family-name:var(--font-montserrat)] text-white/65 text-base max-w-xl leading-relaxed",
-                            children: "We work with leaders through three phases of AI adoption — from building individual confidence all the way to organization-wide transformation. Here’s how we do it."
+                            children: "We work with leaders through three phases of AI adoption, from building individual confidence all the way to organization-wide transformation. Here’s how we do it."
                         }, void 0, false, {
                             fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                             lineNumber: 86,
@@ -1123,7 +1123,7 @@ function AdvisoryPage() {
                                                 style: {
                                                     color: '#4A6FA5'
                                                 },
-                                                children: "Build confidence before scale. The best AI strategies start with people, not platforms."
+                                                children: "It starts when one person has a real win on real work. That confidence is what makes everything else possible."
                                             }, void 0, false, {
                                                 fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                                                 lineNumber: 183,
@@ -1255,7 +1255,7 @@ function AdvisoryPage() {
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                 className: "font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed mb-6",
-                                                                children: "A decision-framing session for leadership teams. Not a demo day — a structured session that builds alignment before any commitment is made."
+                                                                children: "A decision-framing session for leadership teams. Not a demo day. A structured session that builds alignment before any commitment is made."
                                                             }, void 0, false, {
                                                                 fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                                                                 lineNumber: 239,
@@ -1419,7 +1419,7 @@ function AdvisoryPage() {
                                                 style: {
                                                     color: '#566B68'
                                                 },
-                                                children: "Embed AI into how work actually gets done. This is where speed compounds and costs shrink."
+                                                children: "One person using AI well is 10x. Ten people is 100x. The gap between them isn’t technology. It’s change management."
                                             }, void 0, false, {
                                                 fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                                                 lineNumber: 296,
@@ -1460,7 +1460,7 @@ function AdvisoryPage() {
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                 className: "font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed mb-6",
-                                                                children: "Assess your highest-leverage opportunities, architect a solution, and prove it works — with measurable results your team can see."
+                                                                children: "Assess your highest-leverage opportunities, architect a solution, and prove it works. Measurable results your team can see."
                                                             }, void 0, false, {
                                                                 fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                                                                 lineNumber: 314,
@@ -1740,7 +1740,7 @@ function AdvisoryPage() {
                                                     color: '#001A57',
                                                     opacity: 0.65
                                                 },
-                                                children: "Connect the dots across the organization. AI becomes part of how the company thinks, not just how individuals work."
+                                                children: "AI isn’t a separate initiative anymore. It’s how your organization runs. Now the question is: what can you do that no one else in your industry can?"
                                             }, void 0, false, {
                                                 fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                                                 lineNumber: 419,
@@ -1782,7 +1782,7 @@ function AdvisoryPage() {
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                     className: "font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed",
-                                                                    children: "Full embedded Chief AI Officer support — building, governing, and coaching across the organization. For companies serious about sustained transformation, not one-off projects."
+                                                                    children: "Full embedded Chief AI Officer support: building, governing, and coaching across the organization. For companies serious about sustained transformation, not one-off projects."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/artifacts/woz-digital/app/advisory/page.tsx",
                                                                     lineNumber: 438,
