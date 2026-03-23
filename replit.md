@@ -67,15 +67,32 @@ Woz Digital marketing website for a premium AI consulting firm. React + Vite SPA
 **Components:**
 - `src/components/Navbar.tsx` — Sticky nav, transparent → solid navy on scroll, mobile hamburger menu
 - `src/components/Footer.tsx` — Dark navy 3-column footer with SVG node-and-line network pattern
-- `src/components/FooterCTABand.tsx` — Full-width reusable CTA band above footer on every page
-- `src/components/Layout.tsx` — Shared layout wrapping all pages (nav + footer + CTA band)
+- `src/components/FooterCTABand.tsx` — Full-width reusable CTA band (used on individual pages only, not in layout)
+- `src/components/HomeHero.tsx` — Client component with Ken Burns bg, parallax scroll, staggered text reveal, scroll indicator
+- `src/components/Dividers.tsx` — WaveNavyToCream, DiagonalCreamToNavy, ArcNavyToCream, GradientNavyToCream
+- `src/components/ScrollRevealProvider.tsx` — IntersectionObserver for .reveal-on-scroll elements
+
+**Animation System (globals.css):**
+- `.reveal-on-scroll` — Base fade-up reveal (IntersectionObserver via ScrollRevealProvider)
+- `.reveal-on-scroll.slide-right` — Slide-in from right variant (falls back to fade-up on mobile)
+- `.reveal-on-scroll.scale-in` — Scale-up reveal with one-time pulseGlow animation
+- `.reveal-on-scroll.line-expand` — Horizontal line scaleX animation
+- `.reveal-on-scroll.woz-line-draw` — SVG stroke-dashoffset line draw
+- `.hero-fade-in` — Page-load staggered text reveal (CSS animation with delays)
+- `.animate-ken-burns` — Slow 20s zoom cycle for hero background
+- All animations respect `prefers-reduced-motion: reduce`
 
 **Pages:**
-- `/` — Homepage with full-bleed hero (forest/fog Unsplash photo + navy overlay, asymmetric treatment)
-- `/point-of-view` — Placeholder article grid
-- `/advisory` — Executive advisory services (placeholder)
-- `/about` — Firm biography + portrait placeholder
-- `/lets-talk` — Contact form (placeholder)
+- `/` — Homepage: Hero (parallax forest bg, staggered reveal, scroll indicator), Problem section (sentence reveals, animated line), What We Believe preview (left/right with sage accent, slide-in beliefs), WOZ Approach preview (animated circles, line draw, pulse glow), Social proof (decorative quotation marks, network pattern bg), Compact CTA
+- `/point-of-view` — Network-node SVG hero, geometric thesis bg, Core Beliefs cards, WOZ Approach section, executive advisory CTA
+- `/advisory` — WOZ methodology deep-dive with Warm-Up/Operate/Zoom phases
+- `/about` — Founder bio with headshot, Behavioral Science section, What We Are Not cards
+- `/lets-talk` — Contact form
+
+**Global Rules:**
+- Zero em-dashes across all pages (use pipes, commas, or sentence restructuring)
+- Images: `/hero-forest.jpg` (Matt's autumn forest), `/matt-wozniak.jpg` (headshot), `/logo-white.png`
+- Dividers: Wave (hero transitions), Diagonal (cream-to-navy), Arc (navy-to-cream)
 
 **Dev command:** `pnpm --filter @workspace/woz-digital run dev`
 **Port:** 21150 (proxied at `/`)

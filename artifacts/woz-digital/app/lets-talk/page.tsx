@@ -6,7 +6,7 @@ import FooterCTABand from '@/components/FooterCTABand';
 export const metadata: Metadata = {
   title: "Let's Talk",
   description:
-    'Request a strategy call with Woz Digital. A real conversation — not a sales pitch.',
+    'Request a strategy call with Woz Digital. A real conversation, not a sales pitch.',
 };
 
 export default function LetsTalkPage() {

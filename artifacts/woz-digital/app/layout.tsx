@@ -21,7 +21,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Woz Digital — AI Strategy & Executive Advisory',
+    default: 'Woz Digital | AI Strategy & Executive Advisory',
     template: '%s | Woz Digital',
   },
   description:
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Woz Digital',
-    title: 'Woz Digital — AI Strategy & Executive Advisory',
+    title: 'Woz Digital | AI Strategy & Executive Advisory',
     description:
       'Helping executives cut through AI noise and take decisive action.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Woz Digital — AI Strategy & Executive Advisory',
+    title: 'Woz Digital | AI Strategy & Executive Advisory',
     description:
       'Helping executives cut through AI noise and take decisive action.',
   },

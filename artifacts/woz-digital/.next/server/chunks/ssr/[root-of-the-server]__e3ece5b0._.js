@@ -445,19 +445,19 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$artifacts$2f$woz$2d$digital$
 ;
 const metadata = {
     title: {
-        default: 'Woz Digital — AI Strategy & Executive Advisory',
+        default: 'Woz Digital | AI Strategy & Executive Advisory',
         template: '%s | Woz Digital'
     },
     description: 'Woz Digital helps senior executives cut through AI noise and take decisive action. Premium AI strategy consulting and executive advisory.',
     openGraph: {
         type: 'website',
         siteName: 'Woz Digital',
-        title: 'Woz Digital — AI Strategy & Executive Advisory',
+        title: 'Woz Digital | AI Strategy & Executive Advisory',
         description: 'Helping executives cut through AI noise and take decisive action.'
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Woz Digital — AI Strategy & Executive Advisory',
+        title: 'Woz Digital | AI Strategy & Executive Advisory',
         description: 'Helping executives cut through AI noise and take decisive action.'
     }
 };

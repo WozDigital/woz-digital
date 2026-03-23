@@ -1,0 +1,210 @@
+# Homepage — Full Content & Design Overhaul
+
+Complete content and design overhaul of the homepage. This is the front door of the entire site and should feel like the most polished, premium page. Think Apple product page, Stripe homepage, or a high-end consulting firm. Every section should feel intentional, every transition smooth, every interaction considered. Brand colors: Navy #001A57, Slate Blue #4A6FA5, Sage #566B68, Cream #FAFBF3. Fonts: Raleway for headlines, Montserrat for body.
+
+**GLOBAL RULES:**
+- No em-dashes (—) anywhere on this page. Find and replace all existing em-dashes. This is critical.
+- Every section should have scroll-driven animation. Nothing should be static on load except the hero.
+- Transitions between sections should feel seamless, not blocky. Use angled dividers, gradient fades, or subtle overlapping layers between background color changes.
+- All animations use IntersectionObserver, trigger once, and are subtle/professional. No bouncing, no aggressive transforms, no parallax overuse.
+
+---
+
+## 1. HERO SECTION
+
+**Eyebrow label (replace):** "AI STRATEGY · EXECUTIVE CLARITY"
+
+**Headline:** Keep "Cut through the noise. Act with conviction." (no change)
+
+**Subtitle (replace):** "Woz Digital equips senior executives with the clarity they need to act on AI, not react to it. Before the noise makes the decision for them."
+
+**Buttons:** Keep both "Request a Strategy Call" and "Read Our Point of View" (no change)
+
+**Background image:** Replace the current forest image with a new uploaded image (Matt will provide his own forest photo). Maintain the same dark overlay treatment for text readability.
+
+**Design enhancements:**
+- The hero headline should use a staggered text reveal on page load. "Cut through the noise." appears first (fade-up, 0.3s), then "Act with conviction." fades up 0.2s after (slightly different opacity treatment — the second line could render in Slate Blue #4A6FA5 instead of white to create visual contrast, matching the current design where the second line is a different color).
+- The subtitle should fade in 0.4s after the headline completes.
+- Buttons fade in together 0.2s after the subtitle.
+- Add a very subtle Ken Burns effect to the background forest image (slow zoom from 100% to 105% over 20 seconds). This gives the hero a living, breathing quality without being distracting.
+- Add a subtle scroll indicator at the bottom of the hero (a thin animated chevron or line that pulses gently, encouraging the user to scroll down).
+- As the user scrolls past the hero, the background image should have a subtle parallax effect (scrolls at 70% speed of the content) and the text should fade to 0 opacity by the time the hero is 60% scrolled past.
+
+---
+
+## 2. THE PROBLEM SECTION (NEW — insert after hero)
+
+**Content:**
+
+The problem isn't awareness. Every executive knows AI matters. The problem is that no one is showing you what it actually looks like to get it right. Not in theory. In your business, with your team, on your timeline.
+
+**Design enhancements:**
+- Cream background. Centered text.
+- Use a larger-than-body font size (1.4rem-1.6rem / 22-26px in Montserrat Medium). This should feel like an editorial pull-quote, not a paragraph.
+- No section header or eyebrow label. Let the text speak for itself.
+- The text should animate in using a word-by-word or sentence-by-sentence reveal. Each sentence fades up in sequence with a short stagger (150ms between sentences). "The problem isn't awareness." appears first, then "Every executive knows AI matters." and so on. This creates a rhythm that mirrors how someone would read it out loud — deliberate and punchy.
+- Add a subtle geometric accent element — a thin Slate Blue line (2px) that draws itself horizontally across the section as the user scrolls into it (CSS animation, starts from center and expands outward to about 30% of the section width). Positioned below the text as a visual punctuation mark.
+- The transition from the hero into this section should use an angled divider (the wave that currently exists works, but consider making it slightly more pronounced).
+
+---
+
+## 3. WHAT WE BELIEVE PREVIEW SECTION
+
+**Keep the existing left/right layout.** Update the content.
+
+**Left side headline:** "Most AI initiatives fail at the executive level, not the technology level."
+
+**Right side — replace all three belief points:**
+
+**Your competitive advantage isn't automatable.**
+If you can hand your edge to a machine, so can your competitor. The real win is making your organization irreplaceable.
+
+**Leadership is the bottleneck, not technology.**
+The organizations winning with AI aren't the ones with the best tools. They're the ones whose leaders asked the right questions first.
+
+**Prove it before you scale it.**
+Start small. Measure what actually happened. Scale what works.
+
+**Design enhancements:**
+- The left-side headline should use a fade-up animation when scrolled into view. The text should feel weighty — consider a slightly larger font size than currently used, or adding a subtle Navy text-shadow (0 1px 2px rgba(0,26,87,0.1)) for depth.
+- The three belief points on the right should stagger in from the right side (slide-in + fade, 20px horizontal travel, 150ms stagger between each). Each belief point title should be in Navy, with the supporting sentence in Dark Grey #333333.
+- Add a thin vertical accent line in Sage #566B68 between the left headline and the right belief points (visible on desktop, hidden on mobile). This creates a visual "divider" that implies "here's what we see / here's what we believe about it."
+- On hover, each belief point title should subtly shift color from Navy to Slate Blue (0.3s transition). This hints that they're clickable/linked to the full What We Believe page.
+- Add a "Read more →" link below the three belief points, styled in Slate Blue, that links to the What We Believe page. On hover, the arrow should animate rightward by 4px.
+
+---
+
+## 4. REMOVE STATS SECTION
+
+**Completely remove** the navy stats band (26/day, 4 weeks, 1 session). Do not replace with anything. Just remove the section entirely.
+
+---
+
+## 5. THE WOZ APPROACH PREVIEW SECTION (NEW — replaces Executive Advisory section)
+
+**Remove the entire "Executive Advisory, Built Around You" section** (the HOW WE WORK section with Strategic Orientation, Conviction Framework, Ongoing Partnership cards and the "Explore the Advisory" button). Replace with:
+
+**Eyebrow label:** "OUR METHODOLOGY"
+**Headline:** "The WOZ Approach"
+
+**Warm-Up — Individual Adoption**
+"Build confidence from the ground up. One person, one real win."
+
+**Operate — Team & Department Scaling**
+"Where individual adoption meets organizational architecture. This is where most companies stall."
+
+**Zoom — Organization-Wide Transformation**
+"AI isn't a project anymore. It's how your organization thinks and operates."
+
+**Below the phases, add a link:** "See how we work →" linking to the How We Help page.
+
+**Design enhancements:**
+- Cream background with a very subtle network-node geometric pattern at ~5% opacity (lighter than the What We Believe page treatment, just enough to add texture).
+- The W-O-Z circles should use the same visual system as the other pages: O circle ~20-25% larger than W and Z, connecting line progressively thicker left to right.
+- **Scroll-driven progressive reveal:** As the user scrolls into this section, the experience should feel like a journey unfolding:
+  1. The "OUR METHODOLOGY" eyebrow and "The WOZ Approach" headline fade in first.
+  2. The connecting line draws itself from left to right (CSS stroke-dasharray animation, ~1.5s).
+  3. The W circle appears with a subtle scale-up (0.8 → 1.0) and its label/description fades in below it.
+  4. 300ms later, the O circle appears the same way (scaling slightly larger to its final size).
+  5. 300ms later, the Z circle appears.
+  6. The "See how we work →" link fades in last.
+- Each circle should have a subtle pulse glow on its border when it first appears (one-time animation, not repeating). W pulses in Slate Blue, O in Sage, Z in Navy.
+- On hover, each circle should subtly scale up (1.0 → 1.05) and its description text should become slightly bolder or shift color, indicating interactivity.
+- The transition from the Beliefs section into this section should use an angled divider or a subtle gradient fade rather than a hard line between cream sections. Even though both are cream, a thin horizontal rule or a slight background shade difference (e.g., the beliefs section at #FAFBF3, this section at #F5F6EE) would create visual separation.
+
+---
+
+## 6. SOCIAL PROOF SECTION (NEW)
+
+**Content:**
+
+"Your people-first approach was very refreshing. I appreciated your thoughts about how tasks that can be automated shouldn't always be automated."
+— Director of Finance, Mid-Market Organization
+
+**Design enhancements:**
+- Navy background with the network-node geometric pattern from the footer rendered at 8-10% opacity. This visually ties the quote section to the footer and creates a sense of the brand's visual identity wrapping the page.
+- Use an angled divider (3-4 degree diagonal clip) at the top edge transitioning from cream to navy. This should mirror the treatment used on the What We Believe page quote band.
+- The quote text should be in white, rendered in Raleway (not Montserrat) at a larger size (~1.5rem/24px) with a subtle italic treatment to feel like an actual spoken quote.
+- The quote should fade in on scroll, with the attribution line ("— Director of Finance...") fading in 0.3s after the quote text.
+- Add oversized quotation marks as a design element — a large opening quote mark in Slate Blue at ~15% opacity positioned behind/above the quote text (decorative, not functional). This is a classic editorial treatment that adds sophistication.
+- Bottom edge of this section should also use an angled divider transitioning from navy to the next section's background.
+
+---
+
+## 7. BOTTOM CTA SECTION (REPLACE)
+
+**Remove the entire "The window for competitive advantage is closing" section.** Replace with:
+
+**Headline:** "Clarity starts with a single conversation."
+
+**Button:** "Request a Strategy Call"
+
+**Design enhancements:**
+- Navy background (continuous from the social proof section above — no divider between them, they should feel like one connected navy zone that starts with the quote and ends with the CTA).
+- The headline should be significantly smaller than the previous "window for competitive advantage" treatment. Use Raleway Bold at ~2rem/32px instead of the massive display size that was there before. Centered. White text.
+- The button should have a hover state: on hover, the button background lightens slightly (from Slate Blue to a lighter shade), the button scales up subtly (1.0 → 1.02), and a soft box-shadow appears (0 4px 20px rgba(74,111,165,0.4)). The transition should be smooth (0.3s ease).
+- Minimal vertical padding — this section should feel compact and intentional. Roughly 40-50% of the height of the previous CTA section.
+- The headline should fade in on scroll, with the button fading in 0.2s after.
+- The footer should flow naturally from this section (both navy). No hard divider between CTA and footer. The footer's network-node pattern should feel like a continuation of the visual language from the social proof section above.
+
+---
+
+## 8. GLOBAL SCROLL INTERACTION SUMMARY
+
+The homepage should feel alive and responsive to scrolling. Here's the complete scroll interaction map from top to bottom:
+
+1. **Hero (on load):** Staggered headline reveal → subtitle fade → buttons fade → Ken Burns on background image
+2. **Hero (on scroll):** Parallax background (70% speed) + text opacity fade-out
+3. **Scroll indicator:** Subtle animated chevron at bottom of hero
+4. **Problem section:** Sentence-by-sentence text reveal + horizontal line animation
+5. **Beliefs section:** Left headline fade-up + right belief points stagger-in from right
+6. **WOZ Approach:** Progressive line-draw + sequential circle reveals with pulse glow
+7. **Social proof:** Angled divider + quote fade-in + attribution stagger
+8. **Bottom CTA:** Headline fade + button fade
+
+Use IntersectionObserver with threshold values appropriate to each section (typically 0.2-0.3 so animations trigger when the section is 20-30% visible). All animations trigger once only — they do not replay on scroll back up. No animation should last longer than 1.5s. Stagger delays should never exceed 300ms between elements. The overall feel should be: elegant, deliberate, unhurried. Like turning pages in a high-end magazine, not watching a motion graphics reel.
+
+---
+
+## 9. RESPONSIVE DESIGN NOTES
+
+- On mobile (< 768px): reduce all animation complexity. Staggered reveals become simple fade-ins. Parallax is disabled. Ken Burns is disabled. The WOZ circles stack vertically instead of horizontally.
+- On tablet (768-1024px): keep most animations but reduce horizontal travel distances (slide-ins become 10px instead of 20px). WOZ circles can remain horizontal but with tighter spacing.
+- Ensure all text remains readable at every breakpoint. The Problem section pull-quote text should scale down gracefully on mobile (1.2rem minimum).
+- Touch devices: disable all hover effects. Belief point color shifts and button hover states should only apply on desktop.
+
+---
+
+## FINAL CHECKLIST
+
+- [ ] Hero eyebrow updated to "AI STRATEGY · EXECUTIVE CLARITY"
+- [ ] Hero subtitle replaced (no em-dashes)
+- [ ] Hero staggered text reveal animation implemented
+- [ ] Hero Ken Burns background effect implemented
+- [ ] Hero parallax scroll effect implemented
+- [ ] Scroll indicator added to hero
+- [ ] Forest background image swapped (Matt will provide new image)
+- [ ] New Problem section inserted with sentence-by-sentence reveal
+- [ ] Horizontal line animation in Problem section
+- [ ] What We Believe preview belief points updated (all three)
+- [ ] Vertical Sage accent line between left/right in Beliefs section
+- [ ] Belief points stagger-in animation from right
+- [ ] Stats section (26/day, 4 weeks, 1 session) completely removed
+- [ ] Executive Advisory section completely removed
+- [ ] WOZ Approach preview section added with animated circle reveals
+- [ ] WOZ connecting line draw animation implemented
+- [ ] Circle pulse glow animations implemented
+- [ ] "See how we work →" link added below WOZ circles
+- [ ] Social proof quote section added with decorative quotation marks
+- [ ] Angled dividers at cream-to-navy transitions
+- [ ] Network-node pattern at low opacity in navy sections
+- [ ] Bottom CTA replaced with "Clarity starts with a single conversation."
+- [ ] CTA button hover state implemented
+- [ ] "The window for competitive advantage is closing" section removed
+- [ ] No em-dashes anywhere on the page
+- [ ] All fonts: Raleway for headlines, Montserrat for body
+- [ ] All colors match brand palette
+- [ ] All scroll animations trigger once via IntersectionObserver
+- [ ] Responsive behavior verified (mobile, tablet, desktop)
+- [ ] Hover effects disabled on touch devices
+- [ ] Page feels premium, polished, and intentional from top to bottom
