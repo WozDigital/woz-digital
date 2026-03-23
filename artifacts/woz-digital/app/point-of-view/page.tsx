@@ -384,7 +384,7 @@ export default function PointOfViewPage() {
             There&rsquo;s a deeper level of partnership for the leaders who want it.
           </h2>
           <p className="font-[family-name:var(--font-montserrat)] text-white/60 text-sm leading-relaxed mb-8 max-w-2xl mx-auto reveal-on-scroll" style={{ transitionDelay: '100ms' }}>
-            Executive AI Advisory is how we work with leaders who want ongoing strategic clarity, not just a project. A private, confidential relationship built around your business, your decisions, and your pace. No implementation. No deliverables. Just the thinking partner most executives wish they had as AI reshapes their industry.
+            A private, confidential advisory relationship built around your business, your decisions, and your pace. The thinking partner most executives wish they had.
           </p>
           <Link
             href="#"
