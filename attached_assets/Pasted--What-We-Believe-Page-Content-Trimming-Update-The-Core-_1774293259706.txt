@@ -1,0 +1,48 @@
+# What We Believe Page — Content Trimming Update
+
+The Core Beliefs cards and WOZ Approach descriptions are too long for their visual containers. Trim them as specified below. No structural or design changes. Keep everything else on the page as-is.
+
+---
+
+## 1. CORE BELIEFS CARDS — Replace body copy only (keep titles and numbered format)
+
+**Card 01 — Your competitive advantage isn't automatable.**
+If you can hand your edge to a machine, so can your competitor. The organizations that win with AI aren't replacing the most people. They're making their people impossible to replicate and serving their customers better than anyone else can.
+
+**Card 02 — We build capability, not dependency.**
+Most consultancies build lock-in. We build teams that don't need us to function. Every engagement is designed to transfer knowledge, not hoard it. You don't need a guide to climb the mountain. But the right one gets you there faster and seeing things you'd miss on your own.
+
+**Card 03 — Leadership is the bottleneck, not technology.**
+The companies that struggle with AI aren't the ones with the wrong platform or budget. They're the ones where the people making decisions weren't equipped to lead through the shift. AI needs leaders who know what to ask and how to bring their people with them.
+
+**Card 04 — Prove it before you scale it.**
+The organizations that win with AI aren't the ones with the biggest pilots. They're the ones with the clearest proof. Start small. Measure what actually happened. Scale what works. Most AI roadmaps are built on assumptions. Ours are built on results.
+
+---
+
+## 2. WOZ APPROACH DESCRIPTIONS — Replace the paragraph under each phase title
+
+**Warm-Up:**
+Every transformation starts with one person having a real win on real work. Not a demo. Not a slide deck. The confidence from that first win is what makes everything else possible.
+
+**Operate:**
+One person using AI well is 10x. Ten people is 100x. The gap between them isn't technology. It's change management and architecture. This is where most companies stall, and where the real ROI compounds.
+
+**Zoom:**
+By this point, AI isn't a separate initiative anymore. It's how your organization runs. Now the question is: what can you do that nobody else in your industry is doing? This is where you get to world-class.
+
+---
+
+## 3. GLOBAL REMINDER
+
+- No em-dashes anywhere on the page
+- Do not change any other content, design, or layout
+
+---
+
+## CHECKLIST
+
+- [ ] All four Core Beliefs card bodies replaced with shorter versions
+- [ ] All three WOZ Approach phase descriptions replaced with shorter versions
+- [ ] No em-dashes on the page
+- [ ] No other changes made

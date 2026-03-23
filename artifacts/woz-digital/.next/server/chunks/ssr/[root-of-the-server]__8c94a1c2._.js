@@ -600,25 +600,25 @@ const pillars = [
     {
         number: '01',
         title: "Your competitive advantage isn't automatable.",
-        body: "The biggest risk in AI isn't falling behind. It's automating away the things that make you different. If you can hand your edge to a machine, so can your competitor. The organizations that win with AI aren't the ones replacing the most people. They're the ones making their people impossible to replicate and using AI to serve their customers better than anyone else can. That's where real competitive advantage lives. Not in efficiency. In experience.",
+        body: "If you can hand your edge to a machine, so can your competitor. The organizations that win with AI aren't replacing the most people. They're making their people impossible to replicate and serving their customers better than anyone else can.",
         borderColor: '#566B68'
     },
     {
         number: '02',
         title: 'We build capability, not dependency.',
-        body: "Most consultancies build lock-in. We build teams that don't need us to function. Every engagement is designed to transfer knowledge, not hoard it. We teach your people how to think about AI, how to use it, and how to keep getting better at it after we leave. You don't need a guide to climb the mountain. But the right guide gets you there faster, safer, and seeing things you'd miss on your own. That's the relationship we want.",
+        body: "Most consultancies build lock-in. We build teams that don't need us to function. Every engagement is designed to transfer knowledge, not hoard it. You don't need a guide to climb the mountain. But the right one gets you there faster and seeing things you'd miss on your own.",
         borderColor: '#4A6FA5'
     },
     {
         number: '03',
         title: 'Leadership is the bottleneck, not technology.',
-        body: "Every organization has access to the same AI tools. The difference is who's leading the charge. The companies that struggle with AI aren't the ones with the wrong platform or the wrong budget. They're the ones where the people making decisions weren't equipped to lead through the shift. AI doesn't need a better tech stack. It needs leaders who know what questions to ask, when to move, and how to bring their people with them.",
+        body: "The companies that struggle with AI aren't the ones with the wrong platform or budget. They're the ones where the people making decisions weren't equipped to lead through the shift. AI needs leaders who know what to ask and how to bring their people with them.",
         borderColor: '#001A57'
     },
     {
         number: '04',
         title: 'Prove it before you scale it.',
-        body: "The organizations that win with AI aren't the ones with the biggest pilots. They're the ones with the clearest proof. Start small. Measure what actually happened. Then scale what works. Most AI roadmaps are built on assumptions. Ours are built on results. Every engagement starts with something real, something measurable, and something your team can point to and say \"that worked\" before we ever talk about what's next.",
+        body: "The organizations that win with AI aren't the ones with the biggest pilots. They're the ones with the clearest proof. Start small. Measure what actually happened. Scale what works. Most AI roadmaps are built on assumptions. Ours are built on results.",
         borderColor: '#566B68'
     }
 ];
@@ -628,21 +628,21 @@ const wozPhases = [
         phase: 'Warm-Up',
         color: '#4A6FA5',
         label: 'Individual Adoption',
-        body: "Every transformation starts with one person having a moment where AI clicks. Not a demo. Not a slide deck. A real win on real work. That's what Warm-Up is about. We help individuals cut through the noise, stop experimenting aimlessly, and start seeing results they can feel. The confidence that comes from that first win is what makes everything else possible. Without it, nothing scales."
+        body: "Every transformation starts with one person having a real win on real work. Not a demo. Not a slide deck. The confidence from that first win is what makes everything else possible."
     },
     {
         letter: 'O',
         phase: 'Operate',
         color: '#566B68',
         label: 'Team & Department Scaling',
-        body: "Getting one person to use AI well is a 10x improvement. Getting ten people there is 100x. But the gap between those two isn't technology. It's change management. Operate is where individual wins become organizational capability. We help you take what works and scale it across teams, departments, and workflows. This is where most companies stall, because scaling AI requires a fundamentally different skillset than adopting it. The ROI that compounds here is what makes everything else worth it."
+        body: "One person using AI well is 10x. Ten people is 100x. The gap between them isn't technology. It's change management and architecture. This is where most companies stall, and where the real ROI compounds."
     },
     {
         letter: 'Z',
         phase: 'Zoom',
         color: '#001A57',
         label: 'Organization-Wide Transformation',
-        body: "By this point, AI isn't a separate initiative anymore. It's just how your organization runs. Your teams are adopted. Your workflows are scaling. Now the question becomes: what can we do that nobody else in our industry is doing? Zoom is where AI becomes a creative advantage. Finding non-obvious applications, staying ahead of competitors, and building the kind of capabilities that make your organization unmatchable. Anyone can get to good enough. This is where you get to world-class."
+        body: "By this point, AI isn't a separate initiative anymore. It's how your organization runs. Now the question is: what can you do that nobody else in your industry is doing? This is where you get to world-class."
     }
 ];
 const articles = [
