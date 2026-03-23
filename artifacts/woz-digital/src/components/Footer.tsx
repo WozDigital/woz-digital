@@ -69,7 +69,6 @@ export default function Footer() {
             </div>
             <nav className="flex flex-col gap-3">
               {[
-                { label: 'Home', href: '/' },
                 { label: 'What We Believe', href: '/point-of-view' },
                 { label: 'How We Help', href: '/advisory' },
                 { label: 'About', href: '/about' },

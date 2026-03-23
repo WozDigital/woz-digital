@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
   { href: '/point-of-view', label: 'What We Believe' },
   { href: '/advisory', label: 'How We Help' },
   { href: '/about', label: 'About' },
