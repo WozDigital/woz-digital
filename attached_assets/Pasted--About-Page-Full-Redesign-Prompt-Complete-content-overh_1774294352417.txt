@@ -1,0 +1,111 @@
+# About Page — Full Redesign Prompt
+
+Complete content overhaul of the About page. Replace all existing content with the sections below. Brand colors: Navy #001A57, Slate Blue #4A6FA5, Sage #566B68, Cream #FAFBF3. Fonts: Raleway for headlines, Montserrat for body.
+
+**GLOBAL RULE: No em-dashes (—) anywhere on this page. This is critical.**
+
+---
+
+## 1. HERO SECTION
+
+**Eyebrow label:** "ABOUT"
+
+**Headline (replace):** "The companies I work with don't need more AI. They need someone who tells them the truth about it."
+
+**Subtitle (replace):** "Not better technology. Better thinking."
+
+**Design:** Keep the same navy background treatment as other pages. Consistent with site-wide hero styling.
+
+---
+
+## 2. THE FOUNDER SECTION
+
+**Remove the current "The Firm" section entirely.** Replace with the following.
+
+**Section title:** "The Founder"
+
+**Layout:** Professional headshot on the left (use the sport coat portrait photo from wozdigital.ai/about — the solo headshot of Matt, not the couple photo). Content on the right.
+
+**Content:**
+
+I've spent 15+ years helping B2B organizations adopt technology and stay competitive. I've sold enterprise solutions to Fortune 1000 companies, managed offshore development teams, and watched from the inside as organizations spent millions on tools they never fully used.
+
+When AI hit, the same pattern was repeating. Companies racing to adopt, automating everything they could, and in the process erasing the very things that made them hard to compete with. The technology worked. The strategy didn't.
+
+Woz Digital exists to fix that gap. Not by building AI systems, but by helping the leaders responsible for these decisions think clearly about what to adopt, what to protect, and how to bring their people along for the ride.
+
+---
+
+## 3. WHERE STRATEGY MEETS BEHAVIORAL SCIENCE SECTION
+
+**New section after The Founder.** This does NOT have a photo.
+
+**Section title:** "Where Strategy Meets Behavioral Science"
+
+**Content:**
+
+Most AI consultancies focus on the technology. We focus on the people who have to use it. Dr. Bridget Wozniak, a licensed psychologist, was instrumental in shaping the WOZ methodology. She saw what I was missing: AI adoption isn't about teaching people to use tools. It's about understanding how people respond to change.
+
+Her expertise in cognitive load, decision fatigue, and habit formation reshaped how we approach every engagement. Instead of just asking "what can AI do?", we ask "how will people actually adopt this?" That shift is why our clients get results that stick. Workshop participants leave with clarity, not overwhelm. Pilots get adopted, not shelved. Teams build capability, not dependency.
+
+**Design notes:** This section should feel distinct from The Founder section. Consider a cream background with a subtle accent element (Sage left border or a small geometric detail). No photo in this section.
+
+---
+
+## 4. REMOVE STATS SECTION
+
+**Completely remove** the three stats cards (200+ Executive Engagements, 12 Industries Served, 94% Decision Confidence Rate). Do not replace with anything. This section should not exist on the page.
+
+---
+
+## 5. WHAT WE ARE NOT SECTION
+
+**Keep the section title "What We Are Not" and the three-card layout.** Replace the card content:
+
+**Card 1 — Not a technology vendor**
+"We have no software to sell. Our only incentive is your clarity."
+
+**Card 2 — Not a traditional consultancy**
+"We don't build dependency. Every engagement is designed to make your team stronger, not more reliant on us."
+
+**Card 3 — Not a training program**
+"We teach skills, not slides. Every workshop is built around your real work, your real tools, and your real problems."
+
+**Design:** Keep the existing card styling. Add colored top borders to match the What We Believe page treatment: Card 1 Sage #566B68, Card 2 Slate Blue #4A6FA5, Card 3 Navy #001A57.
+
+---
+
+## 6. BOTTOM CTA SECTION
+
+**Remove the entire "The window for competitive advantage is closing" section.** Replace with:
+
+**Headline:** "If this resonates, let's talk."
+
+**Button:** "Start a Conversation" (links to the contact/strategy call page)
+
+**Design:** Navy background. Keep it compact and understated. This should feel like a personal invitation, not a sales billboard. Smaller headline than the previous version. Subtle fade-in on scroll. Minimal vertical padding.
+
+---
+
+## 7. REMOVE "PORTRAIT — COMING SOON" PLACEHOLDER
+
+The grey placeholder box with "Portrait — Coming Soon" text must be removed and replaced with the actual headshot image in The Founder section as described above.
+
+---
+
+## FINAL CHECKLIST
+
+- [ ] Hero headline and subtitle replaced
+- [ ] "The Firm" section replaced with "The Founder" section
+- [ ] Sport coat headshot displayed next to The Founder content
+- [ ] "Where Strategy Meets Behavioral Science" section added after The Founder
+- [ ] Stats section (200+, 12, 94%) completely removed
+- [ ] "What We Are Not" cards updated with new copy
+- [ ] Colored top borders added to "What We Are Not" cards
+- [ ] Bottom CTA replaced with "If this resonates, let's talk."
+- [ ] "The window for competitive advantage is closing" section removed
+- [ ] "Portrait — Coming Soon" placeholder removed
+- [ ] No em-dashes anywhere on the page
+- [ ] All fonts: Raleway for headlines, Montserrat for body
+- [ ] All colors match brand palette
+- [ ] Page is responsive and works on mobile

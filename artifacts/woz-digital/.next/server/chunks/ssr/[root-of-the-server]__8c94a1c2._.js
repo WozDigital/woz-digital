@@ -1270,7 +1270,7 @@ function PointOfViewPage() {
                             style: {
                                 transitionDelay: '100ms'
                             },
-                            children: "Executive AI Advisory is how we work with leaders who want ongoing strategic clarity, not just a project. A private, confidential relationship built around your business, your decisions, and your pace. No implementation. No deliverables. Just the thinking partner most executives wish they had as AI reshapes their industry."
+                            children: "A private, confidential advisory relationship built around your business, your decisions, and your pace. The thinking partner most executives wish they had."
                         }, void 0, false, {
                             fileName: "[project]/artifacts/woz-digital/app/point-of-view/page.tsx",
                             lineNumber: 386,
