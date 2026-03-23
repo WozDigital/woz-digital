@@ -57,6 +57,11 @@
   }
 }
 
+@keyframes heroFade {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(30px); }
+}
+
 @layer utilities {
   .mobile-drawer-enter {
     animation: slideInFromRight 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
@@ -72,6 +77,14 @@
   .reveal-on-scroll.revealed {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-scroll-fade {
+      animation: heroFade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 500px;
+    }
   }
 
   .hover-lift {

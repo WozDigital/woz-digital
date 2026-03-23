@@ -1,0 +1,46 @@
+# How We Help Page — Phase Description Update
+
+A lightweight content update to the "How We Help" page. No structural or design changes. Just replace three phase description lines and clean up em-dashes.
+
+---
+
+## 1. WARM-UP PHASE DESCRIPTION
+
+**Find the one-line description under the "Warm-Up" heading** (currently reads: "Build confidence before scale. The best AI strategies start with people, not platforms.")
+
+**Replace with:**
+"It starts when one person has a real win on real work. That confidence is what makes everything else possible."
+
+---
+
+## 2. OPERATE PHASE DESCRIPTION
+
+**Find the one-line description under the "Operate" heading** (currently reads: "Embed AI into how work actually gets done. This is where speed compounds and costs shrink.")
+
+**Replace with:**
+"One person using AI well is 10x. Ten people is 100x. The gap between them isn't technology. It's change management."
+
+---
+
+## 3. ZOOM PHASE DESCRIPTION
+
+**Find the one-line description under the "Zoom" heading** (currently reads: "Connect the dots across the organization. AI becomes part of how the company thinks, not just how individuals work.")
+
+**Replace with:**
+"AI isn't a separate initiative anymore. It's how your organization runs. Now the question is: what can you do that no one else in your industry can?"
+
+---
+
+## 4. GLOBAL: REMOVE ALL EM-DASHES
+
+Find and replace all em-dashes (—) on the entire How We Help page. Replace with periods, commas, or restructured sentences as appropriate. This includes the service card descriptions (e.g., "Assess your highest-leverage opportunities, architect a solution, and prove it works — with measurable results your team can see" should be rewritten without the em-dash).
+
+---
+
+## CHECKLIST
+
+- [ ] Warm-Up description replaced
+- [ ] Operate description replaced
+- [ ] Zoom description replaced
+- [ ] All em-dashes removed from the entire page (hero, phase descriptions, service cards, CTA)
+- [ ] No other content or design changes made
