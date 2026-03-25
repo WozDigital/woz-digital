@@ -426,8 +426,8 @@ function CaseStudyBlock({ study, index, noAnim }: { study: CaseStudy; index: num
           </>
         ) : (
           <>
-            {contentEl}
-            {imageEl}
+            <div className="order-2 lg:order-1">{contentEl}</div>
+            <div className="order-1 lg:order-2">{imageEl}</div>
           </>
         )}
       </div>
