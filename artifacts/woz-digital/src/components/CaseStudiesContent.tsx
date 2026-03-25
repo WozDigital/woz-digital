@@ -171,42 +171,42 @@ function ElegantShape({
 }
 
 const heroShapes: ShapeConfig[] = [
-  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 2.2 },
-  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 1.8 },
-  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 1.6 },
-  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 2.0, mobileHide: true },
+  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 1.0 },
+  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 0.85 },
+  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 0.75 },
+  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 0.9, mobileHide: true },
 ];
 
 const caseStudyShapeSets: ShapeConfig[][] = [
   [
-    { width: 400, height: 90, rotate: -10, top: '5%', left: '55%', delay: 0.1, opacity: 1.2 },
-    { width: 250, height: 60, rotate: 15, top: '70%', left: '-5%', delay: 0.3, opacity: 1.0 },
-    { width: 300, height: 75, rotate: -20, top: '40%', left: '78%', delay: 0.2, opacity: 0.9, mobileHide: true },
+    { width: 400, height: 90, rotate: -10, top: '5%', left: '55%', delay: 0.1, opacity: 0.6 },
+    { width: 250, height: 60, rotate: 15, top: '70%', left: '-5%', delay: 0.3, opacity: 0.5 },
+    { width: 300, height: 75, rotate: -20, top: '40%', left: '78%', delay: 0.2, opacity: 0.45, mobileHide: true },
   ],
   [
-    { width: 350, height: 85, rotate: 12, top: '8%', left: '-8%', delay: 0.1, opacity: 1.2 },
-    { width: 280, height: 65, rotate: -18, top: '55%', left: '72%', delay: 0.3, opacity: 1.0 },
-    { width: 200, height: 50, rotate: 8, top: '82%', left: '18%', delay: 0.2, opacity: 0.8, mobileHide: true },
+    { width: 350, height: 85, rotate: 12, top: '8%', left: '-8%', delay: 0.1, opacity: 0.6 },
+    { width: 280, height: 65, rotate: -18, top: '55%', left: '72%', delay: 0.3, opacity: 0.5 },
+    { width: 200, height: 50, rotate: 8, top: '82%', left: '18%', delay: 0.2, opacity: 0.4, mobileHide: true },
   ],
   [
-    { width: 450, height: 100, rotate: -14, top: '10%', left: '60%', delay: 0.1, opacity: 1.2 },
-    { width: 300, height: 70, rotate: 20, top: '60%', left: '-6%', delay: 0.3, opacity: 1.0 },
-    { width: 220, height: 55, rotate: -5, top: '35%', left: '82%', delay: 0.2, opacity: 0.9, mobileHide: true },
+    { width: 450, height: 100, rotate: -14, top: '10%', left: '60%', delay: 0.1, opacity: 0.6 },
+    { width: 300, height: 70, rotate: 20, top: '60%', left: '-6%', delay: 0.3, opacity: 0.5 },
+    { width: 220, height: 55, rotate: -5, top: '35%', left: '82%', delay: 0.2, opacity: 0.45, mobileHide: true },
   ],
   [
-    { width: 380, height: 90, rotate: 10, top: '5%', left: '-5%', delay: 0.1, opacity: 1.2 },
-    { width: 260, height: 60, rotate: -15, top: '65%', left: '68%', delay: 0.3, opacity: 1.0 },
-    { width: 320, height: 80, rotate: 18, top: '40%', left: '78%', delay: 0.2, opacity: 0.8, mobileHide: true },
+    { width: 380, height: 90, rotate: 10, top: '5%', left: '-5%', delay: 0.1, opacity: 0.6 },
+    { width: 260, height: 60, rotate: -15, top: '65%', left: '68%', delay: 0.3, opacity: 0.5 },
+    { width: 320, height: 80, rotate: 18, top: '40%', left: '78%', delay: 0.2, opacity: 0.4, mobileHide: true },
   ],
   [
-    { width: 400, height: 95, rotate: -12, top: '8%', left: '58%', delay: 0.1, opacity: 1.2 },
-    { width: 280, height: 65, rotate: 14, top: '55%', left: '-8%', delay: 0.3, opacity: 1.0 },
-    { width: 250, height: 60, rotate: -25, top: '78%', left: '72%', delay: 0.2, opacity: 0.9, mobileHide: true },
+    { width: 400, height: 95, rotate: -12, top: '8%', left: '58%', delay: 0.1, opacity: 0.6 },
+    { width: 280, height: 65, rotate: 14, top: '55%', left: '-8%', delay: 0.3, opacity: 0.5 },
+    { width: 250, height: 60, rotate: -25, top: '78%', left: '72%', delay: 0.2, opacity: 0.45, mobileHide: true },
   ],
 ];
 
 const ctaShapes: ShapeConfig[] = [
-  { width: 300, height: 70, rotate: -10, top: '20%', left: '72%', delay: 0.2, opacity: 0.6 },
+  { width: 300, height: 70, rotate: -10, top: '20%', left: '72%', delay: 0.2, opacity: 0.35 },
 ];
 
 function ShapeLayer({ shapes, isSage, noAnim }: { shapes: ShapeConfig[]; isSage: boolean; noAnim: boolean }) {

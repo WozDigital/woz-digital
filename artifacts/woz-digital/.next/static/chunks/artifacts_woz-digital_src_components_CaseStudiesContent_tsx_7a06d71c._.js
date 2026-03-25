@@ -166,7 +166,7 @@ const heroShapes = [
         top: '8%',
         left: '-8%',
         delay: 0.2,
-        opacity: 2.2
+        opacity: 1.0
     },
     {
         width: 350,
@@ -175,7 +175,7 @@ const heroShapes = [
         top: '25%',
         left: '68%',
         delay: 0.4,
-        opacity: 1.8
+        opacity: 0.85
     },
     {
         width: 280,
@@ -184,7 +184,7 @@ const heroShapes = [
         top: '62%',
         left: '50%',
         delay: 0.6,
-        opacity: 1.6
+        opacity: 0.75
     },
     {
         width: 420,
@@ -193,7 +193,7 @@ const heroShapes = [
         top: '48%',
         left: '-12%',
         delay: 0.5,
-        opacity: 2.0,
+        opacity: 0.9,
         mobileHide: true
     }
 ];
@@ -206,7 +206,7 @@ const caseStudyShapeSets = [
             top: '5%',
             left: '55%',
             delay: 0.1,
-            opacity: 1.2
+            opacity: 0.6
         },
         {
             width: 250,
@@ -215,7 +215,7 @@ const caseStudyShapeSets = [
             top: '70%',
             left: '-5%',
             delay: 0.3,
-            opacity: 1.0
+            opacity: 0.5
         },
         {
             width: 300,
@@ -224,7 +224,7 @@ const caseStudyShapeSets = [
             top: '40%',
             left: '78%',
             delay: 0.2,
-            opacity: 0.9,
+            opacity: 0.45,
             mobileHide: true
         }
     ],
@@ -236,7 +236,7 @@ const caseStudyShapeSets = [
             top: '8%',
             left: '-8%',
             delay: 0.1,
-            opacity: 1.2
+            opacity: 0.6
         },
         {
             width: 280,
@@ -245,7 +245,7 @@ const caseStudyShapeSets = [
             top: '55%',
             left: '72%',
             delay: 0.3,
-            opacity: 1.0
+            opacity: 0.5
         },
         {
             width: 200,
@@ -254,7 +254,7 @@ const caseStudyShapeSets = [
             top: '82%',
             left: '18%',
             delay: 0.2,
-            opacity: 0.8,
+            opacity: 0.4,
             mobileHide: true
         }
     ],
@@ -266,7 +266,7 @@ const caseStudyShapeSets = [
             top: '10%',
             left: '60%',
             delay: 0.1,
-            opacity: 1.2
+            opacity: 0.6
         },
         {
             width: 300,
@@ -275,7 +275,7 @@ const caseStudyShapeSets = [
             top: '60%',
             left: '-6%',
             delay: 0.3,
-            opacity: 1.0
+            opacity: 0.5
         },
         {
             width: 220,
@@ -284,7 +284,7 @@ const caseStudyShapeSets = [
             top: '35%',
             left: '82%',
             delay: 0.2,
-            opacity: 0.9,
+            opacity: 0.45,
             mobileHide: true
         }
     ],
@@ -296,7 +296,7 @@ const caseStudyShapeSets = [
             top: '5%',
             left: '-5%',
             delay: 0.1,
-            opacity: 1.2
+            opacity: 0.6
         },
         {
             width: 260,
@@ -305,7 +305,7 @@ const caseStudyShapeSets = [
             top: '65%',
             left: '68%',
             delay: 0.3,
-            opacity: 1.0
+            opacity: 0.5
         },
         {
             width: 320,
@@ -314,7 +314,7 @@ const caseStudyShapeSets = [
             top: '40%',
             left: '78%',
             delay: 0.2,
-            opacity: 0.8,
+            opacity: 0.4,
             mobileHide: true
         }
     ],
@@ -326,7 +326,7 @@ const caseStudyShapeSets = [
             top: '8%',
             left: '58%',
             delay: 0.1,
-            opacity: 1.2
+            opacity: 0.6
         },
         {
             width: 280,
@@ -335,7 +335,7 @@ const caseStudyShapeSets = [
             top: '55%',
             left: '-8%',
             delay: 0.3,
-            opacity: 1.0
+            opacity: 0.5
         },
         {
             width: 250,
@@ -344,7 +344,7 @@ const caseStudyShapeSets = [
             top: '78%',
             left: '72%',
             delay: 0.2,
-            opacity: 0.9,
+            opacity: 0.45,
             mobileHide: true
         }
     ]
@@ -357,7 +357,7 @@ const ctaShapes = [
         top: '20%',
         left: '72%',
         delay: 0.2,
-        opacity: 0.6
+        opacity: 0.35
     }
 ];
 function ShapeLayer(param) {
