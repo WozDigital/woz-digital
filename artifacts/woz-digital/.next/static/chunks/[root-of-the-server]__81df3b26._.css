@@ -2403,12 +2403,6 @@
   }
 
   @media (min-width: 64rem) {
-    .lg\:pb-14 {
-      padding-bottom: calc(var(--spacing) * 14);
-    }
-  }
-
-  @media (min-width: 64rem) {
     .lg\:pb-24 {
       padding-bottom: calc(var(--spacing) * 24);
     }

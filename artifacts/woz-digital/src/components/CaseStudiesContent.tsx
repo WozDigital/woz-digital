@@ -15,7 +15,17 @@ import {
 const NAVY = '#001A57';
 const SAGE = '#566B68';
 const SLATE = '#4A6FA5';
-const CREAM = '#FAFBF3';
+
+interface ShapeConfig {
+  width: number;
+  height: number;
+  rotate: number;
+  top: string;
+  left: string;
+  delay: number;
+  opacity: number;
+  mobileHide?: boolean;
+}
 
 interface CaseStudy {
   title: string;
@@ -118,6 +128,95 @@ const caseStudies: CaseStudy[] = [
   },
 ];
 
+function ElegantShape({
+  width,
+  height,
+  rotate,
+  top,
+  left,
+  delay,
+  opacity,
+  isSage,
+  mobileHide,
+}: ShapeConfig & { isSage: boolean }) {
+  const gradientStart = isSage ? 'rgba(250,251,243,0.06)' : 'rgba(255,255,255,0.08)';
+  const gradientEnd = 'transparent';
+  const borderColor = isSage ? 'rgba(250,251,243,0.12)' : 'rgba(255,255,255,0.15)';
+  const shadowColor = isSage ? 'rgba(250,251,243,0.08)' : 'rgba(255,255,255,0.1)';
+
+  return (
+    <motion.div
+      className={`absolute pointer-events-none z-0 ${mobileHide ? 'hidden md:block' : ''}`}
+      style={{ top, left, width, height, willChange: 'transform' }}
+      initial={{ opacity: 0, y: -150, rotate: rotate - 15 }}
+      whileInView={{ opacity, y: 0, rotate }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 2.4, delay, ease: [0.23, 0.86, 0.39, 0.96] }}
+    >
+      <div
+        className="w-full h-full rounded-full elegant-shape-float"
+        style={{
+          background: `linear-gradient(to right, ${gradientStart}, ${gradientEnd})`,
+          backdropFilter: 'blur(2px)',
+          border: `2px solid ${borderColor}`,
+          boxShadow: `0 8px 32px 0 ${shadowColor}`,
+          willChange: 'transform',
+        }}
+      />
+    </motion.div>
+  );
+}
+
+const heroShapes: ShapeConfig[] = [
+  { width: 500, height: 120, rotate: -15, top: '10%', left: '-8%', delay: 0.2, opacity: 0.18 },
+  { width: 350, height: 80, rotate: 18, top: '30%', left: '70%', delay: 0.4, opacity: 0.14 },
+  { width: 280, height: 70, rotate: -8, top: '65%', left: '55%', delay: 0.6, opacity: 0.12 },
+  { width: 420, height: 100, rotate: 12, top: '50%', left: '-12%', delay: 0.5, opacity: 0.15, mobileHide: true },
+];
+
+const caseStudyShapeSets: ShapeConfig[][] = [
+  [
+    { width: 400, height: 90, rotate: -10, top: '5%', left: '60%', delay: 0.1, opacity: 0.1 },
+    { width: 250, height: 60, rotate: 15, top: '70%', left: '-5%', delay: 0.3, opacity: 0.08 },
+    { width: 300, height: 75, rotate: -20, top: '40%', left: '80%', delay: 0.2, opacity: 0.07, mobileHide: true },
+  ],
+  [
+    { width: 350, height: 85, rotate: 12, top: '8%', left: '-8%', delay: 0.1, opacity: 0.1 },
+    { width: 280, height: 65, rotate: -18, top: '55%', left: '75%', delay: 0.3, opacity: 0.08 },
+    { width: 200, height: 50, rotate: 8, top: '85%', left: '20%', delay: 0.2, opacity: 0.06, mobileHide: true },
+  ],
+  [
+    { width: 450, height: 100, rotate: -14, top: '10%', left: '65%', delay: 0.1, opacity: 0.1 },
+    { width: 300, height: 70, rotate: 20, top: '60%', left: '-6%', delay: 0.3, opacity: 0.08 },
+    { width: 220, height: 55, rotate: -5, top: '35%', left: '85%', delay: 0.2, opacity: 0.07, mobileHide: true },
+  ],
+  [
+    { width: 380, height: 90, rotate: 10, top: '5%', left: '-5%', delay: 0.1, opacity: 0.1 },
+    { width: 260, height: 60, rotate: -15, top: '65%', left: '70%', delay: 0.3, opacity: 0.08 },
+    { width: 320, height: 80, rotate: 18, top: '40%', left: '80%', delay: 0.2, opacity: 0.06, mobileHide: true },
+  ],
+  [
+    { width: 400, height: 95, rotate: -12, top: '8%', left: '60%', delay: 0.1, opacity: 0.1 },
+    { width: 280, height: 65, rotate: 14, top: '55%', left: '-8%', delay: 0.3, opacity: 0.08 },
+    { width: 250, height: 60, rotate: -25, top: '80%', left: '75%', delay: 0.2, opacity: 0.07, mobileHide: true },
+  ],
+];
+
+const ctaShapes: ShapeConfig[] = [
+  { width: 300, height: 70, rotate: -10, top: '20%', left: '75%', delay: 0.2, opacity: 0.06 },
+];
+
+function ShapeLayer({ shapes, isSage, noAnim }: { shapes: ShapeConfig[]; isSage: boolean; noAnim: boolean }) {
+  if (noAnim) return null;
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      {shapes.map((s, i) => (
+        <ElegantShape key={i} {...s} isSage={isSage} />
+      ))}
+    </div>
+  );
+}
+
 function CountUpStat({
   target,
   suffix,
@@ -194,13 +293,13 @@ function TextStat({ text }: { text: string }) {
   );
 }
 
-function CaseStudyBlock({ study, index }: { study: CaseStudy; index: number }) {
+function CaseStudyBlock({ study, index, noAnim }: { study: CaseStudy; index: number; noAnim: boolean }) {
   const nextBg = index < caseStudies.length - 1 ? caseStudies[index + 1].bg : SLATE;
   const isSage = study.bg === SAGE;
 
   const contentEl = (
     <motion.div
-      className="flex flex-col justify-center px-6 lg:px-16 py-12 lg:py-20"
+      className="relative z-10 flex flex-col justify-center px-6 lg:px-16 py-12 lg:py-20"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
@@ -260,7 +359,7 @@ function CaseStudyBlock({ study, index }: { study: CaseStudy; index: number }) {
 
   const imageEl = study.image ? (
     <motion.div
-      className="relative w-full h-[40vh] lg:h-auto lg:min-h-[600px]"
+      className="relative z-10 w-full h-[40vh] lg:h-auto lg:min-h-[600px]"
       initial={{ x: study.imageLeft ? -100 : 100, opacity: 0 }}
       whileInView={{ x: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -278,7 +377,7 @@ function CaseStudyBlock({ study, index }: { study: CaseStudy; index: number }) {
     </motion.div>
   ) : (
     <motion.div
-      className="relative w-full h-[40vh] lg:h-auto lg:min-h-[600px]"
+      className="relative z-10 w-full h-[40vh] lg:h-auto lg:min-h-[600px]"
       initial={{ x: study.imageLeft ? -100 : 100, opacity: 0 }}
       whileInView={{ x: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -314,6 +413,8 @@ function CaseStudyBlock({ study, index }: { study: CaseStudy; index: number }) {
       className="relative overflow-hidden"
       style={{ background: study.bg }}
     >
+      <ShapeLayer shapes={caseStudyShapeSets[index] || []} isSage={isSage} noAnim={noAnim} />
+
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2">
         {study.imageLeft ? (
           <>
@@ -338,71 +439,18 @@ function CaseStudyBlock({ study, index }: { study: CaseStudy; index: number }) {
   );
 }
 
-function ElegantShape({
-  width,
-  height,
-  rotate,
-  top,
-  left,
-  delay,
-  opacity,
-}: {
-  width: number;
-  height: number;
-  rotate: number;
-  top: string;
-  left: string;
-  delay: number;
-  opacity: number;
-}) {
-  return (
-    <motion.div
-      className="absolute pointer-events-none"
-      style={{ top, left, width, height, willChange: 'transform' }}
-      initial={{ opacity: 0, y: -80, rotate: rotate - 15 }}
-      animate={{ opacity, y: 0, rotate }}
-      transition={{ duration: 2.4, delay, ease: [0.23, 0.86, 0.39, 0.96] }}
-    >
-      <div
-        className="w-full h-full rounded-full elegant-shape-float"
-        style={{
-          background:
-            'linear-gradient(to right, rgba(255,255,255,0.08), transparent)',
-          backdropFilter: 'blur(2px)',
-          border: '2px solid rgba(255,255,255,0.15)',
-          boxShadow: '0 8px 32px 0 rgba(255,255,255,0.1)',
-          willChange: 'transform',
-        }}
-      />
-    </motion.div>
-  );
-}
-
-const shapes = [
-  { width: 400, height: 100, rotate: -12, top: '8%', left: '-5%', delay: 0.3, opacity: 0.15 },
-  { width: 250, height: 60, rotate: 20, top: '25%', left: '75%', delay: 0.8, opacity: 0.1 },
-  { width: 350, height: 80, rotate: -8, top: '45%', left: '10%', delay: 1.2, opacity: 0.12 },
-  { width: 300, height: 70, rotate: 15, top: '60%', left: '80%', delay: 0.5, opacity: 0.08 },
-  { width: 450, height: 110, rotate: -18, top: '75%', left: '-8%', delay: 1.5, opacity: 0.1 },
-  { width: 200, height: 50, rotate: 25, top: '88%', left: '65%', delay: 0.9, opacity: 0.12 },
-];
-
 export default function CaseStudiesContent() {
   const prefersReducedMotion = useReducedMotion();
   const noAnim = prefersReducedMotion ?? false;
 
   return (
     <div className="relative overflow-x-hidden">
-      {!noAnim && (
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden hidden md:block">
-          {shapes.map((s, i) => (
-            <ElegantShape key={i} {...s} />
-          ))}
-        </div>
-      )}
+      <section
+        className="relative z-10 bg-[#001A57] pt-28 pb-20 lg:pt-32 lg:pb-24 px-6 flex items-center overflow-hidden"
+      >
+        <ShapeLayer shapes={heroShapes} isSage={false} noAnim={noAnim} />
 
-      <section className="relative z-10 bg-[#001A57] pt-28 pb-10 lg:pt-32 lg:pb-14 px-6 flex items-center">
-        <div className="max-w-7xl mx-auto w-full text-center">
+        <div className="relative z-10 max-w-7xl mx-auto w-full text-center">
           <motion.h1
             className="font-[family-name:var(--font-raleway)] font-bold text-white mb-5"
             style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
@@ -425,12 +473,17 @@ export default function CaseStudiesContent() {
 
       <div className="relative z-10">
         {caseStudies.map((study, i) => (
-          <CaseStudyBlock key={i} study={study} index={i} />
+          <CaseStudyBlock key={i} study={study} index={i} noAnim={noAnim} />
         ))}
       </div>
 
-      <section className="relative z-10 py-24 lg:py-32 px-6" style={{ background: SLATE }}>
-        <div className="max-w-3xl mx-auto text-center">
+      <section
+        className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden"
+        style={{ background: SLATE }}
+      >
+        <ShapeLayer shapes={ctaShapes} isSage={false} noAnim={noAnim} />
+
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
           <motion.h2
             className="font-[family-name:var(--font-raleway)] font-bold text-white text-2xl lg:text-[2.5rem] leading-tight mb-8"
             initial={noAnim ? false : { y: 30, opacity: 0 }}
