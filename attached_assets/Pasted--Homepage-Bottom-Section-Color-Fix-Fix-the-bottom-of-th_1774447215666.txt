@@ -1,0 +1,59 @@
+# Homepage — Bottom Section Color Fix
+
+Fix the bottom of the homepage so the quote, CTA, and footer are visually distinct instead of one undifferentiated navy wall.
+
+---
+
+## THE CHANGE
+
+Currently the social proof quote, CTA, and footer are all navy (#001A57) background, making them blur together into one massive block. Fix by giving the CTA section a cream (#FAFBF3) background, creating a visual break:
+
+**The new flow from top to bottom:**
+
+1. **Social proof quote** — Stays navy background, white text. No changes to content or styling.
+
+2. **Angled divider** — Navy to cream transition (3-4 degree diagonal clip). The navy fill must exactly match the quote section above. The cream fill must exactly match the CTA section below. No color mismatches, no white gaps. Test at multiple screen widths.
+
+3. **CTA section — NOW CREAM BACKGROUND** — This is the key change.
+   - Background: Cream #FAFBF3
+   - Headline "Clarity starts with a single conversation." renders in Navy #001A57 (instead of white)
+   - The decorative accent line below the headline: Slate Blue #4A6FA5
+   - Button: Slate Blue #4A6FA5 background with white text (same style as the "Request a Strategy Call" button in the nav)
+   - Button hover: slightly lighter Slate Blue, subtle scale-up (1.0 → 1.02), soft box-shadow
+   - Keep the compact vertical padding (~50-60px above and below)
+   - Keep the fade-in scroll animations on headline, accent line, and button
+   - Remove any network-node pattern from this section (that belongs in navy sections only)
+
+4. **Angled divider** — Cream to navy transition for the footer. Same treatment: exact color matches, no gaps.
+
+5. **Footer** — Stays navy. No changes. The network-node pattern continues here as before. The footer should feel like its own zone, clearly separated from the CTA above by the angled divider.
+
+---
+
+## WHAT THIS ACHIEVES
+
+The page rhythm from the WOZ section down now reads: cream (WOZ) → navy (quote) → cream (CTA) → navy (footer). Each section has its own identity. The cream CTA creates a visual "breath" that draws the eye to the call to action, and the angled dividers provide premium transitions between each zone.
+
+---
+
+## DO NOT CHANGE
+
+- Social proof quote content or styling
+- CTA content ("Clarity starts with a single conversation." + "Request a Strategy Call" button)
+- Footer content or layout
+- Any section above the social proof quote
+- Any scroll animations (keep what's already implemented)
+
+---
+
+## CHECKLIST
+
+- [ ] CTA section background changed from navy to cream (#FAFBF3)
+- [ ] CTA headline color changed to Navy #001A57
+- [ ] CTA accent line in Slate Blue
+- [ ] CTA button: Slate Blue background, white text
+- [ ] Angled divider from navy (quote) to cream (CTA) — seamless, no gaps
+- [ ] Angled divider from cream (CTA) to navy (footer) — seamless, no gaps
+- [ ] Network-node pattern removed from CTA section
+- [ ] No content changes anywhere
+- [ ] Tested at multiple screen widths for divider alignment

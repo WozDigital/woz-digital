@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DiagonalCreamToNavy } from '@/components/Dividers';
+import { DiagonalCreamToNavy, DiagonalNavyToCream } from '@/components/Dividers';
 import HomeHero from '@/components/HomeHero';
 
 export const metadata: Metadata = {
@@ -293,13 +293,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 4. Bottom CTA (continuous navy) ───────────────────── */}
-      <section className="bg-[#001A57] pt-0 pb-14 lg:pb-16 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="h-px w-[60px] bg-white/20 mx-auto mb-12" />
+      <DiagonalNavyToCream />
 
+      {/* ── 4. Bottom CTA (cream) ───────────────────────────── */}
+      <section className="bg-[#FAFBF3] py-14 lg:py-16 px-6">
+        <div className="max-w-3xl mx-auto text-center">
           <h2
-            className="font-[family-name:var(--font-raleway)] font-semibold text-white mb-6 reveal-on-scroll italic"
+            className="font-[family-name:var(--font-raleway)] font-semibold text-[#001A57] mb-6 reveal-on-scroll italic"
             style={{
               fontSize: 'clamp(1.5rem, 3vw, 2rem)',
               lineHeight: 1.6,
@@ -321,10 +321,10 @@ export default function HomePage() {
           >
             Request a Strategy Call
           </Link>
-
-          <div className="h-px w-[60px] bg-white/15 mx-auto mt-14" />
         </div>
       </section>
+
+      <DiagonalCreamToNavy />
     </>
   );
 }

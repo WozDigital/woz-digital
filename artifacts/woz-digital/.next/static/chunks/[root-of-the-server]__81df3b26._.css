@@ -1178,10 +1178,6 @@
     width: 7rem;
   }
 
-  .w-\[60px\] {
-    width: 60px;
-  }
-
   .w-\[85vw\] {
     width: 85vw;
   }
@@ -1482,26 +1478,6 @@
     background-color: var(--color-white);
   }
 
-  .bg-white\/15 {
-    background-color: rgba(255, 255, 255, .15);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/15 {
-      background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
-    }
-  }
-
-  .bg-white\/20 {
-    background-color: rgba(255, 255, 255, .2);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/20 {
-      background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
-    }
-  }
-
   .object-contain {
     object-fit: contain;
   }
@@ -1562,6 +1538,10 @@
     padding-block: calc(var(--spacing) * 10);
   }
 
+  .py-14 {
+    padding-block: calc(var(--spacing) * 14);
+  }
+
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
@@ -1572,10 +1552,6 @@
 
   .py-24 {
     padding-block: calc(var(--spacing) * 24);
-  }
-
-  .pt-0 {
-    padding-top: calc(var(--spacing) * 0);
   }
 
   .pt-6 {
@@ -1608,10 +1584,6 @@
 
   .pb-10 {
     padding-bottom: calc(var(--spacing) * 10);
-  }
-
-  .pb-14 {
-    padding-bottom: calc(var(--spacing) * 14);
   }
 
   .pb-16 {
@@ -2231,6 +2203,12 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:py-16 {
+      padding-block: calc(var(--spacing) * 16);
+    }
+  }
+
+  @media (min-width: 64rem) {
     .lg\:py-20 {
       padding-block: calc(var(--spacing) * 20);
     }
@@ -2281,12 +2259,6 @@
   @media (min-width: 64rem) {
     .lg\:pr-16 {
       padding-right: calc(var(--spacing) * 16);
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .lg\:pb-16 {
-      padding-bottom: calc(var(--spacing) * 16);
     }
   }
 
