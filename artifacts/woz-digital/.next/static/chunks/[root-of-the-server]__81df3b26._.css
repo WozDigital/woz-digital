@@ -393,6 +393,7 @@
     --container-2xl: 42rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
+    --container-6xl: 72rem;
     --container-7xl: 80rem;
     --text-xs: .75rem;
     --text-xs--line-height: calc(1 / .75);
@@ -986,6 +987,10 @@
     margin-right: auto;
   }
 
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * .5);
+  }
+
   .mt-1\.5 {
     margin-top: calc(var(--spacing) * 1.5);
   }
@@ -1212,6 +1217,10 @@
 
   .max-w-4xl {
     max-width: var(--container-4xl);
+  }
+
+  .max-w-6xl {
+    max-width: var(--container-6xl);
   }
 
   .max-w-7xl {
@@ -1456,6 +1465,12 @@
 
   .bg-\[\#4A6FA5\] {
     background-color: #4a6fa5;
+  }
+
+  .bg-\[\#4A6FA5\]\/10 {
+    background-color: rgba(74, 111, 165, .1);
+    background-color: color(display-p3 .321877 .431413 .630467 / .1);
+    background-color: lab(45.9072% -1.00797 -33.6029 / .1);
   }
 
   .bg-\[\#566B68\] {

@@ -21,7 +21,7 @@ function ContactForm() {
     };
     if (formState === 'success') {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "bg-white border border-[#001A57]/8 rounded-xl p-10 text-center",
+            className: "bg-white border border-[#001A57]/8 rounded-xl p-10 text-center shadow-sm",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "w-14 h-14 rounded-full bg-[#566B68]/15 flex items-center justify-center mx-auto mb-5",
@@ -61,7 +61,7 @@ function ContactForm() {
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                     className: "font-[family-name:var(--font-montserrat)] text-[#333333] text-sm leading-relaxed",
-                    children: "We’ll be in touch within one business day to schedule your strategy call."
+                    children: "We’ll be in touch soon to schedule your strategy call."
                 }, void 0, false, {
                     fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                     lineNumber: 28,
@@ -74,20 +74,13 @@ function ContactForm() {
             columnNumber: 7
         }, this);
     }
+    const inputClass = 'w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors';
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "bg-white border border-[#001A57]/8 rounded-xl p-8 lg:p-10",
+        className: "bg-white border border-[#001A57]/8 rounded-xl p-8 lg:p-10 shadow-sm",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                className: "font-[family-name:var(--font-raleway)] font-bold text-2xl text-[#001A57] mb-2",
+                className: "font-[family-name:var(--font-raleway)] font-bold text-2xl text-[#001A57] mb-8",
                 children: "Request a Strategy Call"
-            }, void 0, false, {
-                fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
-                lineNumber: 37,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "font-[family-name:var(--font-montserrat)] text-sm text-[#595959] mb-8",
-                children: "We respond within one business day."
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                 lineNumber: 40,
@@ -114,7 +107,7 @@ function ContactForm() {
                                 type: "text",
                                 required: true,
                                 placeholder: "Your name",
-                                className: "w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors"
+                                className: inputClass
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                                 lineNumber: 52,
@@ -143,7 +136,7 @@ function ContactForm() {
                                 type: "email",
                                 required: true,
                                 placeholder: "you@email.com",
-                                className: "w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors"
+                                className: inputClass
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                                 lineNumber: 69,
@@ -160,7 +153,7 @@ function ContactForm() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                 htmlFor: "company",
                                 className: "block font-[family-name:var(--font-montserrat)] text-xs font-medium text-[#001A57] uppercase tracking-wider mb-2",
-                                children: "Company / Title"
+                                children: "Company"
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                                 lineNumber: 80,
@@ -170,8 +163,8 @@ function ContactForm() {
                                 id: "company",
                                 name: "company",
                                 type: "text",
-                                placeholder: "Where you work",
-                                className: "w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors"
+                                placeholder: "Your company",
+                                className: inputClass
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                                 lineNumber: 86,
@@ -186,21 +179,20 @@ function ContactForm() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                htmlFor: "message",
+                                htmlFor: "title",
                                 className: "block font-[family-name:var(--font-montserrat)] text-xs font-medium text-[#001A57] uppercase tracking-wider mb-2",
-                                children: "What’s on your mind?"
+                                children: "Title"
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                                 lineNumber: 96,
                                 columnNumber: 11
                             }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-                                id: "message",
-                                name: "message",
-                                rows: 5,
-                                required: true,
-                                placeholder: "Briefly describe the challenge or question you're facing...",
-                                className: "w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors resize-none"
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                id: "title",
+                                name: "title",
+                                type: "text",
+                                placeholder: "Your role",
+                                className: inputClass
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
                                 lineNumber: 102,
@@ -212,6 +204,35 @@ function ContactForm() {
                         lineNumber: 95,
                         columnNumber: 9
                     }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                htmlFor: "message",
+                                className: "block font-[family-name:var(--font-montserrat)] text-xs font-medium text-[#001A57] uppercase tracking-wider mb-2",
+                                children: "What’s on your mind?"
+                            }, void 0, false, {
+                                fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
+                                lineNumber: 112,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                                id: "message",
+                                name: "message",
+                                rows: 5,
+                                required: true,
+                                placeholder: "Briefly describe the challenge or question you're facing...",
+                                className: `${inputClass} resize-none`
+                            }, void 0, false, {
+                                fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
+                                lineNumber: 118,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
+                        lineNumber: 111,
+                        columnNumber: 9
+                    }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         type: "submit",
                         disabled: formState === 'submitting',
@@ -219,15 +240,7 @@ function ContactForm() {
                         children: formState === 'submitting' ? 'Sending...' : 'Request a Strategy Call'
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
-                        lineNumber: 112,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "font-[family-name:var(--font-montserrat)] text-xs text-[#595959] text-center",
-                        children: "We respond within one business day."
-                    }, void 0, false, {
-                        fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
-                        lineNumber: 120,
+                        lineNumber: 128,
                         columnNumber: 9
                     }, this)
                 ]
@@ -239,7 +252,7 @@ function ContactForm() {
         ]
     }, void 0, true, {
         fileName: "[project]/artifacts/woz-digital/src/components/ContactForm.tsx",
-        lineNumber: 36,
+        lineNumber: 39,
         columnNumber: 5
     }, this);
 }

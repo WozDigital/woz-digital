@@ -16,7 +16,7 @@ export default function ContactForm() {
 
   if (formState === 'success') {
     return (
-      <div className="bg-white border border-[#001A57]/8 rounded-xl p-10 text-center">
+      <div className="bg-white border border-[#001A57]/8 rounded-xl p-10 text-center shadow-sm">
         <div className="w-14 h-14 rounded-full bg-[#566B68]/15 flex items-center justify-center mx-auto mb-5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#566B68" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12" />
@@ -26,20 +26,20 @@ export default function ContactForm() {
           Thank you.
         </h2>
         <p className="font-[family-name:var(--font-montserrat)] text-[#333333] text-sm leading-relaxed">
-          We&rsquo;ll be in touch within one business day to schedule your strategy call.
+          We&rsquo;ll be in touch soon to schedule your strategy call.
         </p>
       </div>
     );
   }
 
+  const inputClass =
+    'w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors';
+
   return (
-    <div className="bg-white border border-[#001A57]/8 rounded-xl p-8 lg:p-10">
-      <h2 className="font-[family-name:var(--font-raleway)] font-bold text-2xl text-[#001A57] mb-2">
+    <div className="bg-white border border-[#001A57]/8 rounded-xl p-8 lg:p-10 shadow-sm">
+      <h2 className="font-[family-name:var(--font-raleway)] font-bold text-2xl text-[#001A57] mb-8">
         Request a Strategy Call
       </h2>
-      <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#595959] mb-8">
-        We respond within one business day.
-      </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div>
@@ -55,7 +55,7 @@ export default function ContactForm() {
             type="text"
             required
             placeholder="Your name"
-            className="w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors"
+            className={inputClass}
           />
         </div>
 
@@ -72,7 +72,7 @@ export default function ContactForm() {
             type="email"
             required
             placeholder="you@email.com"
-            className="w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors"
+            className={inputClass}
           />
         </div>
 
@@ -81,14 +81,30 @@ export default function ContactForm() {
             htmlFor="company"
             className="block font-[family-name:var(--font-montserrat)] text-xs font-medium text-[#001A57] uppercase tracking-wider mb-2"
           >
-            Company / Title
+            Company
           </label>
           <input
             id="company"
             name="company"
             type="text"
-            placeholder="Where you work"
-            className="w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors"
+            placeholder="Your company"
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="title"
+            className="block font-[family-name:var(--font-montserrat)] text-xs font-medium text-[#001A57] uppercase tracking-wider mb-2"
+          >
+            Title
+          </label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="Your role"
+            className={inputClass}
           />
         </div>
 
@@ -105,7 +121,7 @@ export default function ContactForm() {
             rows={5}
             required
             placeholder="Briefly describe the challenge or question you're facing..."
-            className="w-full px-4 py-3 bg-[#FAFBF3] border border-[#001A57]/15 rounded-md font-[family-name:var(--font-montserrat)] text-sm text-[#333333] placeholder-[#7D7D7D]/60 focus:outline-none focus:border-[#4A6FA5] focus:ring-1 focus:ring-[#4A6FA5]/30 transition-colors resize-none"
+            className={`${inputClass} resize-none`}
           />
         </div>
 
@@ -116,10 +132,6 @@ export default function ContactForm() {
         >
           {formState === 'submitting' ? 'Sending...' : 'Request a Strategy Call'}
         </button>
-
-        <p className="font-[family-name:var(--font-montserrat)] text-xs text-[#595959] text-center">
-          We respond within one business day.
-        </p>
       </form>
     </div>
   );

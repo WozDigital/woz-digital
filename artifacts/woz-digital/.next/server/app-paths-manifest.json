@@ -1,6 +1,7 @@
 {
   "/about/page": "app/about/page.js",
   "/advisory/page": "app/advisory/page.js",
+  "/lets-talk/page": "app/lets-talk/page.js",
   "/page": "app/page.js",
   "/point-of-view/page": "app/point-of-view/page.js",
   "/privacy/page": "app/privacy/page.js",
