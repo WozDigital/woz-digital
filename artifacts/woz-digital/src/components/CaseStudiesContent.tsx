@@ -139,24 +139,27 @@ function ElegantShape({
   isSage,
   mobileHide,
 }: ShapeConfig & { isSage: boolean }) {
-  const gradientStart = isSage ? 'rgba(250,251,243,0.06)' : 'rgba(255,255,255,0.08)';
-  const gradientEnd = 'transparent';
-  const borderColor = isSage ? 'rgba(250,251,243,0.12)' : 'rgba(255,255,255,0.15)';
-  const shadowColor = isSage ? 'rgba(250,251,243,0.08)' : 'rgba(255,255,255,0.1)';
+  const bgAlpha = Math.min(0.08 * opacity, 0.3);
+  const borderAlpha = Math.min(0.15 * opacity, 0.4);
+  const shadowAlpha = Math.min(0.1 * opacity, 0.25);
+  const c = isSage ? '250,251,243' : '255,255,255';
+  const gradientFrom = `rgba(${c},${bgAlpha})`;
+  const borderColor = `rgba(${c},${borderAlpha})`;
+  const shadowColor = `rgba(${c},${shadowAlpha})`;
 
   return (
     <motion.div
       className={`absolute pointer-events-none z-0 ${mobileHide ? 'hidden md:block' : ''}`}
       style={{ top, left, width, height, willChange: 'transform' }}
       initial={{ opacity: 0, y: -150, rotate: rotate - 15 }}
-      whileInView={{ opacity, y: 0, rotate }}
+      whileInView={{ opacity: 1, y: 0, rotate }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 2.4, delay, ease: [0.23, 0.86, 0.39, 0.96] }}
     >
       <div
         className="w-full h-full rounded-full elegant-shape-float"
         style={{
-          background: `linear-gradient(to right, ${gradientStart}, ${gradientEnd})`,
+          background: `linear-gradient(to right, ${gradientFrom}, transparent)`,
           backdropFilter: 'blur(2px)',
           border: `2px solid ${borderColor}`,
           boxShadow: `0 8px 32px 0 ${shadowColor}`,
@@ -168,42 +171,42 @@ function ElegantShape({
 }
 
 const heroShapes: ShapeConfig[] = [
-  { width: 500, height: 120, rotate: -15, top: '10%', left: '-8%', delay: 0.2, opacity: 0.18 },
-  { width: 350, height: 80, rotate: 18, top: '30%', left: '70%', delay: 0.4, opacity: 0.14 },
-  { width: 280, height: 70, rotate: -8, top: '65%', left: '55%', delay: 0.6, opacity: 0.12 },
-  { width: 420, height: 100, rotate: 12, top: '50%', left: '-12%', delay: 0.5, opacity: 0.15, mobileHide: true },
+  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 2.2 },
+  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 1.8 },
+  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 1.6 },
+  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 2.0, mobileHide: true },
 ];
 
 const caseStudyShapeSets: ShapeConfig[][] = [
   [
-    { width: 400, height: 90, rotate: -10, top: '5%', left: '60%', delay: 0.1, opacity: 0.1 },
-    { width: 250, height: 60, rotate: 15, top: '70%', left: '-5%', delay: 0.3, opacity: 0.08 },
-    { width: 300, height: 75, rotate: -20, top: '40%', left: '80%', delay: 0.2, opacity: 0.07, mobileHide: true },
+    { width: 400, height: 90, rotate: -10, top: '5%', left: '55%', delay: 0.1, opacity: 1.2 },
+    { width: 250, height: 60, rotate: 15, top: '70%', left: '-5%', delay: 0.3, opacity: 1.0 },
+    { width: 300, height: 75, rotate: -20, top: '40%', left: '78%', delay: 0.2, opacity: 0.9, mobileHide: true },
   ],
   [
-    { width: 350, height: 85, rotate: 12, top: '8%', left: '-8%', delay: 0.1, opacity: 0.1 },
-    { width: 280, height: 65, rotate: -18, top: '55%', left: '75%', delay: 0.3, opacity: 0.08 },
-    { width: 200, height: 50, rotate: 8, top: '85%', left: '20%', delay: 0.2, opacity: 0.06, mobileHide: true },
+    { width: 350, height: 85, rotate: 12, top: '8%', left: '-8%', delay: 0.1, opacity: 1.2 },
+    { width: 280, height: 65, rotate: -18, top: '55%', left: '72%', delay: 0.3, opacity: 1.0 },
+    { width: 200, height: 50, rotate: 8, top: '82%', left: '18%', delay: 0.2, opacity: 0.8, mobileHide: true },
   ],
   [
-    { width: 450, height: 100, rotate: -14, top: '10%', left: '65%', delay: 0.1, opacity: 0.1 },
-    { width: 300, height: 70, rotate: 20, top: '60%', left: '-6%', delay: 0.3, opacity: 0.08 },
-    { width: 220, height: 55, rotate: -5, top: '35%', left: '85%', delay: 0.2, opacity: 0.07, mobileHide: true },
+    { width: 450, height: 100, rotate: -14, top: '10%', left: '60%', delay: 0.1, opacity: 1.2 },
+    { width: 300, height: 70, rotate: 20, top: '60%', left: '-6%', delay: 0.3, opacity: 1.0 },
+    { width: 220, height: 55, rotate: -5, top: '35%', left: '82%', delay: 0.2, opacity: 0.9, mobileHide: true },
   ],
   [
-    { width: 380, height: 90, rotate: 10, top: '5%', left: '-5%', delay: 0.1, opacity: 0.1 },
-    { width: 260, height: 60, rotate: -15, top: '65%', left: '70%', delay: 0.3, opacity: 0.08 },
-    { width: 320, height: 80, rotate: 18, top: '40%', left: '80%', delay: 0.2, opacity: 0.06, mobileHide: true },
+    { width: 380, height: 90, rotate: 10, top: '5%', left: '-5%', delay: 0.1, opacity: 1.2 },
+    { width: 260, height: 60, rotate: -15, top: '65%', left: '68%', delay: 0.3, opacity: 1.0 },
+    { width: 320, height: 80, rotate: 18, top: '40%', left: '78%', delay: 0.2, opacity: 0.8, mobileHide: true },
   ],
   [
-    { width: 400, height: 95, rotate: -12, top: '8%', left: '60%', delay: 0.1, opacity: 0.1 },
-    { width: 280, height: 65, rotate: 14, top: '55%', left: '-8%', delay: 0.3, opacity: 0.08 },
-    { width: 250, height: 60, rotate: -25, top: '80%', left: '75%', delay: 0.2, opacity: 0.07, mobileHide: true },
+    { width: 400, height: 95, rotate: -12, top: '8%', left: '58%', delay: 0.1, opacity: 1.2 },
+    { width: 280, height: 65, rotate: 14, top: '55%', left: '-8%', delay: 0.3, opacity: 1.0 },
+    { width: 250, height: 60, rotate: -25, top: '78%', left: '72%', delay: 0.2, opacity: 0.9, mobileHide: true },
   ],
 ];
 
 const ctaShapes: ShapeConfig[] = [
-  { width: 300, height: 70, rotate: -10, top: '20%', left: '75%', delay: 0.2, opacity: 0.06 },
+  { width: 300, height: 70, rotate: -10, top: '20%', left: '72%', delay: 0.2, opacity: 0.6 },
 ];
 
 function ShapeLayer({ shapes, isSage, noAnim }: { shapes: ShapeConfig[]; isSage: boolean; noAnim: boolean }) {
