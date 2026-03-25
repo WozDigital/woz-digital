@@ -3,5 +3,6 @@
   "/advisory/page": "app/advisory/page.js",
   "/page": "app/page.js",
   "/point-of-view/page": "app/point-of-view/page.js",
-  "/privacy/page": "app/privacy/page.js"
+  "/privacy/page": "app/privacy/page.js",
+  "/terms/page": "app/terms/page.js"
 }
