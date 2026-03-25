@@ -9,6 +9,7 @@ import { Menu, X } from 'lucide-react';
 const navLinks = [
   { href: '/point-of-view', label: 'What We Believe' },
   { href: '/advisory', label: 'How We Help' },
+  { href: '/case-studies', label: 'Case Studies' },
   { href: '/about', label: 'About' },
 ];
 

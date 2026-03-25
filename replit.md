@@ -87,11 +87,12 @@ Woz Digital marketing website for a premium AI consulting firm. React + Vite SPA
 - `/point-of-view` — Network-node SVG hero, geometric thesis bg, Core Beliefs cards, WOZ Approach section, executive advisory CTA
 - `/advisory` — WOZ methodology deep-dive with Warm-Up/Operate/Zoom phases
 - `/about` — Founder bio with headshot, Behavioral Science section, What We Are Not cards
+- `/case-studies` — Scrolling showcase of 5 case studies with alternating Navy/Sage backgrounds, 50/50 image-content split layout, count-up pull-stats (framer-motion), ElegantShape ambient floating layer, gradient section transitions, closing Slate Blue CTA band. JSON-LD structured data. Images for cases 4-5 are placeholders (files not yet provided).
 - `/lets-talk` — Contact form
 
 **Global Rules:**
 - Zero em-dashes across all pages (use pipes, commas, or sentence restructuring)
-- Images: `/hero-bridge.jpg` (stone bridge over water), `/hero-forest.jpg` (Matt's autumn forest, unused on homepage), `/matt-wozniak.jpg` (headshot), `/logo-white.png`
+- Images: `/hero-bridge.jpg` (stone bridge over water), `/hero-forest.jpg` (Matt's autumn forest, unused on homepage), `/matt-wozniak.jpg` (headshot), `/logo-white.png`, `/case-study-1.png`, `/case-study-2.png`, `/case-study-3.png` (abstract geometric art for case studies)
 - Dividers: Wave (hero transitions), Diagonal (cream-to-navy), Arc (navy-to-cream)
 
 **Dev command:** `pnpm --filter @workspace/woz-digital run dev`

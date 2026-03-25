@@ -291,4 +291,17 @@
       transform: translateY(0);
     }
   }
+
+  @keyframes elegant-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+  }
+  .elegant-shape-float {
+    animation: elegant-float 12s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .elegant-shape-float {
+      animation: none;
+    }
+  }
 }
