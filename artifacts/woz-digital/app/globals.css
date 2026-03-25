@@ -136,9 +136,9 @@
   }
 
   .btn-primary:hover {
-    background-color: #3a5a8a;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(74, 111, 165, 0.35);
+    background-color: #5a7fb5;
+    transform: scale(1.02);
+    box-shadow: 0 4px 20px rgba(74, 111, 165, 0.4);
   }
 
   .btn-primary:active {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { WaveNavyToCream, DiagonalCreamToNavy } from '@/components/Dividers';
+import { DiagonalCreamToNavy } from '@/components/Dividers';
 import HomeHero from '@/components/HomeHero';
 
 export const metadata: Metadata = {
@@ -84,34 +84,8 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      <WaveNavyToCream />
-
-      {/* ── 2. The Problem ───────────────────────────────────── */}
+      {/* ── 1. What We Believe Preview ────────────────────────── */}
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
-        <div className="mx-auto text-center" style={{ maxWidth: '720px' }}>
-          <div className="font-[family-name:var(--font-montserrat)] font-medium text-[#001A57] space-y-2" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.4rem)', lineHeight: 1.75, letterSpacing: '0.01em' }}>
-            <p className="reveal-on-scroll">
-              The problem isn&rsquo;t awareness.
-            </p>
-            <p className="reveal-on-scroll" style={{ transitionDelay: '150ms' }}>
-              Every executive knows AI matters.
-            </p>
-            <p className="reveal-on-scroll" style={{ transitionDelay: '300ms' }}>
-              The problem is that no one is showing you what it actually looks like to get it right.
-            </p>
-            <p className="reveal-on-scroll" style={{ transitionDelay: '450ms' }}>
-              Not in theory. In your business, with your team, on your timeline.
-            </p>
-          </div>
-          <div
-            className="mx-auto mt-10 h-[2px] bg-[#4A6FA5] reveal-on-scroll line-expand"
-            style={{ width: '30%', transitionDelay: '600ms' }}
-          />
-        </div>
-      </section>
-
-      {/* ── 3. What We Believe Preview ────────────────────────── */}
-      <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-0 items-start">
             <div className="lg:w-1/2 lg:pr-16">
@@ -165,11 +139,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* ── 4. WOZ Approach Preview ──────────────────────────── */}
-      <section
-        className="py-20 lg:py-28 px-6 relative overflow-hidden"
-        style={{ background: '#F5F6EE' }}
-      >
+      {/* ── 2. WOZ Approach Preview ──────────────────────────── */}
+      <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6 relative overflow-hidden">
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none select-none"
           xmlns="http://www.w3.org/2000/svg"
@@ -198,7 +169,6 @@ export default function HomePage() {
           </div>
 
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-0">
-            {/* Connecting line (md+) with draw animation */}
             <svg
               className="hidden md:block absolute left-[calc(16.66%+1.5rem)] h-[2px] overflow-visible reveal-on-scroll woz-line-draw"
               viewBox="0 0 1000 2"
@@ -294,8 +264,8 @@ export default function HomePage() {
 
       <DiagonalCreamToNavy />
 
-      {/* ── 5. Social Proof ──────────────────────────────────── */}
-      <section className="bg-[#001A57] py-20 lg:py-24 px-6 relative overflow-hidden">
+      {/* ── 3. Social Proof ──────────────────────────────────── */}
+      <section className="bg-[#001A57] pt-20 lg:pt-24 pb-24 lg:pb-28 px-6 relative overflow-hidden">
         <NetworkNodeBg opacity={0.05} />
 
         <div className="max-w-4xl mx-auto text-center relative">
@@ -323,23 +293,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. Bottom CTA (continuous navy) ───────────────────── */}
-      <section className="bg-[#001A57] pb-12 lg:pb-14 pt-2 px-6">
+      {/* ── 4. Bottom CTA (continuous navy) ───────────────────── */}
+      <section className="bg-[#001A57] pt-0 pb-14 lg:pb-16 px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="h-px w-16 bg-white/15 mx-auto mb-12" />
+          <div className="h-px w-[60px] bg-white/20 mx-auto mb-12" />
+
           <h2
-            className="font-[family-name:var(--font-raleway)] font-bold text-white mb-8 reveal-on-scroll"
-            style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}
+            className="font-[family-name:var(--font-raleway)] font-semibold text-white mb-6 reveal-on-scroll italic"
+            style={{
+              fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+              lineHeight: 1.6,
+              letterSpacing: '0.04em',
+            }}
           >
             Clarity starts with a single conversation.
           </h2>
+
+          <div
+            className="mx-auto h-[2px] bg-[#4A6FA5] mb-8 reveal-on-scroll line-expand"
+            style={{ width: '120px', transitionDelay: '200ms' }}
+          />
+
           <Link
             href="/lets-talk"
-            className="btn-primary text-base px-8 py-4 hover-lift reveal-on-scroll"
-            style={{ transitionDelay: '200ms' }}
+            className="btn-primary text-base px-8 py-4 reveal-on-scroll"
+            style={{ transitionDelay: '400ms' }}
           >
             Request a Strategy Call
           </Link>
+
+          <div className="h-px w-[60px] bg-white/15 mx-auto mt-14" />
         </div>
       </section>
     </>

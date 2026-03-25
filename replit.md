@@ -83,7 +83,7 @@ Woz Digital marketing website for a premium AI consulting firm. React + Vite SPA
 - All animations respect `prefers-reduced-motion: reduce`
 
 **Pages:**
-- `/` — Homepage: Hero (parallax forest bg, staggered reveal, scroll indicator), Problem section (sentence reveals, animated line), What We Believe preview (left/right with sage accent, slide-in beliefs), WOZ Approach preview (animated circles, line draw, pulse glow), Social proof (decorative quotation marks, network pattern bg), Compact CTA
+- `/` — Homepage: Hero (bridge photo bg with navy overlay, angled geometric cut to cream, staggered reveal, Ken Burns, parallax scroll, scroll indicator), What We Believe preview (left/right with sage accent, slide-in beliefs), WOZ Approach preview (animated circles, line draw, pulse glow), Social proof (decorative quotation marks, network pattern bg), Bottom CTA (pull-quote editorial italic, accent line draw, decorative rules)
 - `/point-of-view` — Network-node SVG hero, geometric thesis bg, Core Beliefs cards, WOZ Approach section, executive advisory CTA
 - `/advisory` — WOZ methodology deep-dive with Warm-Up/Operate/Zoom phases
 - `/about` — Founder bio with headshot, Behavioral Science section, What We Are Not cards
@@ -91,7 +91,7 @@ Woz Digital marketing website for a premium AI consulting firm. React + Vite SPA
 
 **Global Rules:**
 - Zero em-dashes across all pages (use pipes, commas, or sentence restructuring)
-- Images: `/hero-forest.jpg` (Matt's autumn forest), `/matt-wozniak.jpg` (headshot), `/logo-white.png`
+- Images: `/hero-bridge.jpg` (stone bridge over water), `/hero-forest.jpg` (Matt's autumn forest, unused on homepage), `/matt-wozniak.jpg` (headshot), `/logo-white.png`
 - Dividers: Wave (hero transitions), Diagonal (cream-to-navy), Arc (navy-to-cream)
 
 **Dev command:** `pnpm --filter @workspace/woz-digital run dev`
