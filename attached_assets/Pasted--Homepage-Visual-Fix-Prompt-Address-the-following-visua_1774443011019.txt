@@ -1,0 +1,71 @@
+# Homepage — Visual Fix Prompt
+
+Address the following visual issues. Content is correct and should NOT be changed. These are design/layout fixes only.
+
+---
+
+## 1. HERO — FOREST IMAGE TOO BRIGHT
+
+The background forest image is too bright, making the text harder to read and reducing the premium feel. Increase the dark overlay opacity from its current level to approximately 65-70% opacity. The image should feel moody and atmospheric, not washed out. The text should pop clearly against a darker background. Test to make sure the overlay doesn't completely obscure the image details — you should still be able to tell it's a forest, but the dominant impression should be dark/navy, not bright foliage.
+
+---
+
+## 2. HERO-TO-PROBLEM SECTION TRANSITION — WAVE GAP
+
+There is a visible gap or color mismatch between the bottom of the hero section (wave divider) and the top of the Problem section (cream background). This needs to be completely seamless. Ensure:
+- The wave SVG fill color exactly matches the Problem section's background color (#FAFBF3 or whatever cream is being used)
+- There is zero gap (0px) between the wave element and the section below
+- The wave overlaps slightly into the hero section rather than sitting between sections (use negative margin or absolute positioning to eliminate any visible seam)
+- Check on multiple screen widths — this gap often appears at certain breakpoints but not others
+
+---
+
+## 3. PROBLEM SECTION TEXT — LAYOUT FIX
+
+The centered text in the Problem section is creating uneven, blocky line breaks that feel visually unbalanced. Fix by applying ONE of these approaches (try option A first):
+
+**Option A — Constrain the width:**
+Add a max-width of approximately 700-750px to the text container, centered on the page. This will create more consistent line lengths and better visual rhythm. Keep center alignment.
+
+**Option B — Left align:**
+If constraining width still looks awkward, switch to left-aligned text with a max-width of 650px, centered container. This gives a cleaner editorial feel.
+
+The font size should be in the range of 1.3rem-1.5rem (Montserrat Medium). Make sure it feels like a pull-quote, not a paragraph — generous line-height (1.7-1.8) and letter-spacing can help.
+
+---
+
+## 4. WOZ APPROACH — OPERATE CIRCLE ALIGNMENT
+
+The larger O (Operate) circle is visually misaligned with the W and Z circles. All three circles need to be vertically centered on the same horizontal axis. The O circle should grow equally above and below this center line, not push everything down.
+
+Fix by:
+- Using flexbox align-items: center on the container holding all three circles
+- The connecting line between circles should pass through the vertical center of ALL three circles regardless of their size
+- The labels (Individual Adoption, Team & Department Scaling, Organization-Wide Transformation) and phase names (Warm-Up, Operate, Zoom) should align to a consistent top edge below the circles, not be pushed down by the larger O
+- Test at multiple breakpoints — the circles may stack vertically on mobile, which is fine, but on desktop they must be horizontally aligned at center
+
+---
+
+## 5. BOTTOM SECTION — SPACING AND FLOW
+
+The social proof quote section, CTA section, and footer feel visually disconnected or unevenly spaced. Fix:
+
+- **Social proof to CTA transition:** These should feel like one continuous navy zone. Remove any visible divider between them. Add a thin horizontal rule (1px, white at 15% opacity) or a small decorative element (a short line, ~60px wide) centered between the quote and the CTA headline to create visual separation without breaking the flow.
+- **CTA to footer transition:** Similarly, the CTA and footer should flow together. No hard line between them. The network-node pattern in the footer should feel like it gradually appears, not starts abruptly. Consider fading in the node pattern with a CSS gradient overlay (transparent at top, visible at bottom).
+- **Vertical padding:** Ensure consistent vertical padding. The quote section should have roughly equal padding top and bottom (~80-100px). The CTA section should have less padding (~50-60px) to feel compact. The footer padding stays as-is.
+- **Network-node pattern opacity:** If the pattern is competing with text in the social proof section, reduce its opacity to 5-6%. It should be barely perceptible — more of a texture than a design element.
+
+---
+
+## CHECKLIST
+
+- [ ] Hero overlay darkened to 65-70% opacity
+- [ ] Wave divider seamlessly connects hero to Problem section (0px gap)
+- [ ] Problem section text has max-width constraint (700-750px)
+- [ ] WOZ circles are vertically center-aligned on the same axis
+- [ ] Connecting line passes through center of all three circles
+- [ ] Bottom navy sections (quote → CTA → footer) flow as one continuous zone
+- [ ] Network-node pattern subtle enough to not compete with text
+- [ ] Vertical padding balanced across bottom sections
+- [ ] No content changes made
+- [ ] Verified at desktop, tablet, and mobile breakpoints

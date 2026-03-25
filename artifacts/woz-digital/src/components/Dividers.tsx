@@ -28,8 +28,8 @@ export function GradientCreamToNavy({ height = 128 }: { height?: number }) {
 export function WaveNavyToCream() {
   return (
     <div
-      className="overflow-hidden"
-      style={{ background: NAVY, height: 80, flexShrink: 0 }}
+      className="overflow-hidden relative"
+      style={{ background: NAVY, height: 80, flexShrink: 0, marginBottom: -1 }}
       aria-hidden="true"
     >
       <svg

@@ -71,7 +71,7 @@ export default function HomeHero() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(105deg, rgba(0,26,87,0.94) 0%, rgba(0,26,87,0.80) 45%, rgba(0,26,87,0.55) 75%, rgba(0,26,87,0.30) 100%)',
+              'linear-gradient(105deg, rgba(0,26,87,0.96) 0%, rgba(0,26,87,0.88) 45%, rgba(0,26,87,0.72) 75%, rgba(0,26,87,0.55) 100%)',
           }}
         />
         <div

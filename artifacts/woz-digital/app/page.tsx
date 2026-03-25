@@ -88,8 +88,8 @@ export default function HomePage() {
 
       {/* ── 2. The Problem ───────────────────────────────────── */}
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="font-[family-name:var(--font-montserrat)] font-medium text-[#001A57] leading-relaxed space-y-1" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.5rem)' }}>
+        <div className="mx-auto text-center" style={{ maxWidth: '720px' }}>
+          <div className="font-[family-name:var(--font-montserrat)] font-medium text-[#001A57] space-y-2" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.4rem)', lineHeight: 1.75, letterSpacing: '0.01em' }}>
             <p className="reveal-on-scroll">
               The problem isn&rsquo;t awareness.
             </p>
@@ -200,11 +200,11 @@ export default function HomePage() {
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-0">
             {/* Connecting line (md+) with draw animation */}
             <svg
-              className="hidden md:block absolute top-[3.25rem] left-[calc(16.66%+1.5rem)] h-[2px] overflow-visible reveal-on-scroll woz-line-draw"
+              className="hidden md:block absolute left-[calc(16.66%+1.5rem)] h-[2px] overflow-visible reveal-on-scroll woz-line-draw"
               viewBox="0 0 1000 2"
               preserveAspectRatio="none"
               aria-hidden="true"
-              style={{ width: 'calc(66.66% - 3rem)' }}
+              style={{ width: 'calc(66.66% - 3rem)', top: 'calc(7.5rem / 2)' }}
             >
               <defs>
                 <linearGradient id="homeWozGrad" x1="0" y1="0" x2="1" y2="0">
@@ -231,17 +231,19 @@ export default function HomePage() {
                   key={phase.letter}
                   className="relative flex flex-col items-center text-center px-6 pb-10 md:pb-0"
                 >
-                  <div
-                    className={`relative z-10 ${circleSize} rounded-full flex items-center justify-center mb-6 shadow-sm reveal-on-scroll scale-in transition-transform duration-300 hover:scale-105`}
-                    style={{
-                      background: phase.color,
-                      transitionDelay: `${i * 300 + 200}ms`,
-                      '--glow-color': phase.glowColor,
-                    } as React.CSSProperties}
-                  >
-                    <span className={`font-[family-name:var(--font-raleway)] font-bold ${textSize} text-white`}>
-                      {phase.letter}
-                    </span>
+                  <div className="h-[7.5rem] flex items-center justify-center mb-6">
+                    <div
+                      className={`relative z-10 ${circleSize} rounded-full flex items-center justify-center shadow-sm reveal-on-scroll scale-in transition-transform duration-300 hover:scale-105`}
+                      style={{
+                        background: phase.color,
+                        transitionDelay: `${i * 300 + 200}ms`,
+                        '--glow-color': phase.glowColor,
+                      } as React.CSSProperties}
+                    >
+                      <span className={`font-[family-name:var(--font-raleway)] font-bold ${textSize} text-white`}>
+                        {phase.letter}
+                      </span>
+                    </div>
                   </div>
 
                   {i < wozPhases.length - 1 && (
@@ -293,8 +295,8 @@ export default function HomePage() {
       <DiagonalCreamToNavy />
 
       {/* ── 5. Social Proof ──────────────────────────────────── */}
-      <section className="bg-[#001A57] py-20 lg:py-28 px-6 relative overflow-hidden">
-        <NetworkNodeBg opacity={0.08} />
+      <section className="bg-[#001A57] py-20 lg:py-24 px-6 relative overflow-hidden">
+        <NetworkNodeBg opacity={0.05} />
 
         <div className="max-w-4xl mx-auto text-center relative">
           <div
@@ -322,7 +324,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 6. Bottom CTA (continuous navy) ───────────────────── */}
-      <section className="bg-[#001A57] pb-16 lg:pb-20 pt-4 px-6">
+      <section className="bg-[#001A57] pb-12 lg:pb-14 pt-2 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <div className="h-px w-16 bg-white/15 mx-auto mb-12" />
           <h2
