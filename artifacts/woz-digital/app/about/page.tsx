@@ -15,7 +15,7 @@ export default function AboutPage() {
     <>
       {/* ── 1. Hero ──────────────────────────────────────────── */}
       <BeamsBackground className="bg-[#001A57]">
-        <section className="pt-36 pb-20 px-6">
+        <div className="pt-36 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
             <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-5">
               About
@@ -27,7 +27,7 @@ export default function AboutPage() {
               Not better technology. Better thinking.
             </p>
           </div>
-        </section>
+        </div>
 
         <ArcNavyToCream />
       </BeamsBackground>
