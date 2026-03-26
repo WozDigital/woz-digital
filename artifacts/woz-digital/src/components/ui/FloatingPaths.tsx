@@ -29,9 +29,9 @@ function FloatingPaths({ position }: { position: number }) {
           <motion.path
             key={path.id}
             d={path.d}
-            stroke="rgba(74, 111, 165, 0.4)"
+            stroke="rgba(74, 111, 165, 0.6)"
             strokeWidth={path.width}
-            strokeOpacity={0.08 + path.id * 0.015}
+            strokeOpacity={0.12 + path.id * 0.02}
             initial={
               shouldReduceMotion
                 ? { pathLength: 1, opacity: 0.15 }
@@ -42,7 +42,7 @@ function FloatingPaths({ position }: { position: number }) {
                 ? {}
                 : {
                     pathLength: 1,
-                    opacity: [0.2, 0.5, 0.2],
+                    opacity: [0.3, 0.6, 0.3],
                     pathOffset: [0, 1, 0],
                   }
             }
