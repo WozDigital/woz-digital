@@ -22,17 +22,18 @@ function FloatingPaths({ position }) {
             width: 0.5 + i * 0.03
         }));
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "absolute inset-0 pointer-events-none overflow-hidden",
+        className: "absolute top-0 left-0 right-0 -bottom-20 pointer-events-none overflow-hidden",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
             className: "w-full h-full",
             viewBox: "0 0 696 316",
+            preserveAspectRatio: "xMidYMid slice",
             fill: "none",
             "aria-hidden": "true",
             children: paths.map((path)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$framer$2d$motion$40$12$2e$35$2e$1_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].path, {
                     d: path.d,
-                    stroke: "rgba(74, 111, 165, 0.4)",
+                    stroke: "rgba(74, 111, 165, 0.6)",
                     strokeWidth: path.width,
-                    strokeOpacity: 0.08 + path.id * 0.015,
+                    strokeOpacity: 0.12 + path.id * 0.02,
                     initial: shouldReduceMotion ? {
                         pathLength: 1,
                         opacity: 0.15
@@ -43,9 +44,9 @@ function FloatingPaths({ position }) {
                     animate: shouldReduceMotion ? {} : {
                         pathLength: 1,
                         opacity: [
-                            0.2,
-                            0.5,
-                            0.2
+                            0.3,
+                            0.6,
+                            0.3
                         ],
                         pathOffset: [
                             0,
@@ -60,7 +61,7 @@ function FloatingPaths({ position }) {
                     }
                 }, path.id, false, {
                     fileName: "[project]/artifacts/woz-digital/src/components/ui/FloatingPaths.tsx",
-                    lineNumber: 29,
+                    lineNumber: 30,
                     columnNumber: 11
                 }, this))
         }, void 0, false, {

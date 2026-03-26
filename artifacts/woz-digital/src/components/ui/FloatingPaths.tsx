@@ -18,10 +18,11 @@ function FloatingPaths({ position }: { position: number }) {
   }));
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    <div className="absolute top-0 left-0 right-0 -bottom-20 pointer-events-none overflow-hidden">
       <svg
         className="w-full h-full"
         viewBox="0 0 696 316"
+        preserveAspectRatio="xMidYMid slice"
         fill="none"
         aria-hidden="true"
       >
