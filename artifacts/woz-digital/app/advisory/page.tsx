@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WaveNavyToCream, DiagonalCreamToNavy } from '@/components/Dividers';
+import FloatingPaths from '@/components/ui/FloatingPaths';
 
 export const metadata: Metadata = {
   title: 'How We Help',
@@ -75,8 +76,13 @@ export default function AdvisoryPage() {
   return (
     <>
       {/* ── 1. Hero ──────────────────────────────────────────── */}
-      <section className="bg-[#001A57] pt-36 pb-24 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative w-full overflow-hidden bg-[#001A57] pt-36 pb-24 px-6">
+        <div className="absolute inset-0">
+          <FloatingPaths position={1} />
+          <FloatingPaths position={-1} />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto">
           <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-5">
             How We Help
           </p>

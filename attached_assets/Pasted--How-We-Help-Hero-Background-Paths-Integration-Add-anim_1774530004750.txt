@@ -1,0 +1,213 @@
+# How We Help — Hero Background Paths Integration
+
+Add animated SVG background paths to the "How We Help" page hero section. This is a visual enhancement only — **do not change the page content, copy, layout below the hero, or wave divider transition.**
+
+---
+
+## What This Does
+
+Adds subtly animated, flowing SVG bezier curves behind the hero text on the "How We Help" page. The paths should feel like ambient, intelligent motion — think flowing data streams or neural pathways. Premium and restrained, not distracting.
+
+---
+
+## Step 1: Install Framer Motion
+
+If `framer-motion` is not already installed in the project:
+
+```bash
+npm install framer-motion
+```
+
+---
+
+## Step 2: Create the FloatingPaths Component
+
+Create a new component file at `components/ui/FloatingPaths.tsx` (or `.jsx` depending on your setup).
+
+This component renders animated SVG paths. Here is the full component adapted to Woz Digital brand standards:
+
+```tsx
+"use client";
+
+import { motion } from "framer-motion";
+
+function FloatingPaths({ position }: { position: number }) {
+  const paths = Array.from({ length: 24 }, (_, i) => ({
+    id: i,
+    d: `M-${380 - i * 5 * position} -${189 + i * 6}C-${
+      380 - i * 5 * position
+    } -${189 + i * 6} -${312 - i * 5 * position} ${216 - i * 6} ${
+      152 - i * 5 * position
+    } ${343 - i * 6}C${616 - i * 5 * position} ${470 - i * 6} ${
+      684 - i * 5 * position
+    } ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`,
+    width: 0.5 + i * 0.03,
+  }));
+
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <svg
+        className="w-full h-full"
+        viewBox="0 0 696 316"
+        fill="none"
+        aria-hidden="true"
+      >
+        {paths.map((path) => (
+          <motion.path
+            key={path.id}
+            d={path.d}
+            stroke="rgba(74, 111, 165, 0.4)"
+            strokeWidth={path.width}
+            strokeOpacity={0.08 + path.id * 0.015}
+            initial={{ pathLength: 0.3, opacity: 0.4 }}
+            animate={{
+              pathLength: 1,
+              opacity: [0.2, 0.5, 0.2],
+              pathOffset: [0, 1, 0],
+            }}
+            transition={{
+              duration: 20 + Math.random() * 10,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+export default FloatingPaths;
+```
+
+### Key Adaptations from the Original Component
+
+| Change | Original | Woz Digital Version | Why |
+|--------|----------|-------------------|-----|
+| Path count | 36 paths × 2 layers = 72 | 24 paths × 2 layers = 48 | Performance on mobile; same visual effect at lower opacity |
+| Stroke color | `currentColor` (white/black) | `rgba(74, 111, 165, 0.4)` — Slate Blue #4A6FA5 | Brand color; reads as subtle light trails against Navy |
+| Stroke opacity | `0.1 + i * 0.03` (up to ~1.0) | `0.08 + i * 0.015` (maxes ~0.44) | Much more subtle; ambient, not prominent |
+| Animation opacity | `[0.3, 0.6, 0.3]` | `[0.2, 0.5, 0.2]` | Softer pulse cycle |
+| Dark mode logic | Full dark/light toggle | Removed entirely | Site doesn't use dark mode |
+| `aria-hidden` | Not included | Added `aria-hidden="true"` | Accessibility — decorative element |
+| `overflow-hidden` | Not included | Added to container | Prevents paths from bleeding outside hero |
+
+---
+
+## Step 3: Integrate Into the How We Help Hero
+
+Find the existing hero section for the "How We Help" page. It currently has:
+- A Navy (#001A57) background
+- "HOW WE HELP" eyebrow text in Slate Blue
+- The main headline ("AI transformation isn't a project...")
+- Subtext paragraph
+- A wave divider SVG transitioning to Cream at the bottom
+
+**Modify the hero section to include the FloatingPaths component behind the text:**
+
+```tsx
+import FloatingPaths from "@/components/ui/FloatingPaths";
+
+// Inside the hero section JSX:
+<section className="relative w-full overflow-hidden" style={{ backgroundColor: '#001A57' }}>
+  {/* Animated background paths — behind everything */}
+  <div className="absolute inset-0">
+    <FloatingPaths position={1} />
+    <FloatingPaths position={-1} />
+  </div>
+
+  {/* Existing hero content — on top of paths */}
+  <div className="relative z-10 container mx-auto px-6 py-24 md:py-32 lg:py-40">
+    <p className="text-sm uppercase tracking-widest mb-6" style={{ color: '#4A6FA5' }}>
+      HOW WE HELP
+    </p>
+    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight"
+        style={{ fontFamily: 'Raleway, sans-serif' }}>
+      AI transformation isn't a project. It's a sequence of the right moves at the right time.
+    </h1>
+    <p className="text-lg md:text-xl text-white/70 max-w-2xl"
+       style={{ fontFamily: 'Montserrat, sans-serif' }}>
+      We work with leaders through three phases of AI adoption, from building individual confidence all the way to organization-wide transformation. Here's how we do it.
+    </p>
+  </div>
+
+  {/* Existing wave divider to Cream — keep exactly as-is */}
+  {/* ... your existing wave SVG divider ... */}
+</section>
+```
+
+### Critical Notes
+
+1. **The `<FloatingPaths>` components must sit INSIDE the hero section** but BEHIND the text content. Use `absolute inset-0` positioning on the paths container and `relative z-10` on the text container.
+
+2. **Do NOT add the letter-by-letter spring animation from the original component to the headline.** The hero text should remain static. We may add text animation later, but not in this pass.
+
+3. **Do NOT add a button/CTA to the hero.** The sticky nav "Request a Strategy Call" button handles this site-wide.
+
+4. **The wave divider SVG at the bottom of the hero must remain untouched** and must layer correctly above the animated paths. If the wave divider is a separate element, ensure its `z-index` is above the paths layer.
+
+5. **Do NOT change `min-h-screen` behavior.** The hero height should match what's currently live — the paths fill whatever space the hero already occupies. Do not make the hero taller or shorter.
+
+---
+
+## Step 4: Accessibility — Reduced Motion Fallback
+
+Add a CSS media query or Framer Motion check for users who prefer reduced motion. When `prefers-reduced-motion: reduce` is active, the paths should render as static curves (no animation) at low opacity.
+
+```tsx
+// At the top of FloatingPaths component:
+import { useReducedMotion } from "framer-motion";
+
+// Inside the component:
+const shouldReduceMotion = useReducedMotion();
+
+// On each motion.path, conditionally disable animation:
+<motion.path
+  // ...existing props
+  animate={shouldReduceMotion ? {} : {
+    pathLength: 1,
+    opacity: [0.2, 0.5, 0.2],
+    pathOffset: [0, 1, 0],
+  }}
+  initial={shouldReduceMotion
+    ? { pathLength: 1, opacity: 0.15 }
+    : { pathLength: 0.3, opacity: 0.4 }
+  }
+  transition={shouldReduceMotion ? {} : {
+    duration: 20 + Math.random() * 10,
+    repeat: Infinity,
+    ease: "linear",
+  }}
+/>
+```
+
+---
+
+## Step 5: Performance Checks
+
+After integration, verify:
+
+- [ ] Paths render correctly behind text on desktop (1440px+ viewport)
+- [ ] Paths render correctly on tablet (768px viewport)
+- [ ] Paths render correctly on mobile (375px viewport) — no horizontal scroll, no overflow
+- [ ] Animation is smooth at 60fps on desktop
+- [ ] Wave divider transition to Cream section is not broken
+- [ ] Hero text remains fully readable — paths do not compete with the headline
+- [ ] No content layout shift when paths load
+- [ ] `prefers-reduced-motion` shows static paths (test in browser dev tools)
+
+---
+
+## What NOT to Touch
+
+- **Everything below the wave divider** — the WOZ Approach methodology section, phase cards, service details, testimonials, bottom CTA — all of it stays exactly as-is
+- **Navigation and footer** — no changes
+- **Hero copy** — keep the exact headline and subtext currently live
+- **The wave divider SVG** — keep its shape, color, and positioning
+- **Any other pages** — this change is scoped to How We Help only
+
+---
+
+## Summary
+
+This is a contained visual enhancement: install one dependency, create one component file, and modify one section of one page. The animated paths add ambient motion and technical sophistication to the hero without changing any content or affecting the rest of the page.
