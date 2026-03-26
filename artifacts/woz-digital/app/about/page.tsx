@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArcNavyToCream, DiagonalCreamToNavy } from '@/components/Dividers';
+import { BeamsBackground } from '@/components/ui/BeamsBackground';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -13,21 +14,23 @@ export default function AboutPage() {
   return (
     <>
       {/* ── 1. Hero ──────────────────────────────────────────── */}
-      <section className="bg-[#001A57] pt-36 pb-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-5">
-            About
-          </p>
-          <h1 className="font-[family-name:var(--font-raleway)] font-bold text-4xl lg:text-5xl text-white mb-6 max-w-3xl leading-tight">
-            The companies I work with don&rsquo;t need more AI. They need someone who tells them the truth about it.
-          </h1>
-          <p className="font-[family-name:var(--font-montserrat)] text-white/65 text-base max-w-xl leading-relaxed">
-            Not better technology. Better thinking.
-          </p>
-        </div>
-      </section>
+      <BeamsBackground className="bg-[#001A57]">
+        <section className="pt-36 pb-20 px-6">
+          <div className="max-w-7xl mx-auto">
+            <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-5">
+              About
+            </p>
+            <h1 className="font-[family-name:var(--font-raleway)] font-bold text-4xl lg:text-5xl text-white mb-6 max-w-3xl leading-tight">
+              The companies I work with don&rsquo;t need more AI. They need someone who tells them the truth about it.
+            </h1>
+            <p className="font-[family-name:var(--font-montserrat)] text-white/65 text-base max-w-xl leading-relaxed">
+              Not better technology. Better thinking.
+            </p>
+          </div>
+        </section>
 
-      <ArcNavyToCream />
+        <ArcNavyToCream />
+      </BeamsBackground>
 
       {/* ── 2. The Founder ───────────────────────────────────── */}
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">

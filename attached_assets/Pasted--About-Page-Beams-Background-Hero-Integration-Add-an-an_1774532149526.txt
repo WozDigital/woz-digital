@@ -1,0 +1,315 @@
+# About Page — Beams Background Hero Integration
+
+Add an animated beams background to the About page hero section. This is a visual enhancement only — **do not change any page content, copy, layout below the hero, or the wave divider transition.**
+
+---
+
+## What This Does
+
+Adds subtly animated, canvas-rendered light beams behind the hero text on the About page. The beams should feel like warm ambient energy — not a light show. Think "quiet confidence," not "SaaS landing page."
+
+---
+
+## Step 1: Confirm Framer Motion is Installed
+
+This component uses `motion/react` (Framer Motion). If already installed from the How We Help page update, skip this. Otherwise:
+
+```bash
+npm install motion
+```
+
+Also confirm the `cn()` utility exists at `@/lib/utils`. If not, install:
+
+```bash
+npm install clsx tailwind-merge
+```
+
+And create the utility:
+
+```ts
+// lib/utils.ts
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+```
+
+---
+
+## Step 2: Create the BeamsBackground Component
+
+Create a new component file at `components/ui/BeamsBackground.tsx` (or `.jsx`).
+
+```tsx
+"use client";
+
+import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+interface Beam {
+  x: number;
+  y: number;
+  width: number;
+  length: number;
+  angle: number;
+  speed: number;
+  opacity: number;
+  hue: number;
+  pulse: number;
+  pulseSpeed: number;
+}
+
+function createBeam(width: number, height: number): Beam {
+  const angle = -35 + Math.random() * 10;
+  return {
+    x: Math.random() * width * 1.5 - width * 0.25,
+    y: Math.random() * height * 1.5 - height * 0.25,
+    width: 30 + Math.random() * 60,
+    length: height * 2.5,
+    angle: angle,
+    speed: 0.6 + Math.random() * 1.2,
+    opacity: 0.10 + Math.random() * 0.10,
+    hue: 210 + Math.random() * 30,
+    pulse: Math.random() * Math.PI * 2,
+    pulseSpeed: 0.02 + Math.random() * 0.03,
+  };
+}
+
+export function BeamsBackground({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const beamsRef = useRef<Beam[]>([]);
+  const animationFrameRef = useRef<number>(0);
+  const BEAM_COUNT = 20;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const updateCanvasSize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const parent = canvas.parentElement;
+      const w = parent ? parent.offsetWidth : window.innerWidth;
+      const h = parent ? parent.offsetHeight : window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.scale(dpr, dpr);
+
+      beamsRef.current = Array.from({ length: BEAM_COUNT }, () =>
+        createBeam(canvas.width, canvas.height)
+      );
+    };
+
+    updateCanvasSize();
+    window.addEventListener("resize", updateCanvasSize);
+
+    function resetBeam(beam: Beam, index: number) {
+      if (!canvas) return beam;
+      const column = index % 3;
+      const spacing = canvas.width / 3;
+      beam.y = canvas.height + 100;
+      beam.x = column * spacing + spacing / 2 + (Math.random() - 0.5) * spacing * 0.5;
+      beam.width = 100 + Math.random() * 100;
+      beam.speed = 0.5 + Math.random() * 0.4;
+      beam.hue = 210 + (index * 30) / BEAM_COUNT;
+      beam.opacity = 0.10 + Math.random() * 0.08;
+      return beam;
+    }
+
+    function drawBeam(ctx: CanvasRenderingContext2D, beam: Beam) {
+      ctx.save();
+      ctx.translate(beam.x, beam.y);
+      ctx.rotate((beam.angle * Math.PI) / 180);
+
+      const pulsingOpacity = beam.opacity * (0.8 + Math.sin(beam.pulse) * 0.2) * 0.85;
+
+      const gradient = ctx.createLinearGradient(0, 0, 0, beam.length);
+      gradient.addColorStop(0, `hsla(${beam.hue}, 45%, 55%, 0)`);
+      gradient.addColorStop(0.1, `hsla(${beam.hue}, 45%, 55%, ${pulsingOpacity * 0.5})`);
+      gradient.addColorStop(0.4, `hsla(${beam.hue}, 45%, 55%, ${pulsingOpacity})`);
+      gradient.addColorStop(0.6, `hsla(${beam.hue}, 45%, 55%, ${pulsingOpacity})`);
+      gradient.addColorStop(0.9, `hsla(${beam.hue}, 45%, 55%, ${pulsingOpacity * 0.5})`);
+      gradient.addColorStop(1, `hsla(${beam.hue}, 45%, 55%, 0)`);
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(-beam.width / 2, 0, beam.width, beam.length);
+      ctx.restore();
+    }
+
+    // If reduced motion, draw once and stop
+    if (prefersReducedMotion) {
+      ctx.filter = "blur(35px)";
+      beamsRef.current.forEach((beam) => drawBeam(ctx, beam));
+      return () => window.removeEventListener("resize", updateCanvasSize);
+    }
+
+    function animate() {
+      if (!canvas || !ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = "blur(35px)";
+
+      beamsRef.current.forEach((beam, index) => {
+        beam.y -= beam.speed;
+        beam.pulse += beam.pulseSpeed;
+        if (beam.y + beam.length < -100) {
+          resetBeam(beam, index);
+        }
+        drawBeam(ctx, beam);
+      });
+
+      animationFrameRef.current = requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    return () => {
+      window.removeEventListener("resize", updateCanvasSize);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <div className={cn("relative w-full overflow-hidden", className)}>
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+        style={{ filter: "blur(15px)" }}
+        aria-hidden="true"
+      />
+
+      <motion.div
+        className="absolute inset-0"
+        animate={{ opacity: [0.05, 0.12, 0.05] }}
+        transition={{
+          duration: 10,
+          ease: "easeInOut",
+          repeat: Infinity,
+        }}
+        style={{
+          backdropFilter: "blur(50px)",
+          backgroundColor: "rgba(0, 26, 87, 0.05)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10">{children}</div>
+    </div>
+  );
+}
+```
+
+### Key Adaptations from the Original Component
+
+| Change | Original | Woz Digital Version | Why |
+|--------|----------|-------------------|-----|
+| Background | `bg-neutral-950` (near-black) | Removed — inherits Navy #001A57 from parent section | Brand color |
+| Hue range | `190 + random * 70` (cyan→purple) | `210 + random * 30` (Slate Blue range) | Stays in the #4A6FA5 family against Navy |
+| Saturation | `85%` | `45%` | More muted and sophisticated — less neon |
+| Lightness | `65%` | `55%` | Slightly deeper tones against dark background |
+| Beam opacity | `0.12 + random * 0.16` | `0.10 + random * 0.10` | Subtler — ambient, not prominent |
+| Intensity multiplier | Configurable (`subtle/medium/strong`) | Fixed at `0.85` (between medium and strong) | One less decision; tuned to your brand |
+| Beam count | `20 * 1.5 = 30` | `20` | Fewer beams = more subtle + better performance |
+| Layout | `min-h-screen` + centered content | Wraps children, no height forcing | Matches your existing hero height |
+| Reduced motion | Not handled | Static single-frame render | Accessibility |
+| `aria-hidden` | Not included | Added to canvas and overlay | Accessibility |
+| Canvas sizing | Uses `window.innerWidth/Height` | Uses parent element dimensions | Fills hero section exactly, not viewport |
+
+---
+
+## Step 3: Integrate Into the About Page Hero
+
+Find the existing hero section on the About page. It currently has:
+- Navy (#001A57) background
+- "ABOUT" eyebrow text in Slate Blue
+- Main headline ("The companies I work with don't need more AI...")
+- Subtext ("Not better technology. Better thinking.")
+- Wave divider SVG transitioning to Cream
+
+**Wrap the entire hero section content (including the wave divider) inside the BeamsBackground component:**
+
+```tsx
+import { BeamsBackground } from "@/components/ui/BeamsBackground";
+
+// Replace the existing hero section:
+<BeamsBackground className="w-full" style={{ backgroundColor: '#001A57' }}>
+  {/* All existing hero content goes here as children */}
+  <div className="container mx-auto px-6 py-24 md:py-32 lg:py-40">
+    <p className="text-sm uppercase tracking-widest mb-6" style={{ color: '#4A6FA5' }}>
+      ABOUT
+    </p>
+    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight"
+        style={{ fontFamily: 'Raleway, sans-serif' }}>
+      The companies I work with don't need more AI. They need someone who tells them the truth about it.
+    </h1>
+    <p className="text-lg md:text-xl text-white/60 max-w-2xl"
+       style={{ fontFamily: 'Montserrat, sans-serif' }}>
+      Not better technology. Better thinking.
+    </p>
+  </div>
+
+  {/* Wave divider — INSIDE the BeamsBackground wrapper so there is no gap */}
+  {/* ... your existing wave SVG divider ... */}
+</BeamsBackground>
+```
+
+### CRITICAL: No Gap Between Animation and Wave Divider
+
+The canvas element uses `absolute inset-0 w-full h-full` and sizes itself to its parent element's dimensions. Because the wave divider is **inside** the BeamsBackground wrapper, the canvas will extend to cover the full height including the divider area. This eliminates any gap.
+
+**If you see a gap anyway**, check for:
+1. Padding or margin between the text content div and the wave divider — remove it
+2. The wave divider being outside the BeamsBackground wrapper — move it inside
+3. The canvas not stretching to full height — confirm the parent has no `overflow: hidden` cutting it short
+
+---
+
+## Step 4: Performance Checks
+
+After integration, verify:
+
+- [ ] Beams render behind text on desktop (1440px+)
+- [ ] Beams render on tablet (768px) and mobile (375px) — no overflow, no horizontal scroll
+- [ ] Animation runs smoothly (canvas-based, should be lighter than SVG paths)
+- [ ] Wave divider transition to Cream is seamless — no gap, no overlap artifacts
+- [ ] Hero text is fully readable — beams do not compete with the headline
+- [ ] `prefers-reduced-motion` shows static beams (test in browser dev tools)
+- [ ] No layout shift on load
+
+---
+
+## What NOT to Touch
+
+- **Everything below the wave divider** — "The Founder" section, bio, photo, rest of the page
+- **Navigation and footer**
+- **Hero copy** — keep exact headline and subtext currently live
+- **Wave divider shape and colors** — keep as-is, just ensure it's inside the wrapper
+- **Any other pages** — this change is scoped to About only
+
+---
+
+## Visual Difference from How We Help Page
+
+The How We Help page uses **SVG floating paths** (geometric, flowing curves). This About page uses **canvas-rendered beams** (warm, diffused light columns). They are intentionally different components to give each page a distinct feel while sharing the same brand color palette. Do not reuse the FloatingPaths component here.
+
+---
+
+## Summary
+
+Install no new dependencies (reuses Framer Motion from prior update). Create one component file, wrap the existing About hero content inside it, ensure the wave divider sits inside the wrapper to eliminate gaps. Contained to one page, one section.
