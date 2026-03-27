@@ -76,7 +76,7 @@ export default function AdvisoryPage() {
   return (
     <>
       {/* ── 1. Hero ──────────────────────────────────────────── */}
-      <section className="relative w-full overflow-hidden bg-[#001A57] pt-36 pb-24 px-6">
+      <section className="relative w-full overflow-hidden bg-[#020d2e] pt-36 pb-24 px-6">
         <div className="absolute inset-0">
           <FloatingPaths position={1} />
           <FloatingPaths position={-1} />

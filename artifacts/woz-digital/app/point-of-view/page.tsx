@@ -147,7 +147,7 @@ export default function PointOfViewPage() {
   return (
     <>
       {/* ── 1. Hero ─────────────────────────────────────────── */}
-      <section className="bg-[#001A57] pt-36 pb-24 px-6 relative overflow-hidden">
+      <section className="bg-[#020d2e] pt-36 pb-24 px-6 relative overflow-hidden">
         <HeroNetworkSVG />
         <div className="max-w-7xl mx-auto relative z-10 hero-scroll-fade">
           <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#4A6FA5] mb-5">

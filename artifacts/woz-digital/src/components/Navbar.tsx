@@ -38,7 +38,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? `${pathname === '/case-studies' || pathname === '/lets-talk' ? 'bg-[#020d2e]' : 'bg-[#001A57]'} shadow-[0_2px_20px_rgba(0,26,87,0.35)]`
+            ? `bg-[#020d2e] shadow-[0_2px_20px_rgba(0,26,87,0.35)]`
             : 'bg-transparent'
         }`}
       >
@@ -90,7 +90,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
-          <div className="mobile-drawer-enter fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-[#001A57] flex flex-col pt-6 px-6 pb-10 md:hidden shadow-2xl">
+          <div className="mobile-drawer-enter fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-[#020d2e] flex flex-col pt-6 px-6 pb-10 md:hidden shadow-2xl">
             <div className="flex items-center justify-between mb-10">
               <Image
                 src="/logo-white.png"
