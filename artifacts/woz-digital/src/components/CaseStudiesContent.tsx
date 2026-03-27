@@ -379,7 +379,7 @@ function CaseStudyCard({
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.7, ease: 'easeOut' }}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
+      <div className={`grid grid-cols-1 ${study.imageLeft ? 'lg:grid-cols-[2fr_3fr]' : 'lg:grid-cols-[3fr_2fr]'}`}>
         {study.imageLeft ? (
           <>
             {imageEl}
@@ -387,8 +387,8 @@ function CaseStudyCard({
           </>
         ) : (
           <>
-            <div className="order-1 lg:order-2">{imageEl}</div>
             <div className="order-2 lg:order-1">{contentEl}</div>
+            <div className="order-1 lg:order-2">{imageEl}</div>
           </>
         )}
       </div>
@@ -556,7 +556,7 @@ export default function CaseStudiesContent() {
 
   return (
     <div className="relative overflow-x-hidden" style={{ background: PAGE_BG }}>
-      <section className="relative z-10 pt-28 pb-32 lg:pt-36 lg:pb-40 px-6 flex items-center overflow-hidden" style={{ background: NAVY }}>
+      <section className="relative z-10 pt-28 pb-32 lg:pt-36 lg:pb-40 px-6 flex items-center overflow-hidden" style={{ background: PAGE_BG }}>
         <ShapeLayer shapes={heroShapes} noAnim={noAnim} />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full text-center">
@@ -596,6 +596,8 @@ export default function CaseStudiesContent() {
           ))}
         </div>
       </section>
+
+      <div className="relative z-10" style={{ height: 120, background: `linear-gradient(to bottom, ${PAGE_BG} 0%, ${SLATE} 100%)` }} />
 
       <section className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden" style={{ background: SLATE }}>
         <ShapeLayer shapes={ctaShapes} noAnim={noAnim} />

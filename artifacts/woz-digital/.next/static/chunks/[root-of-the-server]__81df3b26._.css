@@ -1568,6 +1568,10 @@
     background-color: lab(45.9072% -1.00797 -33.6029 / .1);
   }
 
+  .bg-\[\#020d2e\] {
+    background-color: #020d2e;
+  }
+
   .bg-\[\#566B68\] {
     background-color: #566b68;
   }
@@ -2443,6 +2447,12 @@
   @media (min-width: 64rem) {
     .lg\:grid-cols-\[2fr_3fr\] {
       grid-template-columns: 2fr 3fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg\:grid-cols-\[3fr_2fr\] {
+      grid-template-columns: 3fr 2fr;
     }
   }
 
