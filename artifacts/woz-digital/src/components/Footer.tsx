@@ -76,6 +76,7 @@ export default function Footer() {
               {[
                 { label: 'What We Believe', href: '/point-of-view' },
                 { label: 'How We Help', href: '/advisory' },
+                { label: 'Case Studies', href: '/case-studies' },
                 { label: 'About', href: '/about' },
               ].map((link) => (
                 <Link

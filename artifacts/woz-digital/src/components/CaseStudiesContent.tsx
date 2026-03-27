@@ -111,7 +111,7 @@ const caseStudies: CaseStudy[] = [
       'Led the full vendor evaluation lifecycle from RFI through implementation. Developed and distributed a formal RFI, managed the review process with a cross-functional selection committee, coordinated finalist demos, and produced a vendor-neutral overview with scoring, risk analysis, and total cost of ownership. After selection, transitioned from advisory to program management: overseeing the implementation timeline, coordinating between the vendor and internal teams, building training plans, and managing change across non-technical staff. When the executive sponsor departed mid-project, served as the continuity bridge for incoming leadership, preserving project momentum through the transition. Kept AI features in preview mode with human-in-the-loop requirements to protect the institution\u2019s scientific reputation.',
     outcome:
       'Vendor selected, platform implemented, and system live with a governance framework in place for responsible AI adoption across the organization. The engagement set up not just a first AI initiative but a scalable path to expand AI access as the program matures. What started as a single platform project has since evolved into a broader AI strategy partnership, helping leadership evaluate where AI fits across the organization and how to approach it responsibly.',
-    image: '',
+    image: '/case-study-4.png',
     alt: 'Organic branching patterns representing nonprofit program leadership and growth',
     bg: SAGE,
     imageLeft: false,
@@ -128,7 +128,7 @@ const caseStudies: CaseStudy[] = [
       'Ran an AI Infusion Workshop for the leadership team to cut through the noise and align on what AI could actually do for their specific business. Built the session around their real workflows, compliance constraints, and operational bottlenecks. The workshop produced a prioritized use case matrix mapping 30+ AI opportunities across the organization. From there, led a deeper discovery phase focused on their most pressing pain point: automating client-facing document creation during peak season. Architected the solution collaboratively with the internal team, who then carried it across the finish line themselves.',
     outcome:
       'The engagement changed how the organization thinks about AI. Within six months, the company established a formal AI & Tech Enablement Task Force as an organizational goal. Departments began identifying their own AI opportunities. Leadership shifted from asking "what is AI?" to "how do we prioritize what to do with AI?" The internal team that finished the project is now driving AI adoption across the company without outside dependency.',
-    image: '',
+    image: '/case-study-5.png',
     alt: 'Structured grid visualization representing AI opportunity mapping and prioritization',
     bg: NAVY,
     imageLeft: true,
@@ -178,10 +178,10 @@ function ElegantShape({
 }
 
 const heroShapes: ShapeConfig[] = [
-  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 0.55 },
-  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 0.45 },
-  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 0.4 },
-  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 0.5, mobileHide: true },
+  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 0.18 },
+  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 0.15 },
+  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 0.14 },
+  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 0.16, mobileHide: true },
 ];
 
 const cardShapes: ShapeConfig[] = [
@@ -344,7 +344,7 @@ function CaseStudyCard({
       <button
         ref={triggerRef}
         onClick={onOpen}
-        className="font-[family-name:var(--font-montserrat)] font-medium text-sm text-white hover:text-[#4A6FA5] transition-colors cursor-pointer self-start group"
+        className={`font-[family-name:var(--font-montserrat)] font-medium text-sm text-white transition-colors cursor-pointer self-start group ${isSage ? 'hover:text-[#FAFBF3]' : 'hover:text-[#4A6FA5]'}`}
         aria-label={`Learn more about ${study.title}`}
       >
         Learn More <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
@@ -352,19 +352,27 @@ function CaseStudyCard({
     </div>
   );
 
+  const navyCardStyle = !isSage
+    ? {
+        background: study.bg,
+        border: '1px solid rgba(255,255,255,0.12)',
+        boxShadow: '0 8px 32px rgba(0,26,87,0.35)',
+      }
+    : {
+        background: study.bg,
+        boxShadow: '0 4px 24px rgba(0,26,87,0.15)',
+      };
+
   return (
     <motion.article
       className="max-w-[1200px] mx-auto rounded-2xl overflow-hidden"
-      style={{
-        background: study.bg,
-        boxShadow: '0 4px 24px rgba(0,26,87,0.15)',
-      }}
+      style={navyCardStyle}
       initial={noAnim ? false : { y: 40, x: slideX, opacity: 0 }}
       whileInView={{ y: 0, x: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
+      <div className={`grid grid-cols-1 ${study.imageLeft ? 'lg:grid-cols-[2fr_3fr]' : 'lg:grid-cols-[3fr_2fr]'}`}>
         {study.imageLeft ? (
           <>
             {imageEl}
@@ -522,8 +530,8 @@ function Popover({
         <div className="text-center">
           <Link
             href="/lets-talk"
-            className="inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-sm px-8 py-3.5 rounded-md transition-all hover:-translate-y-0.5"
-            style={{ background: SLATE }}
+            className={`inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-sm px-8 py-3.5 rounded-md transition-all hover:-translate-y-0.5 ${study.bg === SAGE ? 'border border-white/40 hover:border-white/70' : ''}`}
+            style={{ background: study.bg === SAGE ? NAVY : SLATE }}
           >
             Request a Strategy Call
           </Link>
