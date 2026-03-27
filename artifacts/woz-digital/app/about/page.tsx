@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArcNavyToCream, DiagonalCreamToNavy } from '@/components/Dividers';
 import { BeamsBackground } from '@/components/ui/BeamsBackground';
 
 export const metadata: Metadata = {
@@ -29,7 +28,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <ArcNavyToCream />
       </BeamsBackground>
 
       {/* ── 2. The Founder ───────────────────────────────────── */}
@@ -137,8 +135,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <DiagonalCreamToNavy />
 
       {/* ── 5. Bottom CTA ────────────────────────────────────── */}
       <section className="bg-[#001A57] py-10 lg:py-14 px-6">

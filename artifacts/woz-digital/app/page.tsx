@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DiagonalCreamToNavy, DiagonalNavyToCream } from '@/components/Dividers';
 import HomeHero from '@/components/HomeHero';
 
 export const metadata: Metadata = {
@@ -262,8 +261,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <DiagonalCreamToNavy />
-
       {/* ── 3. Social Proof ──────────────────────────────────── */}
       <section className="bg-[#001A57] pt-20 lg:pt-24 pb-24 lg:pb-28 px-6 relative overflow-hidden">
         <NetworkNodeBg opacity={0.05} />
@@ -292,8 +289,6 @@ export default function HomePage() {
           </figure>
         </div>
       </section>
-
-      <DiagonalNavyToCream />
 
       {/* ── 4. Bottom CTA (cream) ───────────────────────────── */}
       <section className="bg-[#FAFBF3] py-14 lg:py-16 px-6">
@@ -324,7 +319,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <DiagonalCreamToNavy />
     </>
   );
 }

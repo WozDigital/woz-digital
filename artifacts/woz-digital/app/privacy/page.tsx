@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { GradientNavyToCream } from '@/components/Dividers';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Woz Digital',
@@ -92,8 +91,6 @@ export default function PrivacyPage() {
           </h1>
         </div>
       </section>
-      <GradientNavyToCream />
-
       <section className="bg-[#FAFBF3] py-16 lg:py-24 px-6">
         <div className="max-w-3xl mx-auto">
           <p className="font-[family-name:var(--font-montserrat)] text-[#001A57] text-base font-medium mb-2">

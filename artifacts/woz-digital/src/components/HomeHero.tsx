@@ -151,19 +151,6 @@ export default function HomeHero() {
         </svg>
       </div>
 
-      <div
-        className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none"
-        aria-hidden="true"
-        style={{ height: 75 }}
-      >
-        <svg
-          viewBox="0 0 1440 75"
-          preserveAspectRatio="none"
-          className="w-full h-full block"
-        >
-          <polygon points="0,75 1440,0 1440,75" fill="#FAFBF3" />
-        </svg>
-      </div>
     </section>
   );
 }

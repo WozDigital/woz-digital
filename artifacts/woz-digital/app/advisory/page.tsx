@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { WaveNavyToCream, DiagonalCreamToNavy } from '@/components/Dividers';
 import FloatingPaths from '@/components/ui/FloatingPaths';
 
 export const metadata: Metadata = {
@@ -95,8 +94,6 @@ export default function AdvisoryPage() {
           </p>
         </div>
       </section>
-
-      <WaveNavyToCream />
 
       {/* ── 2. WOZ Approach Intro ────────────────────────────── */}
       <section className="bg-[#FAFBF3] pt-16 pb-4 px-6">
@@ -471,8 +468,6 @@ export default function AdvisoryPage() {
           </div>
         </div>
       </section>
-
-      <DiagonalCreamToNavy />
 
       {/* ── 6. Closing CTA (page-specific, compressed) ───────── */}
       <section className="bg-[#001A57] py-10 lg:py-14 px-6">

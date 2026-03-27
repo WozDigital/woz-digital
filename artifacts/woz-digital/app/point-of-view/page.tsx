@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { WaveNavyToCream, DiagonalCreamToNavy, ArcNavyToCream } from '@/components/Dividers';
 
 export const metadata: Metadata = {
   title: 'What We Believe',
@@ -162,8 +161,6 @@ export default function PointOfViewPage() {
         </div>
       </section>
 
-      <WaveNavyToCream />
-
       {/* ── 2. Our Thesis ──────────────────────────────────── */}
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6 relative overflow-hidden">
         <ThesisGeometricSVG />
@@ -320,8 +317,6 @@ export default function PointOfViewPage() {
         </div>
       </section>
 
-      <DiagonalCreamToNavy />
-
       {/* ── 5. Quote Band ──────────────────────────────────── */}
       <section className="bg-[#001A57] py-24 lg:py-32 px-6">
         <figure className="max-w-4xl mx-auto text-center">
@@ -333,8 +328,6 @@ export default function PointOfViewPage() {
           </figcaption>
         </figure>
       </section>
-
-      <ArcNavyToCream />
 
       {/* ── 6. Article Cards ────────────────────────────────── */}
       <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
