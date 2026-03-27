@@ -29,31 +29,7 @@ function SilkBackground({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function CalendarSection({ reducedMotion }: { reducedMotion: boolean }) {
-  const motionProps = reducedMotion
-    ? {}
-    : {
-        initial: { y: 20, opacity: 0 } as const,
-        animate: { y: 0, opacity: 1 } as const,
-        transition: { duration: 0.6, delay: 0.5 },
-      };
 
-  return (
-    <motion.div className="text-center mt-8" {...motionProps}>
-      <p className="font-[family-name:var(--font-montserrat)] text-white/60 text-[15px] mb-2">
-        Prefer to book directly?
-      </p>
-      <a
-        href="https://calendar.google.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-[family-name:var(--font-montserrat)] font-medium text-[15px] text-white hover:underline transition-all inline-flex items-center gap-1"
-      >
-        Pick a time on my calendar <span aria-hidden="true">&rarr;</span>
-      </a>
-    </motion.div>
-  );
-}
 
 export default function LetsTalkContent() {
   const prefersReducedMotion = useReducedMotion();
@@ -88,7 +64,6 @@ export default function LetsTalkContent() {
 
         <ContactForm />
 
-        <CalendarSection reducedMotion={noAnim} />
       </div>
 
       <script
