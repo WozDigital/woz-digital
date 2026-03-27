@@ -1,0 +1,354 @@
+# Replit Build Prompt: Blog Landing Page + Individual Blog Post Template
+
+## Overview
+
+Build two new page types for the blog:
+
+1. **Blog landing page** (`/blog`) — Card grid showing all published posts
+2. **Individual blog post page** (`/blog/[slug]`) — Full article reading experience
+
+For now, use 3 static placeholder blog posts hardcoded in the codebase. The data structure should be clean enough that it can later be swapped to pull from Notion API or any other CMS without changing the page components.
+
+---
+
+## 1. Navigation Placement
+
+Do NOT add Blog to the primary nav bar. Instead, add a link to the blog at the bottom of the **What We Believe** page, positioned as a secondary content link. Place it between the last content section and the CTA band:
+
+```
+[... What We Believe page content ...]
+
+--- subtle divider ---
+
+"From Our Desk"
+"Perspectives on AI strategy, adoption, and what we're seeing in the field."
+[Card grid showing 3 most recent posts — same card component as the /blog page]
+[View all posts →] link to /blog
+
+--- CTA band ---
+[... footer ...]
+```
+
+Also add "Blog" to the **footer navigation** under the NAVIGATION column, after "About".
+
+---
+
+## 2. Blog Data Structure
+
+Each blog post should have this data shape (hardcode 3 placeholder posts for now):
+
+```typescript
+interface BlogPost {
+  slug: string;           // URL-friendly identifier
+  title: string;          // Post title
+  excerpt: string;        // 1-2 sentence preview (shown on cards)
+  category: string;       // e.g., "Thought Leadership", "AI Trends", "Contrarian Take"
+  publishedDate: string;  // ISO date string
+  readTime: string;       // e.g., "5 min read"
+  heroImage?: string;     // Optional hero image URL for the post
+  content: string;        // Full post content (markdown or JSX)
+}
+```
+
+### 3 Placeholder Posts
+
+**Post 1:**
+```
+slug: "from-prompt-engineering-to-intent-engineering"
+title: "From Prompt Engineering to Context Engineering to Intent Engineering"
+excerpt: "The conversation around AI has evolved from crafting the perfect prompt to designing the right context. But the real shift is about something deeper."
+category: "Thought Leadership"
+publishedDate: "2026-03-15"
+readTime: "6 min read"
+content: [placeholder — 3-4 paragraphs of lorem ipsum styled content]
+```
+
+**Post 2:**
+```
+slug: "your-tech-stack-doesnt-matter"
+title: "Your Tech Stack Doesn't Matter"
+excerpt: "Companies keep asking which AI tools to buy. They're asking the wrong question entirely."
+category: "Contrarian Take"
+publishedDate: "2026-03-10"
+readTime: "4 min read"
+content: [placeholder — 3-4 paragraphs of lorem ipsum styled content]
+```
+
+**Post 3:**
+```
+slug: "i-cant-believe-ai-is-here"
+title: "I Can't Believe AI Is Here"
+excerpt: "A personal reflection on watching the technology I've been building toward for a decade arrive all at once."
+category: "Thought Leadership"
+publishedDate: "2026-03-05"
+readTime: "7 min read"
+content: [placeholder — 3-4 paragraphs of lorem ipsum styled content]
+```
+
+---
+
+## 3. Blog Landing Page — `/blog`
+
+### Hero Section
+- Background: Deep Navy (#020d2e), matching all other page heroes
+- **Headline:** "From Our Desk" — Raleway Bold, white, 48-56px, centered
+- **Subline:** "Perspectives on AI strategy, adoption, and what we're seeing in the field." — Montserrat Regular, white at 60% opacity, 16-18px, centered
+- Height: ~40vh with generous padding
+- ElegantShape ambient layer present (same subtle treatment as other pages)
+
+### Card Grid
+- **Layout:** 3-column grid on desktop, 2-column on tablet, 1-column stacked on mobile
+- **Max-width:** ~1200px, centered
+- **Gap:** 32px between cards
+- **Background:** Cream (#FAFBF3) section behind the card grid (clean, readable)
+- **Padding:** 80px top, 120px bottom
+
+### Blog Post Card
+Each card is a clickable link to the individual post page:
+
+```
+┌─────────────────────────────┐
+│  [Hero image or gradient    │
+│   placeholder — 200px tall] │
+│                             │
+├─────────────────────────────┤
+│                             │
+│  Category tag (pill badge)  │
+│  Title (bold, 2 lines max)  │
+│  Excerpt (2-3 lines, grey)  │
+│                             │
+│  Date · Read time           │
+│                             │
+└─────────────────────────────┘
+```
+
+**Card styling:**
+- Background: white
+- Border-radius: 12px
+- Box-shadow: `0 2px 12px rgba(0,26,87,0.06)`
+- Overflow: hidden
+- Hover: slight lift (`translateY(-4px)`) + increased shadow (`0 8px 24px rgba(0,26,87,0.12)`)
+- Transition: all 0.3s ease
+- Cursor: pointer
+- Entire card is clickable (wrap in `<a>` or Next.js `<Link>`)
+
+**Image area (top of card):**
+- Height: 200px
+- If no hero image: show a gradient placeholder using brand colors (navy → slate blue gradient)
+- `object-fit: cover` if image exists
+- Border-radius: 12px 12px 0 0
+
+**Category pill badge:**
+- Background: Slate Blue (#4A6FA5) at 10% opacity
+- Text: Slate Blue (#4A6FA5), Montserrat Medium, 12px, uppercase tracking-wide
+- Border-radius: 9999px (pill)
+- Padding: 4px 12px
+- Margin-bottom: 12px
+
+**Title:**
+- Raleway SemiBold (600), 20-22px, Navy (#001A57)
+- Max 2 lines, overflow ellipsis if longer
+- Margin-bottom: 8px
+
+**Excerpt:**
+- Montserrat Regular, 14-15px, Dark Grey (#333333)
+- Max 3 lines, overflow ellipsis
+- Margin-bottom: 16px
+
+**Date + Read time footer:**
+- Montserrat Regular, 13px, Grey (#7D7D7D)
+- Format: "March 15, 2026 · 6 min read"
+- Separated by middle dot
+
+### Category Filter (optional, nice-to-have)
+If time allows, add a row of category filter pills above the grid:
+
+```
+[All] [Thought Leadership] [AI Trends] [Contrarian Take] [How-To]
+```
+
+- Default: "All" selected
+- Active pill: Slate Blue background, white text
+- Inactive pill: transparent background, Slate Blue text, border
+- Clicking a pill filters the grid to show only matching posts
+- "All" shows everything
+
+If this adds too much complexity for now, skip it and add in a future iteration.
+
+### CTA Band + Footer
+- Standard CTA band ("Ready to talk about what's possible?" or similar)
+- Same dark background (#020d2e) flowing into footer
+- Same treatment as all other pages
+
+---
+
+## 4. Individual Blog Post Page — `/blog/[slug]`
+
+### Layout
+Clean, readable, typography-forward article page. No sidebar, no distractions.
+
+```
+┌─────────────────────────────────────────┐
+│  [Nav bar]                              │
+│                                         │
+│  [Hero area — dark background]          │
+│    Category pill                        │
+│    Title (large)                        │
+│    Date · Read time                     │
+│                                         │
+├─────────────────────────────────────────┤
+│                                         │
+│  [Article content — cream background]   │
+│    Max-width ~720px, centered           │
+│    Clean typography, generous spacing   │
+│                                         │
+│  [Author section]                       │
+│                                         │
+│  [Related posts — 2-3 cards]            │
+│                                         │
+│  [CTA band + footer]                    │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+### Hero Section (top of post)
+- Background: Deep Navy (#020d2e)
+- ElegantShape ambient layer (subtle, same as other pages)
+- **Category pill:** same styling as the card version, but slightly larger (14px text)
+- **Title:** Raleway Bold, 36-48px, white, centered, max-width ~800px
+- **Meta line:** "March 15, 2026 · 6 min read" — Montserrat Regular, 14px, white at 50% opacity, centered
+- Height: auto, generous padding (80px top, 60px bottom)
+- No hero image in the hero section (keeps it clean and consistent with the rest of the site)
+
+### Article Content
+- Background: Cream (#FAFBF3)
+- **Max-width: 720px**, centered (optimal reading width)
+- Padding: 60px top, 80px bottom, 24px horizontal on mobile
+
+**Typography for article content:**
+- **Paragraphs:** Montserrat Regular, 17px, line-height 1.8, color #333333
+- **H2:** Raleway SemiBold, 28px, Navy (#001A57), margin-top 48px, margin-bottom 16px
+- **H3:** Raleway SemiBold, 22px, Navy (#001A57), margin-top 32px, margin-bottom 12px
+- **Bold text:** Montserrat Medium (500)
+- **Links:** Slate Blue (#4A6FA5), underline on hover
+- **Block quotes:** left border 3px Slate Blue, padding-left 24px, italic, Grey (#7D7D7D) text
+- **Code blocks:** background #f1f3f5, border-radius 8px, padding 16px, Montserrat 14px
+- **Lists:** standard bullets/numbers, 24px left indent
+- **Images (future):** full-width within the 720px container, border-radius 8px, margin 32px 0
+
+**Spacing between paragraphs:** 24px (generous, readable)
+
+### Author Section (below article content)
+A subtle horizontal divider, then:
+
+```
+── thin line ──────────────────────
+
+  Matt Wozniak
+  Founder, Woz Digital
+
+  "Your AI strategy partner from clarity to execution."
+
+── thin line ──────────────────────
+```
+
+- Montserrat Medium for name, Regular for title and tagline
+- Navy text, centered
+- No photo (keeps it clean — can add later)
+- 40px padding above and below
+
+### Related Posts Section
+Below the author section, on the cream background:
+
+- **Heading:** "More from our desk" — Raleway SemiBold, 24px, Navy, left-aligned or centered
+- Show 2-3 blog post cards (same card component from the landing page)
+- Exclude the current post from the selection
+- On mobile: stack to 1 column
+
+### CTA Band + Footer
+- Standard treatment: dark background (#020d2e), CTA headline, button, footer
+- Same as all other pages
+
+---
+
+## 5. What We Believe Page Integration
+
+At the bottom of the What We Believe page (between the last content section and the CTA band), add a blog preview section:
+
+- **Section heading:** "From Our Desk" — Raleway SemiBold, 28-32px, Navy
+- **Subline:** "Perspectives on AI strategy, adoption, and what we're seeing in the field." — Montserrat Regular, 16px, Dark Grey
+- **Card grid:** Show the 3 most recent posts using the same card component from /blog
+- **"View all posts →"** text link below the grid, Slate Blue, centered, links to /blog
+- Background: Cream (#FAFBF3), matching the surrounding content
+- Padding: 80px top, 60px bottom
+- Clean transition into the CTA band below
+
+---
+
+## 6. SEO
+
+### Blog Landing Page
+- **Title tag:** `Blog | AI Strategy Insights — Woz Digital`
+- **Meta description:** `Perspectives on AI strategy, adoption, and implementation from Woz Digital. Practical thinking for executives navigating the AI shift.`
+- **Route:** `/blog`
+
+### Individual Blog Posts
+- **Title tag:** `{Post Title} — Woz Digital`
+- **Meta description:** `{Post excerpt}`
+- **Route:** `/blog/{slug}`
+- **Schema:** BlogPosting type with datePublished, dateModified, author
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{title}",
+  "description": "{excerpt}",
+  "datePublished": "{publishedDate}",
+  "author": {
+    "@type": "Person",
+    "name": "Matt Wozniak",
+    "url": "https://wozdigital.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Woz Digital",
+    "url": "https://wozdigital.com"
+  }
+}
+```
+
+---
+
+## 7. Responsive Breakpoints
+
+| Element | Desktop (1024px+) | Tablet (768-1023px) | Mobile (<768px) |
+|---------|-------------------|---------------------|-----------------|
+| Card grid | 3 columns | 2 columns | 1 column |
+| Article content width | 720px | 720px (with padding) | Full width, 24px padding |
+| Post title | 48px | 40px | 32px |
+| Related posts | 3 cards in row | 2 cards | 1 card stacked |
+
+---
+
+## 8. Future CMS Note
+
+The blog is currently built with static placeholder data. The data structure (BlogPost interface) is designed to be easily swapped to pull from Notion API (using the existing Blog Post Backlog database) or any headless CMS. When ready to connect:
+
+- Each post in the Notion database maps to the BlogPost interface
+- The Notion page content becomes the article body (render via Notion-to-Markdown conversion)
+- Category, Status, and Title properties already exist in the database schema
+- Add "Slug", "Excerpt", "Read Time", and "Hero Image" properties to the Notion database when ready
+- Use Next.js ISR (Incremental Static Regeneration) to rebuild pages when Notion content changes
+
+Do NOT build the Notion integration now. Just keep the data layer clean so the swap is straightforward later.
+
+---
+
+## 9. Design Principles
+
+- **Reading experience first.** The individual post page should feel like a premium publication, not a blog template. Clean typography, generous whitespace, no distractions.
+- **Cards are invitations.** Each card on the landing page should make someone want to click. The title and excerpt do the work; the design just makes them easy to find.
+- **Consistency with the site.** Same hero treatment (deep navy, ambient layer), same CTA band, same footer. The blog should feel like a natural extension of the site, not a bolted-on afterthought.
+- **No placeholder content should look broken.** The 3 placeholder posts should have real titles (from the actual backlog) and plausible excerpts. Lorem ipsum is only used for the article body content, never for titles or excerpts.
+- **Copy is sacred.** Use the exact titles and excerpts provided above. Do not rewrite them.

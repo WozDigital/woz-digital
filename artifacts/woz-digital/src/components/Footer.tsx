@@ -32,6 +32,7 @@ export default function Footer() {
                 { label: 'How We Help', href: '/advisory' },
                 { label: 'Case Studies', href: '/case-studies' },
                 { label: 'About', href: '/about' },
+                { label: 'Blog', href: '/blog' },
               ].map((link) => (
                 <Link
                   key={link.href}

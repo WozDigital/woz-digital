@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { blogPosts } from '@/data/blog-posts';
+import BlogPostCard from '@/components/BlogPostCard';
 
 
 export const metadata: Metadata = {
@@ -119,29 +121,6 @@ const wozPhases = [
   },
 ];
 
-const articles = [
-  {
-    tag: 'Strategy',
-    date: 'March 2026',
-    title: 'Why Your AI Roadmap Is a Fiction',
-    excerpt:
-      "Most AI roadmaps are written to manage optics, not to drive decisions. Here's what a real strategic orientation looks like.",
-  },
-  {
-    tag: 'Leadership',
-    date: 'February 2026',
-    title: "The Executive's Dilemma: Conviction Without Certainty",
-    excerpt:
-      "The organizations moving fastest on AI aren't the ones with more data. They're the ones whose leaders learned to act on incomplete information.",
-  },
-  {
-    tag: 'Markets',
-    date: 'February 2026',
-    title: 'Eighteen Months: The Closing Window for AI Advantage',
-    excerpt:
-      'Competitive moats are forming right now, in real time. The executives who act with conviction in the next 18 months will define their industries.',
-  },
-];
 
 export default function PointOfViewPage() {
   return (
@@ -329,48 +308,36 @@ export default function PointOfViewPage() {
         </figure>
       </section>
 
-      {/* ── 6. Article Cards ────────────────────────────────── */}
-      <section className="bg-[#FAFBF3] py-20 lg:py-28 px-6">
+      {/* ── 6. From Our Desk (Blog Preview) ───────────────── */}
+      <section className="bg-[#FAFBF3] py-20 lg:py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-12">
-            <p className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.18em] uppercase text-[#566B68] mb-3">
-              Recent Thinking
-            </p>
-            <h2 className="font-[family-name:var(--font-raleway)] font-bold text-3xl text-[#001A57]">
+          <div className="text-center mb-12">
+            <h2 className="font-[family-name:var(--font-raleway)] font-semibold text-3xl text-[#001A57] mb-4 reveal-on-scroll">
               From Our Desk
             </h2>
+            <p className="font-[family-name:var(--font-montserrat)] text-[#595959] text-base max-w-xl mx-auto leading-relaxed reveal-on-scroll" style={{ transitionDelay: '100ms' }}>
+              Perspectives on AI strategy, adoption, and what we&rsquo;re seeing in the field.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {articles.map((article, i) => (
-              <article
-                key={i}
-                className="bg-white border border-[#001A57]/8 rounded-lg p-8 hover-lift reveal-on-scroll flex flex-col"
-                style={{ transitionDelay: `${i * 120}ms` }}
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="inline-block px-3 py-1 bg-[#001A57]/6 text-[#001A57] font-[family-name:var(--font-montserrat)] text-xs font-medium rounded-full tracking-wide">
-                    {article.tag}
-                  </span>
-                  <span className="font-[family-name:var(--font-montserrat)] text-xs text-[#595959]">
-                    {article.date}
-                  </span>
-                </div>
-                <h3 className="font-[family-name:var(--font-raleway)] font-bold text-xl text-[#001A57] mb-3 leading-snug flex-1">
-                  {article.title}
-                </h3>
-                <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed mb-6">
-                  {article.excerpt}
-                </p>
-                <Link href="#" className="font-[family-name:var(--font-montserrat)] text-sm font-medium text-[#4A6FA5] hover:text-[#001A57] transition-colors">
-                  Read more &#8594;
-                </Link>
-              </article>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+            {blogPosts.slice(0, 3).map((post) => (
+              <div key={post.slug} className="reveal-on-scroll">
+                <BlogPostCard post={post} />
+              </div>
             ))}
+          </div>
+          <div className="text-center reveal-on-scroll">
+            <Link
+              href="/blog"
+              className="font-[family-name:var(--font-montserrat)] text-sm font-medium text-[#4A6FA5] hover:text-[#001A57] transition-colors inline-flex items-center gap-1"
+            >
+              View all posts <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ── 7. Bottom CTA (Executive AI Advisory) ──────────── */}
+      {/* ── 8. Bottom CTA (Executive AI Advisory) ──────────── */}
       <section className="py-10 lg:py-14 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-[family-name:var(--font-raleway)] font-bold text-2xl md:text-3xl text-white mb-5 leading-tight reveal-on-scroll">
