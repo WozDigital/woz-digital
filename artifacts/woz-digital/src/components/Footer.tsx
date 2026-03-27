@@ -39,15 +39,10 @@ const networkSvg = `
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#001A57] text-white overflow-hidden">
+    <footer className="relative bg-[#020d2e] text-white overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         dangerouslySetInnerHTML={{ __html: networkSvg }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-0 left-0 right-0 h-20 pointer-events-none"
-        style={{ background: 'linear-gradient(to bottom, #001A57, transparent)' }}
         aria-hidden="true"
       />
 

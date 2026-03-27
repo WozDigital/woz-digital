@@ -36,6 +36,43 @@ function NetworkNodeBg({ opacity = 0.08 }: { opacity?: number }) {
   );
 }
 
+function FloatingShapesBg() {
+  return (
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: 320,
+          height: 320,
+          top: '10%',
+          left: '-5%',
+          background: 'radial-gradient(ellipse, rgba(74, 111, 165, 0.06) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: 240,
+          height: 240,
+          bottom: '5%',
+          right: '-3%',
+          background: 'radial-gradient(ellipse, rgba(74, 111, 165, 0.05) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: 180,
+          height: 180,
+          top: '50%',
+          right: '20%',
+          background: 'radial-gradient(ellipse, rgba(86, 107, 104, 0.04) 0%, transparent 70%)',
+        }}
+      />
+    </div>
+  );
+}
+
 const beliefs = [
   {
     title: "Your competitive advantage isn\u2019t automatable.",
@@ -262,7 +299,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 3. Social Proof ──────────────────────────────────── */}
-      <section className="bg-[#001A57] pt-20 lg:pt-24 pb-24 lg:pb-28 px-6 relative overflow-hidden">
+      <section className="bg-[#020d2e] pt-20 lg:pt-24 pb-24 lg:pb-28 px-6 relative overflow-hidden">
         <NetworkNodeBg opacity={0.05} />
 
         <div className="max-w-4xl mx-auto text-center relative">
@@ -290,32 +327,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 4. Bottom CTA (cream) ───────────────────────────── */}
-      <section className="bg-[#FAFBF3] py-14 lg:py-16 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2
-            className="font-[family-name:var(--font-raleway)] font-semibold text-[#001A57] mb-6 reveal-on-scroll italic"
+      {/* ── 4. Floating CTA Card ──────────────────────────────── */}
+      <section className="bg-[#020d2e] py-20 lg:py-28 px-6 relative overflow-hidden">
+        <FloatingShapesBg />
+        <div className="relative z-10 max-w-[800px] mx-auto">
+          <div
+            className="rounded-2xl px-10 py-12 md:px-12 md:py-16 text-center"
             style={{
-              fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-              lineHeight: 1.6,
-              letterSpacing: '0.04em',
+              background: 'rgba(250, 251, 243, 0.95)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              boxShadow: '0 16px 64px rgba(0,0,0,0.3)',
+              border: '1px solid rgba(255,255,255,0.1)',
             }}
           >
-            Clarity starts with a single conversation.
-          </h2>
+            <h2
+              className="font-[family-name:var(--font-raleway)] font-semibold text-[#001A57] mb-8 reveal-on-scroll italic"
+              style={{
+                fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+                lineHeight: 1.5,
+                letterSpacing: '0.04em',
+              }}
+            >
+              Clarity starts with a single conversation.
+            </h2>
 
-          <div
-            className="mx-auto h-[2px] bg-[#4A6FA5] mb-8 reveal-on-scroll line-expand"
-            style={{ width: '120px', transitionDelay: '200ms' }}
-          />
-
-          <Link
-            href="/lets-talk"
-            className="btn-primary text-base px-8 py-4 reveal-on-scroll"
-            style={{ transitionDelay: '400ms' }}
-          >
-            Request a Strategy Call
-          </Link>
+            <Link
+              href="/lets-talk"
+              className="btn-primary text-base px-8 py-4 reveal-on-scroll"
+              style={{ transitionDelay: '200ms' }}
+            >
+              Request a Strategy Call
+            </Link>
+          </div>
         </div>
       </section>
 

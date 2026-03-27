@@ -1,0 +1,24 @@
+Fix the bottom of the homepage. Currently there are abrupt color transitions between the testimonial quote section (navy), the CTA section (cream/light background), and the footer (navy). This looks rough and disconnected.
+
+Here's the fix:
+
+1. CONTINUOUS NAVY BACKGROUND — Extend the dark background (#020d2e) continuously from the testimonial/quote section all the way through the CTA area and into the footer. No color changes, no cream/light section. One seamless dark canvas.
+
+2. FLOATING CTA CARD — Convert the "Clarity starts with a single conversation" CTA section from a full-width cream/light background section into a floating card that sits ON TOP of the continuous dark background. Style it like the Case Studies page cards:
+   - Background: Cream (#FAFBF3) or white at ~95% opacity with backdrop-filter: blur(12px)
+   - Border-radius: 16-24px
+   - Max-width: ~800px, centered
+   - Padding: 48-64px vertical, 40-48px horizontal
+   - Box-shadow: 0 16px 64px rgba(0,0,0,0.3)
+   - Border: 1px solid rgba(255,255,255,0.1)
+   - The headline "Clarity starts with a single conversation." stays dark text (navy or black) on the light card
+   - The "Request a Strategy Call" button stays Slate Blue (#4A6FA5) with white text
+   - The divider line between headline and button can stay or be removed — whatever looks cleaner
+
+3. PARTICLE NETWORK OR AMBIENT TEXTURE — The particle network from the hero (or the ElegantShape ambient layer) should extend through this bottom section as well, visible behind and around the floating CTA card. This ties the bottom of the page visually to the top. If the particle network canvas is hero-only, then at minimum the ElegantShape floating pill shapes should be present in this section at low opacity.
+
+4. SMOOTH TRANSITIONS — There should be no abrupt color changes anywhere in the bottom half of the page. The testimonial quote section should flow seamlessly into the CTA card area which flows seamlessly into the footer. All on the same dark background.
+
+5. FOOTER — The footer should also sit on this same dark background (#020d2e). If the footer currently has a different shade of navy, update it to match. The particle/texture layer can fade out before or within the footer area.
+
+The result: the bottom of the homepage should feel like one continuous dark, atmospheric section — quote → floating CTA card → footer — with no jarring color breaks. The light CTA card floating above the dark background creates visual hierarchy and draws the eye to the conversion point.
