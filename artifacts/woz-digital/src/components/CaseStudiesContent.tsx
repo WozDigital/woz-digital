@@ -367,12 +367,15 @@ function CaseStudyCard({
     </div>
   );
 
+  const cardBg = study.style.contentBg.match(/#[0-9a-fA-F]{6}/)?.[0] || '#001A57';
+
   return (
     <motion.article
       className="max-w-[1200px] mx-auto rounded-none md:rounded-2xl overflow-hidden will-change-transform case-study-card"
       style={{
         border: '1px solid rgba(255,255,255,0.08)',
         boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+        background: cardBg,
       }}
       initial={noAnim ? false : { y: 40, x: slideX, opacity: 0 }}
       whileInView={{ y: 0, x: 0, opacity: 1 }}
@@ -382,13 +385,13 @@ function CaseStudyCard({
       <div className={`grid grid-cols-1 ${study.imageLeft ? 'lg:grid-cols-[2fr_3fr]' : 'lg:grid-cols-[3fr_2fr]'}`}>
         {study.imageLeft ? (
           <>
-            {imageEl}
+            <div className="overflow-hidden">{imageEl}</div>
             {contentEl}
           </>
         ) : (
           <>
             <div className="order-2 lg:order-1">{contentEl}</div>
-            <div className="order-1 lg:order-2">{imageEl}</div>
+            <div className="order-1 lg:order-2 overflow-hidden">{imageEl}</div>
           </>
         )}
       </div>
