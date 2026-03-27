@@ -323,6 +323,28 @@
     scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
   }
 
+  .silk-background {
+    background: linear-gradient(-45deg, #020d2e, #001A57, #1a3a6a, #4A6FA5, #3d5a5a, #020d2e);
+    background-size: 400% 400%;
+    animation: silk-flow 20s ease infinite;
+    will-change: background-position;
+  }
+
+  @keyframes silk-flow {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .silk-background {
+      animation: none;
+      background-position: 0% 50%;
+    }
+  }
+
   .case-study-card {
     transition: box-shadow 0.3s ease, transform 0.3s ease;
   }

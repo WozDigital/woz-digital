@@ -1,0 +1,308 @@
+# Replit Build Prompt: Let's Talk Page — Full Redesign
+
+## Overview
+
+Complete redesign of the Let's Talk page (/lets-talk) to feel more elevated and premium. Three major changes:
+
+1. **Silk background animation** in the hero section
+2. **Elevated form design** with rounded pill inputs, icons, and premium styling
+3. **Remove gradient transition at top** and redesign the full page layout
+
+This page is the single conversion destination for the entire site. Every CTA across every page points here. It needs to feel like arriving somewhere important, not filling out a generic contact form.
+
+---
+
+## 1. Brand Standards (reference)
+
+### Colors
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Navy (Primary) | `#001A57` | Headers, dark backgrounds |
+| Slate Blue (Secondary) | `#4A6FA5` | CTAs, interactive elements |
+| Sage (Accent) | `#566B68` | Subtle accents |
+| Cream (Background) | `#FAFBF3` | Form backgrounds, highlights |
+| Dark Page Background | `#020d2e` | Page background (matches Case Studies page) |
+
+### Typography
+- **Headlines:** Raleway Bold (700)
+- **Body/Form labels:** Montserrat Regular (400) / Medium (500)
+- Body text: 16-18px base
+
+---
+
+## 2. Page Layout — Full Structure
+
+The page is a single-screen experience (no scrolling required on desktop). Everything lives in one viewport.
+
+```
+┌─────────────────────────────────────────────────────┐
+│  [Nav bar - standard site nav]                      │
+│                                                     │
+│  ┌─────────────────────────────────────────────────┐│
+│  │                                                 ││
+│  │          SILK BACKGROUND ANIMATION              ││
+│  │          (full page behind everything)           ││
+│  │                                                 ││
+│  │     "Let's Talk."                               ││
+│  │     Subline text                                ││
+│  │                                                 ││
+│  │     ┌───────────────────────────┐               ││
+│  │     │                           │               ││
+│  │     │    ELEVATED FORM CARD     │               ││
+│  │     │    (floating on top of    │               ││
+│  │     │     silk background)      │               ││
+│  │     │                           │               ││
+│  │     │    [Name input]           │               ││
+│  │     │    [Email input]          │               ││
+│  │     │    [Company input]        │               ││
+│  │     │    [Message textarea]     │               ││
+│  │     │    [Submit button]        │               ││
+│  │     │                           │               ││
+│  │     │    Reassurance copy       │               ││
+│  │     │                           │               ││
+│  │     └───────────────────────────┘               ││
+│  │                                                 ││
+│  │     Or book directly:                           ││
+│  │     [Calendar link]                             ││
+│  │                                                 ││
+│  └─────────────────────────────────────────────────┘│
+│                                                     │
+│  [Footer - standard site footer]                    │
+└─────────────────────────────────────────────────────┘
+```
+
+---
+
+## 3. Remove Gradient Transition
+
+Remove any gradient or transition effect at the top of the page between the nav and the hero content. The page should have a clean, seamless dark background from the nav bar straight through the entire page. No visual break, no color shift, no decorative gradient band. The nav background should match the page background (#020d2e).
+
+---
+
+## 4. Silk Background Animation
+
+Add a full-page animated silk/fluid background behind all content. This creates atmospheric texture and premium feel.
+
+**Implementation:** Use the silk background animation library. Load it from:
+```
+https://cdn.21st.dev/waleedkibhen/silk-background-animation/default/bundle.1749585145102.html
+```
+
+Or implement a similar WebGL/canvas-based fluid silk animation with these parameters:
+- **Theme:** Dark
+- **Colors:** Use brand colors — deep navy (#001A57), slate blue (#4A6FA5), and hints of sage (#566B68) as the silk flow colors against the dark page background (#020d2e)
+- **Speed:** Very slow, contemplative movement — this is a premium strategy firm, not a gaming site
+- **Opacity:** Subtle — the silk should add atmosphere without competing with the form. Target ~30-40% opacity so text remains crisp and readable
+- **Coverage:** Full viewport, behind all content (z-index: 0)
+- **Position:** Fixed or absolute, filling the entire page area between nav and footer
+
+**Performance:**
+- Use `will-change: transform` or GPU-accelerated rendering
+- Respect `prefers-reduced-motion` — show static gradient instead of animation
+- Should not impact form input responsiveness
+
+**If the CDN bundle doesn't work in the Replit environment**, create a CSS-only fallback:
+```css
+/* Animated gradient fallback */
+.silk-background {
+  background: linear-gradient(-45deg, #020d2e, #001A57, #1a3a6a, #4A6FA5, #3d5a5a, #020d2e);
+  background-size: 400% 400%;
+  animation: silk-flow 20s ease infinite;
+}
+
+@keyframes silk-flow {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+```
+
+---
+
+## 5. Hero Content (on top of silk background)
+
+Centered text above the form card:
+
+- **Headline:** "Let's Talk." — Raleway Bold, white, 48-56px, centered
+- **Subline:** "This is a real conversation, not a sales pitch. Tell us what you're exploring and we'll find a time to connect." — Montserrat Regular, white at 70% opacity, 16-18px, centered, max-width ~500px
+- **Spacing:** 40-60px between subline and form card
+
+No badge/pill above the headline (keep it clean). No decorative elements competing with the silk background.
+
+---
+
+## 6. Elevated Form Card
+
+A floating card sitting on top of the silk background. This is the primary interactive element on the page.
+
+### Card Container
+- **Background:** Cream (#FAFBF3) at ~95% opacity with `backdrop-filter: blur(12px)` — slightly translucent so the silk animation shows through very subtly
+- **Border-radius:** 24px
+- **Padding:** 40-48px
+- **Max-width:** 480px, centered
+- **Box-shadow:** `0 16px 64px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.1)` — elevated, floating feel
+- **Border:** 1px solid rgba(255,255,255,0.15)
+
+### Form Fields
+
+All inputs use the rounded pill style:
+
+**Text inputs (Name, Email, Company):**
+```
+- Height: 48px
+- Border-radius: 9999px (full pill)
+- Border: 1px solid #d1d5db (light gray)
+- Background: white
+- Padding-left: 44px (room for icon)
+- Font: Montserrat Regular, 15px, #1a1a1a
+- Placeholder: #9ca3af (medium gray)
+- Focus state: border-color: #4A6FA5 (Slate Blue), ring: 2px solid rgba(74,111,165,0.3)
+- Icon: 20px, positioned absolute left 14px, color #475569 (slate gray)
+```
+
+**Textarea (Message):**
+```
+- Border-radius: 16px (not full pill — rounded rectangle)
+- Border: 1px solid #d1d5db
+- Background: white
+- Padding: 14px 16px
+- Font: Montserrat Regular, 15px
+- Rows: 4
+- Resize: none
+- Focus state: same as text inputs
+- No icon
+```
+
+### Form Fields (in order):
+
+1. **Full Name**
+   - Label: "Full Name" — Montserrat Medium, 14px, #333333
+   - Icon: User/person silhouette SVG
+   - Placeholder: "Enter your full name"
+   - Required
+
+2. **Email Address**
+   - Label: "Email Address" — same styling
+   - Icon: Envelope/mail SVG
+   - Placeholder: "Enter your email address"
+   - Required, type="email"
+
+3. **Company**
+   - Label: "Company" — same styling
+   - Icon: Building/briefcase SVG
+   - Placeholder: "Your company name"
+   - Required
+
+4. **What are you exploring?**
+   - Label: "What are you exploring?" — same styling
+   - No icon (textarea)
+   - Placeholder: "Tell us briefly what brought you here and what you're looking to accomplish."
+   - Required
+   - This replaces the generic "Message" label — it's warmer and more specific to the site's tone
+
+### Submit Button
+```
+- Full width within the form card
+- Height: 48px
+- Border-radius: 9999px (full pill)
+- Background: Slate Blue (#4A6FA5)
+- Hover: darken to #3d5f90
+- Text: "Start the Conversation" — Montserrat Medium, 15px, white
+- Right arrow icon (→) next to text, white
+- Transition: background-color 0.2s ease
+- Cursor: pointer
+```
+
+**Button text is "Start the Conversation"** — not "Submit Form" (too generic) or "Request a Strategy Call" (that's the CTA language used everywhere else; this page IS the destination, so the action verb shifts).
+
+### Reassurance Copy (inside the card, below the button)
+- "No spam. No pressure. Just a real conversation about what's possible."
+- Montserrat Regular, 13px, #7D7D7D (grey), centered
+- 16px margin above
+
+---
+
+## 7. Calendar Alternative (below the form card)
+
+Below the form card, add an alternative path:
+
+- "Prefer to book directly?"
+- Montserrat Regular, 15px, white at 60% opacity, centered
+- **"Pick a time on my calendar →"** — Montserrat Medium, 15px, white, text link with arrow, underline on hover
+- Links to the Google Calendar booking page (Calendly or existing booking link)
+- 32px margin above, between this and the form card
+
+This gives visitors two paths: fill out the form OR book directly. Both lead to a conversation.
+
+---
+
+## 8. SEO & Meta
+
+- **Title tag:** `Let's Talk | Request a Strategy Call — Woz Digital`
+- **Meta description:** `Ready to explore what AI can do for your business? Start a real conversation with Woz Digital. No sales pitch, just clarity.`
+- **Route:** `/lets-talk`
+- Schema: ContactPage type
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Let's Talk — Woz Digital",
+  "description": "Request a strategy conversation with Woz Digital about AI strategy and implementation.",
+  "url": "https://wozdigital.com/lets-talk",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Woz Digital",
+    "url": "https://wozdigital.com"
+  }
+}
+```
+
+---
+
+## 9. Form Submission Behavior
+
+When the form is submitted:
+- Show a brief loading state on the button (spinner or "Sending..." text)
+- On success: replace the form card content with a confirmation message:
+  - "Thanks, [Name]. We'll be in touch within one business day."
+  - Montserrat Regular, 18px, #333333, centered
+  - Below: "In the meantime, explore our case studies or read our point of view."
+  - Links to /case-studies and /point-of-view
+- On error: show inline error message below the button, red text, "Something went wrong. Please try again or email matt@wozdigital.ai directly."
+- Form data should be sent to the existing form handler (Tally/n8n → Notion pipeline) — check the current implementation for the endpoint
+
+---
+
+## 10. Responsive Behavior
+
+| Breakpoint | Behavior |
+|-----------|----------|
+| Desktop (1024px+) | Single viewport layout, form card centered, silk animation active |
+| Tablet (768-1023px) | Form card slightly wider (max-width 520px), reduced padding |
+| Mobile (<768px) | Form card full-width with 16px horizontal margin, border-radius reduced to 16px, headline 36px, silk animation replaced with static gradient for performance, page may scroll slightly |
+
+---
+
+## 11. Accessibility
+
+- All form fields have proper `<label>` elements (not just visual labels)
+- Focus states are visible and use Slate Blue ring
+- Tab order follows visual order: Name → Email → Company → Message → Submit
+- Error messages linked to fields via `aria-describedby`
+- Silk animation respects `prefers-reduced-motion`
+- Submit button has `type="submit"`
+- Form has `role="form"` and `aria-label="Contact form"`
+
+---
+
+## 12. Design Principles
+
+- **This is the payoff page.** Every CTA on the site points here. It needs to feel like arriving somewhere worth the journey.
+- **The silk animation creates atmosphere.** It says "this is different from every other contact page you've ever been on."
+- **The form is the star.** Elevated, floating, crisp against the animated background. The contrast between the dark, flowing background and the clean, light form card is intentional.
+- **Warmth in the copy.** "What are you exploring?" not "Your message." "Start the Conversation" not "Submit." "This is a real conversation, not a sales pitch."
+- **Two paths, one outcome.** Form or calendar booking — both lead to a real conversation.
+- **No clutter.** No testimonials, no case study previews, no proof elements on this page. The visitor has already been convinced. Now just make it easy.

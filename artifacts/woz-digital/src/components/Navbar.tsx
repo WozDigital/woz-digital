@@ -38,7 +38,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? `${pathname === '/case-studies' ? 'bg-[#020d2e]' : 'bg-[#001A57]'} shadow-[0_2px_20px_rgba(0,26,87,0.35)]`
+            ? `${pathname === '/case-studies' || pathname === '/lets-talk' ? 'bg-[#020d2e]' : 'bg-[#001A57]'} shadow-[0_2px_20px_rgba(0,26,87,0.35)]`
             : 'bg-transparent'
         }`}
       >
