@@ -556,7 +556,7 @@ export default function CaseStudiesContent() {
 
   return (
     <div className="relative overflow-x-hidden" style={{ background: PAGE_BG }}>
-      <section className="relative z-10 pt-28 pb-32 lg:pt-36 lg:pb-40 px-6 flex items-center overflow-hidden" style={{ background: PAGE_BG }}>
+      <section className="relative z-10 pt-28 pb-14 lg:pt-36 lg:pb-20 px-6 flex items-center overflow-hidden" style={{ background: PAGE_BG }}>
         <ShapeLayer shapes={heroShapes} noAnim={noAnim} />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full text-center">
@@ -580,7 +580,7 @@ export default function CaseStudiesContent() {
         </div>
       </section>
 
-      <section className="relative z-10 px-0 md:px-6 py-16 lg:py-24">
+      <section className="relative z-10 px-0 md:px-6 pt-4 pb-16 lg:pt-6 lg:pb-24">
         <ShapeLayer shapes={cardShapes} noAnim={noAnim} />
 
         <div className="relative z-10 flex flex-col gap-10 md:gap-16 lg:gap-20">

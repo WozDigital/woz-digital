@@ -1726,6 +1726,10 @@
     padding-block: calc(var(--spacing) * 24);
   }
 
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
@@ -1760,6 +1764,10 @@
 
   .pb-10 {
     padding-bottom: calc(var(--spacing) * 10);
+  }
+
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
   }
 
   .pb-16 {
@@ -2571,6 +2579,12 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:pt-6 {
+      padding-top: calc(var(--spacing) * 6);
+    }
+  }
+
+  @media (min-width: 64rem) {
     .lg\:pt-24 {
       padding-top: calc(var(--spacing) * 24);
     }
@@ -2585,6 +2599,12 @@
   @media (min-width: 64rem) {
     .lg\:pr-16 {
       padding-right: calc(var(--spacing) * 16);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg\:pb-20 {
+      padding-bottom: calc(var(--spacing) * 20);
     }
   }
 
