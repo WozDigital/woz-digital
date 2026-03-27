@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FloatingPaths from '@/components/ui/FloatingPaths';
+import NetworkTextureBg from '@/components/NetworkTextureBg';
 
 export const metadata: Metadata = {
   title: 'How We Help',
@@ -470,8 +471,9 @@ export default function AdvisoryPage() {
       </section>
 
       {/* ── 6. Closing CTA (page-specific, compressed) ───────── */}
-      <section className="bg-[#001A57] py-10 lg:py-14 px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative bg-[#020d2e] py-10 lg:py-14 px-6 overflow-hidden">
+        <NetworkTextureBg />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h2 className="font-[family-name:var(--font-raleway)] font-bold text-3xl md:text-4xl text-white mb-4 leading-tight">
             Every engagement begins with a no-obligation strategy call.
           </h2>

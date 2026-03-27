@@ -169,12 +169,12 @@ function ElegantShape({ width, height, rotate, top, left, delay, opacity, mobile
             }
         }, void 0, false, {
             fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-            lineNumber: 187,
+            lineNumber: 188,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 179,
+        lineNumber: 180,
         columnNumber: 5
     }, this);
 }
@@ -276,12 +276,12 @@ function ShapeLayer({ shapes, noAnim }) {
                 ...s
             }, i, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 224,
+                lineNumber: 225,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 222,
+        lineNumber: 223,
         columnNumber: 5
     }, this);
 }
@@ -340,12 +340,12 @@ function CountUpStat({ target, suffix, size = 'large' }) {
                     ]
                 }, void 0, true, {
                     fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                    lineNumber: 262,
+                    lineNumber: 263,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 261,
+                lineNumber: 262,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -353,13 +353,13 @@ function CountUpStat({ target, suffix, size = 'large' }) {
                 children: suffixText
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 267,
+                lineNumber: 268,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 260,
+        lineNumber: 261,
         columnNumber: 5
     }, this);
 }
@@ -394,12 +394,12 @@ function TextStat({ text, size = 'large' }) {
             children: text
         }, void 0, false, {
             fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-            lineNumber: 285,
+            lineNumber: 286,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 278,
+        lineNumber: 279,
         columnNumber: 5
     }, this);
 }
@@ -419,7 +419,7 @@ function CardImage({ study }) {
                 sizes: "(max-width: 1024px) 100vw, 40vw"
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 299,
+                lineNumber: 300,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -429,7 +429,7 @@ function CardImage({ study }) {
                 }
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 307,
+                lineNumber: 308,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -439,13 +439,13 @@ function CardImage({ study }) {
                 }
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 313,
+                lineNumber: 314,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 298,
+        lineNumber: 299,
         columnNumber: 5
     }, this);
 }
@@ -455,7 +455,7 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
         study: study
     }, void 0, false, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 338,
+        lineNumber: 339,
         columnNumber: 19
     }, this);
     const contentEl = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -469,7 +469,7 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                 children: study.title
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 342,
+                lineNumber: 343,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -477,7 +477,7 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                 children: study.tags
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 345,
+                lineNumber: 346,
                 columnNumber: 7
             }, this),
             study.statNumber !== null ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CountUpStat, {
@@ -486,14 +486,14 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                 size: "small"
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 349,
+                lineNumber: 350,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextStat, {
                 text: study.statText,
                 size: "small"
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 351,
+                lineNumber: 352,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -501,7 +501,7 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                 children: study.teaser
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 353,
+                lineNumber: 354,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -521,19 +521,19 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                         children: "→"
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 365,
+                        lineNumber: 366,
                         columnNumber: 20
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 356,
+                lineNumber: 357,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 341,
+        lineNumber: 342,
         columnNumber: 5
     }, this);
     const cardBg = study.style.contentBg.match(/#[0-9a-fA-F]{6}/)?.[0] || '#001A57';
@@ -571,7 +571,7 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                         children: imageEl
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 388,
+                        lineNumber: 389,
                         columnNumber: 13
                     }, this),
                     contentEl
@@ -583,7 +583,7 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                         children: contentEl
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 393,
+                        lineNumber: 394,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -591,19 +591,19 @@ function CaseStudyCard({ study, index, noAnim, onOpen, triggerRef }) {
                         children: imageEl
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 394,
+                        lineNumber: 395,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true)
         }, void 0, false, {
             fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-            lineNumber: 385,
+            lineNumber: 386,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 373,
+        lineNumber: 374,
         columnNumber: 5
     }, this);
 }
@@ -685,7 +685,7 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                 "aria-hidden": "true"
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 480,
+                lineNumber: 481,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$framer$2d$motion$40$12$2e$35$2e$1_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -726,7 +726,7 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                         children: "×"
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 494,
+                        lineNumber: 495,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -734,7 +734,7 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                         children: study.title
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 503,
+                        lineNumber: 504,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -742,7 +742,7 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                         children: study.tags
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 506,
+                        lineNumber: 507,
                         columnNumber: 9
                     }, this),
                     study.statNumber !== null ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CountUpStat, {
@@ -750,20 +750,20 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                         suffix: study.statSuffix
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 510,
+                        lineNumber: 511,
                         columnNumber: 11
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextStat, {
                         text: study.statText
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 512,
+                        lineNumber: 513,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "h-px w-full bg-white/15 my-6"
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 515,
+                        lineNumber: 516,
                         columnNumber: 9
                     }, this),
                     [
@@ -799,7 +799,7 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                                     children: block.label
                                 }, void 0, false, {
                                     fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                    lineNumber: 529,
+                                    lineNumber: 530,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -807,20 +807,20 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                                     children: block.text
                                 }, void 0, false, {
                                     fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                    lineNumber: 532,
+                                    lineNumber: 533,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, block.label, true, {
                             fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                            lineNumber: 522,
+                            lineNumber: 523,
                             columnNumber: 11
                         }, this)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "h-px w-full bg-white/15 my-6"
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 538,
+                        lineNumber: 539,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -834,24 +834,24 @@ function Popover({ study, onClose, noAnim, triggerRef }) {
                             children: "Request a Strategy Call"
                         }, void 0, false, {
                             fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                            lineNumber: 541,
+                            lineNumber: 542,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 540,
+                        lineNumber: 541,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 482,
+                lineNumber: 483,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 472,
+        lineNumber: 473,
         columnNumber: 5
     }, this);
 }
@@ -877,7 +877,7 @@ function CaseStudiesContent() {
                         noAnim: noAnim
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 563,
+                        lineNumber: 564,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -902,7 +902,7 @@ function CaseStudiesContent() {
                                 children: "Real Work. Real Outcomes."
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                lineNumber: 566,
+                                lineNumber: 567,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$framer$2d$motion$40$12$2e$35$2e$1_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].p, {
@@ -922,19 +922,19 @@ function CaseStudiesContent() {
                                 children: "Every engagement is different. The results speak for themselves."
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                lineNumber: 575,
+                                lineNumber: 576,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 565,
+                        lineNumber: 566,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 562,
+                lineNumber: 563,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -945,7 +945,7 @@ function CaseStudiesContent() {
                         noAnim: noAnim
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 587,
+                        lineNumber: 588,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -960,18 +960,18 @@ function CaseStudiesContent() {
                                 }
                             }, i, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                lineNumber: 591,
+                                lineNumber: 592,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 589,
+                        lineNumber: 590,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 586,
+                lineNumber: 587,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -982,7 +982,7 @@ function CaseStudiesContent() {
                 }
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 603,
+                lineNumber: 604,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -996,7 +996,7 @@ function CaseStudiesContent() {
                         noAnim: noAnim
                     }, void 0, false, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 606,
+                        lineNumber: 607,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1021,7 +1021,7 @@ function CaseStudiesContent() {
                                 children: "Ready to talk about what’s possible?"
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                lineNumber: 609,
+                                lineNumber: 610,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$framer$2d$motion$40$12$2e$35$2e$1_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1049,24 +1049,24 @@ function CaseStudiesContent() {
                                     children: "Request a Strategy Call"
                                 }, void 0, false, {
                                     fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                    lineNumber: 624,
+                                    lineNumber: 625,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                                lineNumber: 618,
+                                lineNumber: 619,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                        lineNumber: 608,
+                        lineNumber: 609,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 605,
+                lineNumber: 606,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$5$2e$13_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$framer$2d$motion$40$12$2e$35$2e$1_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -1079,18 +1079,18 @@ function CaseStudiesContent() {
                     }
                 }, void 0, false, {
                     fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                    lineNumber: 637,
+                    lineNumber: 638,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-                lineNumber: 635,
+                lineNumber: 636,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/artifacts/woz-digital/src/components/CaseStudiesContent.tsx",
-        lineNumber: 561,
+        lineNumber: 562,
         columnNumber: 5
     }, this);
 }

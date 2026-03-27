@@ -12,6 +12,7 @@ import {
   useReducedMotion,
   AnimatePresence,
 } from 'framer-motion';
+import NetworkTextureBg from './NetworkTextureBg';
 
 const NAVY = '#001A57';
 const SLATE = '#4A6FA5';
@@ -600,10 +601,8 @@ export default function CaseStudiesContent() {
         </div>
       </section>
 
-      <div className="relative z-10" style={{ height: 120, background: `linear-gradient(to bottom, ${PAGE_BG} 0%, ${SLATE} 100%)` }} />
-
-      <section className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden" style={{ background: SLATE }}>
-        <ShapeLayer shapes={ctaShapes} noAnim={noAnim} />
+      <section className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden bg-[#020d2e]">
+        <NetworkTextureBg />
 
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <motion.h2
@@ -623,8 +622,7 @@ export default function CaseStudiesContent() {
           >
             <Link
               href="/lets-talk"
-              className="inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-base px-10 py-4 rounded-md transition-all hover:-translate-y-1"
-              style={{ background: NAVY }}
+              className="btn-primary text-base px-10 py-4 hover-lift"
             >
               Request a Strategy Call
             </Link>

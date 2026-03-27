@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeHero from '@/components/HomeHero';
+import NetworkTextureBg from '@/components/NetworkTextureBg';
 
 export const metadata: Metadata = {
   title: 'Woz Digital | AI Strategy & Executive Advisory',
@@ -329,6 +330,7 @@ export default function HomePage() {
 
       {/* ── 4. Floating CTA Card ──────────────────────────────── */}
       <section className="bg-[#020d2e] py-20 lg:py-28 px-6 relative overflow-hidden">
+        <NetworkTextureBg />
         <FloatingShapesBg />
         <div className="relative z-10 max-w-[800px] mx-auto">
           <div
