@@ -11,12 +11,11 @@ import {
   useInView,
   useReducedMotion,
   AnimatePresence,
-  LayoutGroup,
 } from 'framer-motion';
 
 const NAVY = '#001A57';
-const SAGE = '#566B68';
 const SLATE = '#4A6FA5';
+const PAGE_BG = '#020d2e';
 
 interface ShapeConfig {
   width: number;
@@ -27,6 +26,12 @@ interface ShapeConfig {
   delay: number;
   opacity: number;
   mobileHide?: boolean;
+}
+
+interface CardStyle {
+  contentBg: string;
+  learnMoreHover: string;
+  popoverCtaBg: string;
 }
 
 interface CaseStudy {
@@ -41,8 +46,8 @@ interface CaseStudy {
   outcome: string;
   image: string;
   alt: string;
-  bg: string;
   imageLeft: boolean;
+  style: CardStyle;
 }
 
 const caseStudies: CaseStudy[] = [
@@ -59,9 +64,13 @@ const caseStudies: CaseStudy[] = [
     outcome:
       'The outreach engine now generates 20+ qualified, researched leads per day \u2014 up from a process that simply didn\u2019t exist before. What was sporadic, manual prospecting now runs in under 30 minutes of daily effort. Beyond the sales engine, the firm operates with AI embedded across content, proposals, and operations \u2014 with a growing roadmap of next-phase automations. The engagement continues to expand as new opportunities surface.',
     image: '/case-study-1.png',
-    alt: 'Abstract network visualization representing AI-powered sales outreach automation',
-    bg: NAVY,
+    alt: 'Wind turbines silhouetted against a dusk sky representing clean energy industry AI transformation',
     imageLeft: true,
+    style: {
+      contentBg: 'linear-gradient(135deg, #001A57 0%, #1a3a7a 100%)',
+      learnMoreHover: '#4A6FA5',
+      popoverCtaBg: SLATE,
+    },
   },
   {
     title: 'High-Growth Private Healthcare Practice',
@@ -76,9 +85,13 @@ const caseStudies: CaseStudy[] = [
     outcome:
       'Record summarization now saves 8+ hours per clinician per week, immediately freeing capacity to reduce the patient backlog and shift focus to what matters most \u2014 improving the patient experience. The practice now operates with a live AI strategy and execution roadmap \u2014 not just one automation, but a governed path to scale AI across high-burden workflows. Multiple vendor evaluations completed, tools selected, and the engagement continues to expand as new opportunities surface.',
     image: '/case-study-2.png',
-    alt: 'Abstract circular geometric forms representing healthcare workflow optimization',
-    bg: SAGE,
+    alt: 'Warm sunlit medical consultation room representing healthcare practice AI optimization',
     imageLeft: false,
+    style: {
+      contentBg: 'linear-gradient(135deg, #4a5d4a 0%, #5d6b55 100%)',
+      learnMoreHover: '#FAFBF3',
+      popoverCtaBg: NAVY,
+    },
   },
   {
     title: 'National Heavy Equipment Dealership Group',
@@ -94,9 +107,13 @@ const caseStudies: CaseStudy[] = [
     outcome:
       'Immediate adoption across the team. Reps who had never used AI were actively applying it within days. 100% of survey respondents rated the content relevant to their daily work, with multiple reps requesting deeper training on prospecting and follow-up automation. The session proved that AI enablement doesn\u2019t require months of change management. The right session, built for the right audience, can shift an entire team\u2019s capability in a single afternoon.',
     image: '/case-study-3.png',
-    alt: 'Angular geometric patterns representing industrial sales team AI enablement',
-    bg: NAVY,
+    alt: 'Commercial truck on the open highway representing sales team AI enablement',
     imageLeft: true,
+    style: {
+      contentBg: 'linear-gradient(135deg, #1a1a1a 0%, #2d2420 100%)',
+      learnMoreHover: '#c4703a',
+      popoverCtaBg: SLATE,
+    },
   },
   {
     title: 'Internationally Award-Winning Nonprofit',
@@ -112,9 +129,13 @@ const caseStudies: CaseStudy[] = [
     outcome:
       'Vendor selected, platform implemented, and system live with a governance framework in place for responsible AI adoption across the organization. The engagement set up not just a first AI initiative but a scalable path to expand AI access as the program matures. What started as a single platform project has since evolved into a broader AI strategy partnership, helping leadership evaluate where AI fits across the organization and how to approach it responsibly.',
     image: '/case-study-4.png',
-    alt: 'Organic branching patterns representing nonprofit program leadership and growth',
-    bg: SAGE,
+    alt: 'Lush botanical garden greenhouse interior representing nonprofit program leadership',
     imageLeft: false,
+    style: {
+      contentBg: 'linear-gradient(135deg, #1a3a2a 0%, #2d4a35 100%)',
+      learnMoreHover: '#a8c4a0',
+      popoverCtaBg: NAVY,
+    },
   },
   {
     title: 'Regional Insurance & Benefits Consultancy',
@@ -129,9 +150,13 @@ const caseStudies: CaseStudy[] = [
     outcome:
       'The engagement changed how the organization thinks about AI. Within six months, the company established a formal AI & Tech Enablement Task Force as an organizational goal. Departments began identifying their own AI opportunities. Leadership shifted from asking "what is AI?" to "how do we prioritize what to do with AI?" The internal team that finished the project is now driving AI adoption across the company without outside dependency.',
     image: '/case-study-5.png',
-    alt: 'Structured grid visualization representing AI opportunity mapping and prioritization',
-    bg: NAVY,
+    alt: 'Ocean water at dusk with light across the surface representing strategic AI planning',
     imageLeft: true,
+    style: {
+      contentBg: 'linear-gradient(135deg, #0a1e3d 0%, #2a3d4a 100%)',
+      learnMoreHover: '#4A6FA5',
+      popoverCtaBg: SLATE,
+    },
   },
 ];
 
@@ -143,16 +168,12 @@ function ElegantShape({
   left,
   delay,
   opacity,
-  isSage,
   mobileHide,
-}: ShapeConfig & { isSage: boolean }) {
+}: ShapeConfig) {
   const bgAlpha = Math.min(0.08 * opacity, 0.3);
   const borderAlpha = Math.min(0.15 * opacity, 0.4);
   const shadowAlpha = Math.min(0.1 * opacity, 0.25);
-  const c = isSage ? '250,251,243' : '255,255,255';
-  const gradientFrom = `rgba(${c},${bgAlpha})`;
-  const borderColor = `rgba(${c},${borderAlpha})`;
-  const shadowColor = `rgba(${c},${shadowAlpha})`;
+  const c = '255,255,255';
 
   return (
     <motion.div
@@ -166,10 +187,10 @@ function ElegantShape({
       <div
         className="w-full h-full rounded-full elegant-shape-float"
         style={{
-          background: `linear-gradient(to right, ${gradientFrom}, transparent)`,
+          background: `linear-gradient(to right, rgba(${c},${bgAlpha}), transparent)`,
           backdropFilter: 'blur(2px)',
-          border: `2px solid ${borderColor}`,
-          boxShadow: `0 8px 32px 0 ${shadowColor}`,
+          border: `2px solid rgba(${c},${borderAlpha})`,
+          boxShadow: `0 8px 32px 0 rgba(${c},${shadowAlpha})`,
           willChange: 'transform',
         }}
       />
@@ -178,10 +199,10 @@ function ElegantShape({
 }
 
 const heroShapes: ShapeConfig[] = [
-  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 0.18 },
-  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 0.15 },
-  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 0.14 },
-  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 0.16, mobileHide: true },
+  { width: 500, height: 120, rotate: -15, top: '8%', left: '-8%', delay: 0.2, opacity: 0.12 },
+  { width: 350, height: 80, rotate: 18, top: '25%', left: '68%', delay: 0.4, opacity: 0.1 },
+  { width: 280, height: 70, rotate: -8, top: '62%', left: '50%', delay: 0.6, opacity: 0.09 },
+  { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 0.11, mobileHide: true },
 ];
 
 const cardShapes: ShapeConfig[] = [
@@ -195,12 +216,12 @@ const ctaShapes: ShapeConfig[] = [
   { width: 300, height: 70, rotate: -10, top: '20%', left: '72%', delay: 0.2, opacity: 0.18 },
 ];
 
-function ShapeLayer({ shapes, isSage, noAnim }: { shapes: ShapeConfig[]; isSage: boolean; noAnim: boolean }) {
+function ShapeLayer({ shapes, noAnim }: { shapes: ShapeConfig[]; noAnim: boolean }) {
   if (noAnim) return null;
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
       {shapes.map((s, i) => (
-        <ElegantShape key={i} {...s} isSage={isSage} />
+        <ElegantShape key={i} {...s} />
       ))}
     </div>
   );
@@ -268,40 +289,33 @@ function TextStat({ text, size = 'large' }: { text: string; size?: 'large' | 'sm
   );
 }
 
-function CardImage({ study, isSage }: { study: CaseStudy; isSage: boolean }) {
-  if (study.image) {
-    return (
-      <div className="relative w-full h-[200px] lg:h-full lg:min-h-[320px]">
-        <Image
-          src={study.image}
-          alt={study.alt}
-          fill
-          className="object-cover"
-          loading="lazy"
-          sizes="(max-width: 1024px) 100vw, 40vw"
-        />
-      </div>
-    );
-  }
+function CardImage({ study }: { study: CaseStudy }) {
+  const overlayDir = study.imageLeft ? 'to right' : 'to left';
+  const mobileOverlayDir = 'to bottom';
+  const bgStart = study.style.contentBg.match(/#[0-9a-fA-F]{6}/)?.[0] || '#001A57';
 
   return (
-    <div
-      className="relative w-full h-[200px] lg:h-full lg:min-h-[320px]"
-      style={{
-        background: isSage
-          ? 'linear-gradient(135deg, #3d524f 0%, #566B68 40%, #6b837f 100%)'
-          : 'linear-gradient(135deg, #001040 0%, #001A57 40%, #1a3570 100%)',
-      }}
-    >
-      <div className="absolute inset-0 flex items-center justify-center">
-        <svg width="120" height="120" viewBox="0 0 200 200" fill="none" className="opacity-10" aria-hidden="true">
-          <circle cx="100" cy="100" r="80" stroke="white" strokeWidth="0.5" />
-          <circle cx="100" cy="100" r="60" stroke="white" strokeWidth="0.5" />
-          <circle cx="100" cy="100" r="40" stroke="white" strokeWidth="0.5" />
-          <line x1="20" y1="100" x2="180" y2="100" stroke="white" strokeWidth="0.5" />
-          <line x1="100" y1="20" x2="100" y2="180" stroke="white" strokeWidth="0.5" />
-        </svg>
-      </div>
+    <div className="relative w-full h-[200px] lg:h-full lg:min-h-[320px]">
+      <Image
+        src={study.image}
+        alt={study.alt}
+        fill
+        className="object-cover"
+        loading="lazy"
+        sizes="(max-width: 1024px) 100vw, 40vw"
+      />
+      <div
+        className="absolute inset-0 hidden lg:block pointer-events-none"
+        style={{
+          background: `linear-gradient(${overlayDir}, transparent 60%, ${bgStart} 100%)`,
+        }}
+      />
+      <div
+        className="absolute inset-0 lg:hidden pointer-events-none"
+        style={{
+          background: `linear-gradient(${mobileOverlayDir}, transparent 50%, ${bgStart} 100%)`,
+        }}
+      />
     </div>
   );
 }
@@ -319,14 +333,12 @@ function CaseStudyCard({
   onOpen: () => void;
   triggerRef: (el: HTMLButtonElement | null) => void;
 }) {
-  const isSage = study.bg === SAGE;
-  const isOdd = index % 2 === 0;
-  const slideX = isOdd ? -20 : 20;
+  const slideX = study.imageLeft ? -30 : 30;
 
-  const imageEl = <CardImage study={study} isSage={isSage} />;
+  const imageEl = <CardImage study={study} />;
 
   const contentEl = (
-    <div className="flex flex-col justify-center p-6 lg:p-10">
+    <div className="flex flex-col justify-center p-6 lg:p-10" style={{ background: study.style.contentBg }}>
       <h2 className="font-[family-name:var(--font-raleway)] font-bold text-white text-xl lg:text-[1.75rem] leading-tight mb-3">
         {study.title}
       </h2>
@@ -344,35 +356,30 @@ function CaseStudyCard({
       <button
         ref={triggerRef}
         onClick={onOpen}
-        className={`font-[family-name:var(--font-montserrat)] font-medium text-sm text-white transition-colors cursor-pointer self-start group ${isSage ? 'hover:text-[#FAFBF3]' : 'hover:text-[#4A6FA5]'}`}
+        className="font-[family-name:var(--font-montserrat)] font-medium text-sm text-white transition-colors cursor-pointer self-start group"
+        style={{ ['--hover-color' as string]: study.style.learnMoreHover }}
         aria-label={`Learn more about ${study.title}`}
+        onMouseEnter={(e) => (e.currentTarget.style.color = study.style.learnMoreHover)}
+        onMouseLeave={(e) => (e.currentTarget.style.color = 'white')}
       >
         Learn More <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
       </button>
     </div>
   );
 
-  const navyCardStyle = !isSage
-    ? {
-        background: study.bg,
-        border: '1px solid rgba(255,255,255,0.12)',
-        boxShadow: '0 8px 32px rgba(0,26,87,0.35)',
-      }
-    : {
-        background: study.bg,
-        boxShadow: '0 4px 24px rgba(0,26,87,0.15)',
-      };
-
   return (
     <motion.article
-      className="max-w-[1200px] mx-auto rounded-2xl overflow-hidden"
-      style={navyCardStyle}
+      className="max-w-[1200px] mx-auto rounded-none md:rounded-2xl overflow-hidden will-change-transform case-study-card"
+      style={{
+        border: '1px solid rgba(255,255,255,0.08)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+      }}
       initial={noAnim ? false : { y: 40, x: slideX, opacity: 0 }}
       whileInView={{ y: 0, x: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, ease: 'easeOut' }}
     >
-      <div className={`grid grid-cols-1 ${study.imageLeft ? 'lg:grid-cols-[2fr_3fr]' : 'lg:grid-cols-[3fr_2fr]'}`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
         {study.imageLeft ? (
           <>
             {imageEl}
@@ -460,7 +467,7 @@ function Popover({
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8"
+      className="fixed inset-0 z-50 flex items-center justify-center px-0 md:px-4 py-0 md:py-8"
       initial={noAnim ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={noAnim ? undefined : { opacity: 0 }}
@@ -471,8 +478,8 @@ function Popover({
 
       <motion.div
         ref={popoverRef}
-        className="relative w-full max-w-[800px] max-h-[85vh] overflow-y-auto rounded-2xl z-10 popover-scroll"
-        style={{ background: study.bg, padding: 'clamp(24px, 4vw, 48px)' }}
+        className="relative w-full md:max-w-[800px] h-full md:h-auto md:max-h-[85vh] overflow-y-auto md:rounded-2xl z-10 popover-scroll"
+        style={{ background: study.style.contentBg, padding: 'clamp(24px, 4vw, 48px)' }}
         initial={noAnim ? false : { scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={noAnim ? undefined : { scale: 0.9, opacity: 0 }}
@@ -530,8 +537,8 @@ function Popover({
         <div className="text-center">
           <Link
             href="/lets-talk"
-            className={`inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-sm px-8 py-3.5 rounded-md transition-all hover:-translate-y-0.5 ${study.bg === SAGE ? 'border border-white/40 hover:border-white/70' : ''}`}
-            style={{ background: study.bg === SAGE ? NAVY : SLATE }}
+            className="inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-sm px-8 py-3.5 rounded-md transition-all hover:-translate-y-0.5"
+            style={{ background: study.style.popoverCtaBg }}
           >
             Request a Strategy Call
           </Link>
@@ -548,9 +555,9 @@ export default function CaseStudiesContent() {
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>(Array(caseStudies.length).fill(null));
 
   return (
-    <div className="relative overflow-x-hidden" style={{ background: NAVY }}>
-      <section className="relative z-10 pt-28 pb-20 lg:pt-36 lg:pb-28 px-6 flex items-center overflow-hidden">
-        <ShapeLayer shapes={heroShapes} isSage={false} noAnim={noAnim} />
+    <div className="relative overflow-x-hidden" style={{ background: PAGE_BG }}>
+      <section className="relative z-10 pt-28 pb-32 lg:pt-36 lg:pb-40 px-6 flex items-center overflow-hidden" style={{ background: NAVY }}>
+        <ShapeLayer shapes={heroShapes} noAnim={noAnim} />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full text-center">
           <motion.h1
@@ -573,10 +580,10 @@ export default function CaseStudiesContent() {
         </div>
       </section>
 
-      <section className="relative z-10 px-6 pb-20 lg:pb-28">
-        <ShapeLayer shapes={cardShapes} isSage={false} noAnim={noAnim} />
+      <section className="relative z-10 px-0 md:px-6 py-16 lg:py-24">
+        <ShapeLayer shapes={cardShapes} noAnim={noAnim} />
 
-        <div className="relative z-10 flex flex-col gap-16 lg:gap-20">
+        <div className="relative z-10 flex flex-col gap-10 md:gap-16 lg:gap-20">
           {caseStudies.map((study, i) => (
             <CaseStudyCard
               key={i}
@@ -591,7 +598,7 @@ export default function CaseStudiesContent() {
       </section>
 
       <section className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden" style={{ background: SLATE }}>
-        <ShapeLayer shapes={ctaShapes} isSage={false} noAnim={noAnim} />
+        <ShapeLayer shapes={ctaShapes} noAnim={noAnim} />
 
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <motion.h2

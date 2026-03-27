@@ -1,0 +1,190 @@
+# Replit Update Prompt: Case Studies Page — Imagery & Design Refresh
+
+## Overview
+
+This prompt updates the Case Studies page with three major changes:
+
+1. **New photorealistic images** replacing the abstract geometric artwork
+2. **New card background colors** that complement each image rather than strict navy/sage alternation
+3. **Design fixes** for card differentiation, ambient layer, image/text ratio, button styling, and footer nav
+
+Apply all changes below. Do NOT modify any of the case study copy text — it stays exactly as written.
+
+---
+
+## 1. Replace All Case Study Images
+
+Remove the 5 abstract geometric images and replace with 5 new photorealistic images. These are moody, atmospheric, editorial-quality photos with no people in them.
+
+| Card | Old File | New File | Description |
+|------|----------|----------|-------------|
+| 1 (KAOH) | `case-study-1-kaoh.png` | `case-study-1-kaoh.png` | Wind farm at dusk, turbines silhouetted against navy/slate sky |
+| 2 (Veritas) | `case-study-2-veritas.png` | `case-study-2-veritas.png` | Warm sunlit medical waiting room, golden hour light, comfortable furniture, plant |
+| 3 (Lakeside) | `case-study-3-lakeside.png` | `case-study-3-lakeside.png` | Commercial truck on open highway at dusk, dark charcoal sky with orange undertones |
+| 4 (MBG) | `case-study-4-mbg.png` | `case-study-4-mbg.png` | Botanical garden greenhouse interior, lush foliage, deep forest green |
+| 5 (Caravus) | `case-study-5-caravus.png` | `case-study-5-caravus.png` | Ocean water at dusk with light playing across the surface |
+
+**Updated alt text:**
+1. "Wind turbines silhouetted against a dusk sky representing clean energy industry AI transformation"
+2. "Warm sunlit medical consultation room representing healthcare practice AI optimization"
+3. "Commercial truck on the open highway representing sales team AI enablement"
+4. "Lush botanical garden greenhouse interior representing nonprofit program leadership"
+5. "Ocean water at dusk with light across the surface representing strategic AI planning"
+
+---
+
+## 2. New Card Background Colors
+
+Each card's content side background now complements its specific image rather than alternating navy/sage. The image side shows the photo; the content side uses a color pulled from the image's dominant tones.
+
+**Card 1 — KAOH (Wind Farm):**
+- Content background: Deep navy to slate blue gradient (`background: linear-gradient(135deg, #001A57 0%, #1a3a7a 100%)`)
+- Text: white
+- "Learn More" hover: Slate Blue (#4A6FA5)
+- CTA button in popover: Slate Blue background, white text
+
+**Card 2 — Veritas (Waiting Room):**
+- Content background: Warm sage with golden undertone (`background: linear-gradient(135deg, #4a5d4a 0%, #5d6b55 100%)`)
+- Text: white/cream (#FAFBF3)
+- "Learn More" hover: warm cream
+- CTA button in popover: Navy (#001A57) background, white text
+
+**Card 3 — Lakeside (Highway Truck):**
+- Content background: Dark charcoal with warm undertone (`background: linear-gradient(135deg, #1a1a1a 0%, #2d2420 100%)`)
+- Text: white
+- "Learn More" hover: warm orange (#c4703a)
+- CTA button in popover: Slate Blue background, white text
+
+**Card 4 — MBG (Greenhouse):**
+- Content background: Deep forest green (`background: linear-gradient(135deg, #1a3a2a 0%, #2d4a35 100%)`)
+- Text: white/cream (#FAFBF3)
+- "Learn More" hover: light sage
+- CTA button in popover: Navy (#001A57) background, white text
+
+**Card 5 — Caravus (Ocean):**
+- Content background: Deep ocean blue to sage (`background: linear-gradient(135deg, #0a1e3d 0%, #2a3d4a 100%)`)
+- Text: white
+- "Learn More" hover: Slate Blue (#4A6FA5)
+- CTA button in popover: Slate Blue background, white text
+
+**Popover backgrounds** should match their card's content background color/gradient so the expansion feels seamless.
+
+---
+
+## 3. Page Background
+
+The page background behind the cards should be a very dark navy (#020d2e) or near-black so that ALL cards visually pop against it regardless of their individual background colors. This replaces the current navy (#001A57) page background which was too close to the navy card backgrounds.
+
+---
+
+## 4. Card Styling Updates
+
+### Image/Text Ratio
+Change all cards to **40% image / 60% text** split. The text/content side should be wider than the image side. This applies to all 5 cards regardless of which side the image is on.
+
+### Card Border & Elevation
+Add to all cards:
+- `border: 1px solid rgba(255,255,255,0.08)`
+- `box-shadow: 0 8px 32px rgba(0,0,0,0.3)`
+- `border-radius: 16px`
+- `overflow: hidden`
+
+On hover, increase elevation:
+- `box-shadow: 0 12px 48px rgba(0,0,0,0.4)`
+- `transform: translateY(-4px)`
+- `transition: all 0.3s ease`
+
+### Image Treatment
+Each image should have a subtle gradient overlay on the edge where it meets the content side, blending the photo into the card background color. This creates a seamless transition rather than a hard edge between photo and content.
+
+```css
+/* For image-left cards (1, 3, 5): gradient fades right edge */
+.image-overlay-left {
+  background: linear-gradient(to right, transparent 70%, var(--card-bg) 100%);
+}
+
+/* For image-right cards (2, 4): gradient fades left edge */  
+.image-overlay-right {
+  background: linear-gradient(to left, transparent 70%, var(--card-bg) 100%);
+}
+```
+
+---
+
+## 5. Hero Section Updates
+
+### ElegantShape Ambient Layer — Reduce Opacity
+The floating pill shapes in the hero are too prominent. Reduce opacity:
+- Gradient fill: `rgba(255,255,255,0.04)` to `rgba(255,255,255,0.07)`
+- Border: `rgba(255,255,255,0.06)`
+- They should be felt more than seen — barely perceptible atmospheric texture
+- Further down the page (in the card section and CTA), they can remain at their current more subtle level
+
+### Hero Padding
+Increase bottom padding on the hero section by 60-80px to create a visual "breath" before the first card.
+
+---
+
+## 6. Footer Navigation
+
+Add "Case Studies" to the footer navigation links, positioned after "How We Help" and before "About" — matching the header nav order:
+
+```
+Home | What We Believe | How We Help | Case Studies | About
+```
+
+---
+
+## 7. MorphingPopover Updates
+
+### Popover Background
+Each popover's background should match its card's gradient background so the morphing expansion feels seamless — the card grows into the popover with no color shift.
+
+### CTA Button in Popover
+- On cards with dark navy/charcoal/ocean blue backgrounds (cards 1, 3, 5): use **Slate Blue (#4A6FA5)** button background, white text
+- On cards with green/sage backgrounds (cards 2, 4): use **Navy (#001A57)** button background, white text
+- This ensures the button always has sufficient contrast against its popover background
+
+---
+
+## 8. Scroll Animation Refinement
+
+Each card should animate in on scroll with a subtle direction hint matching its image position:
+- Cards with image LEFT (1, 3, 5): card slides in from the left (+subtle, ~30px)
+- Cards with image RIGHT (2, 4): card slides in from the right (+subtle, ~30px)
+- All cards: fade from 0 to 1 opacity
+- `viewport={{ once: true, amount: 0.15 }}`
+- `transition={{ duration: 0.7, ease: "easeOut" }}`
+
+---
+
+## 9. Mobile Behavior
+
+On mobile (<768px):
+- Cards stack full-width with no border-radius (edge-to-edge)
+- Image stacks above content at ~200px height
+- Image gradient overlay changes to bottom-edge fade (blending into content below)
+- Card spacing: 40px between cards
+- Popover becomes full-screen overlay with close button
+- Scroll animations simplified to fade-up only (no directional slide)
+
+---
+
+## 10. Performance Notes
+
+- Lazy-load all 5 photorealistic images (they'll be larger files than the geometric ones)
+- Use `loading="lazy"` and consider serving WebP format
+- Image gradient overlays use CSS only (no additional image layers)
+- `will-change: transform` on cards for smooth hover/scroll animations
+- `viewport={{ once: true }}` on all scroll-triggered animations
+
+---
+
+## 11. Design Principles (unchanged)
+
+- **Copy is sacred.** Do NOT modify, reword, or rephrase any case study text.
+- **Max one em dash per sentence.** Already enforced in all copy.
+- **Premium and restrained.** High-end strategy firm, not a startup.
+- **The photos do the industry recognition work.** The visitor should immediately know which card matches their world.
+- **Popover is the payoff.** The card teases, the popover delivers.
+- **When in doubt, simplify.**
