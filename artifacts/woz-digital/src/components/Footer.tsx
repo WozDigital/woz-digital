@@ -65,7 +65,7 @@ export default function Footer() {
 
             <div className="flex items-center gap-4 mb-6">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/woz-digital/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:text-white hover:border-white/60 transition-all duration-200"

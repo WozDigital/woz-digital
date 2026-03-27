@@ -4,5 +4,7 @@
   "/case-studies/page": "app/case-studies/page.js",
   "/lets-talk/page": "app/lets-talk/page.js",
   "/page": "app/page.js",
-  "/point-of-view/page": "app/point-of-view/page.js"
+  "/point-of-view/page": "app/point-of-view/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/terms/page": "app/terms/page.js"
 }
