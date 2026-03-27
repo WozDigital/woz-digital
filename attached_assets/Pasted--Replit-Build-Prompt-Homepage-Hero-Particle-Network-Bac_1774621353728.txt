@@ -1,0 +1,277 @@
+# Replit Build Prompt: Homepage Hero — Particle Network Background
+
+## Overview
+
+Replace the current homepage hero background image with an animated canvas-based particle network. This creates a living, atmospheric texture behind the hero text that signals "AI strategy firm" without being flashy or distracting. The effect should feel like the node-and-line patterns already used elsewhere on the site, but subtly animated.
+
+**The guiding principle:** Premium and restrained. This is a slow-breathing background texture, not a tech demo. If a visitor notices the animation before they read the headline, it's too much.
+
+---
+
+## 1. Remove Current Hero Background
+
+Remove the current hero background image (the bridge/trees photograph with navy overlay). Replace with the particle network canvas element described below. The dark page background (#020d2e) serves as the canvas background color.
+
+---
+
+## 2. Particle Network Canvas Component
+
+Build a full-viewport canvas element that sits behind all hero content (z-index: 0, hero content at z-index: 10+).
+
+### Particle Configuration
+
+```javascript
+// CRITICAL: These values are deliberately LOW for a premium, restrained feel
+const config = {
+  // Canvas
+  backgroundColor: '#020d2e',           // Dark page background
+  
+  // Particles
+  particleCount: 60,                     // SPARSE — not dense. ~60 for desktop, scale down for mobile
+  particleColor: 'rgba(250, 251, 243, 0.15)',  // Cream (#FAFBF3) at very low opacity
+  particleMinSize: 1,                    // Small dots
+  particleMaxSize: 2.5,                  // Slightly larger dots
+  
+  // Movement
+  particleSpeedX: 0.08,                  // VERY SLOW — barely perceptible drift
+  particleSpeedY: 0.08,                  // Same. If you're reading, you don't notice movement.
+  
+  // Connection lines
+  connectionDistance: 180,               // Distance threshold for drawing lines between particles
+  connectionColor: 'rgba(74, 111, 165, 0.06)', // Slate Blue (#4A6FA5) at very low opacity
+  connectionLineWidth: 0.5,             // Thin lines
+  
+  // Mouse interaction
+  mouseInteraction: false,               // DISABLED — no mouse repulsion. Too gamified for this context.
+  
+  // A few brighter "accent" particles
+  accentParticleCount: 5,               // 5 slightly brighter particles scattered in
+  accentParticleColor: 'rgba(74, 111, 165, 0.3)', // Slate Blue, slightly more visible
+  accentParticleSize: 3,                // Slightly larger
+};
+```
+
+### Implementation
+
+```jsx
+'use client';
+
+import React, { useRef, useEffect } from 'react';
+
+const ParticleNetwork = () => {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+    let particles = [];
+
+    class Particle {
+      constructor(x, y, dx, dy, size, color) {
+        this.x = x;
+        this.y = y;
+        this.dx = dx;
+        this.dy = dy;
+        this.size = size;
+        this.color = color;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+
+      update() {
+        // Bounce off edges
+        if (this.x > canvas.width || this.x < 0) this.dx = -this.dx;
+        if (this.y > canvas.height || this.y < 0) this.dy = -this.dy;
+        
+        this.x += this.dx;
+        this.y += this.dy;
+        this.draw();
+      }
+    }
+
+    function init() {
+      particles = [];
+      
+      // Main particles — sparse, subtle
+      const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 25000));
+      for (let i = 0; i < count; i++) {
+        const size = Math.random() * 1.5 + 1;
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const dx = (Math.random() - 0.5) * 0.16;  // Very slow
+        const dy = (Math.random() - 0.5) * 0.16;
+        const color = 'rgba(250, 251, 243, 0.15)'; // Cream, low opacity
+        particles.push(new Particle(x, y, dx, dy, size, color));
+      }
+
+      // Accent particles — a few slightly brighter ones
+      for (let i = 0; i < 5; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const dx = (Math.random() - 0.5) * 0.12;
+        const dy = (Math.random() - 0.5) * 0.12;
+        const color = 'rgba(74, 111, 165, 0.3)'; // Slate Blue, slightly visible
+        particles.push(new Particle(x, y, dx, dy, 3, color));
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particles.length; a++) {
+        for (let b = a + 1; b < particles.length; b++) {
+          const dx = particles[a].x - particles[b].x;
+          const dy = particles[a].y - particles[b].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 180) {
+            const opacity = 0.06 * (1 - distance / 180);
+            ctx.strokeStyle = `rgba(74, 111, 165, ${opacity})`; // Slate Blue
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      animationFrameId = requestAnimationFrame(animate);
+      ctx.fillStyle = '#020d2e';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => p.update());
+      connect();
+    }
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute top-0 left-0 w-full h-full"
+      style={{ zIndex: 0 }}
+    />
+  );
+};
+
+export default ParticleNetwork;
+```
+
+### Integration into Homepage Hero
+
+Place the `<ParticleNetwork />` component inside the hero section, behind all text content:
+
+```jsx
+<section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+  {/* Particle network background */}
+  <ParticleNetwork />
+  
+  {/* Hero content — on top */}
+  <div className="relative z-10 container mx-auto px-4 text-center">
+    {/* AI STRATEGY · EXECUTIVE CLARITY badge */}
+    {/* "AI won't replace your people." headline */}
+    {/* "Bad strategy will." colored line */}
+    {/* Subline */}
+    {/* CTA buttons */}
+  </div>
+</section>
+```
+
+---
+
+## 3. What to Keep from the Current Hero
+
+All hero TEXT CONTENT stays exactly the same:
+- Badge: "AI STRATEGY · EXECUTIVE CLARITY"
+- Headline: "AI won't replace your people."
+- Colored line: "Bad strategy will." (in the accent color)
+- Subline: "We help executives see clearly, move confidently, and bring their people with them."
+- CTAs: "Request a Strategy Call" (primary) + "Read Our Point of View" (secondary)
+
+The ElegantShape ambient layer (floating pill shapes) should ALSO remain in the hero, layered between the particle canvas (z-index: 0) and the text content (z-index: 10). The shapes sit at z-index: 1-5. This creates three depth layers: particles (deep background) → floating shapes (mid-ground) → text (foreground).
+
+---
+
+## 4. Particle Fade at Hero Bottom
+
+The particle canvas should fade out at the bottom edge of the hero section so it doesn't bleed into the content sections below. Apply a gradient overlay at the bottom:
+
+```css
+/* Gradient fade at the bottom of the hero */
+.hero-fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(to bottom, transparent, #020d2e);
+  z-index: 1;
+  pointer-events: none;
+}
+```
+
+Or, if the section below the hero has a different background color (like cream), fade into that color instead.
+
+---
+
+## 5. Performance & Accessibility
+
+- **Reduced motion:** If the user has `prefers-reduced-motion` enabled, do NOT render the canvas. Instead, show the static dark background (#020d2e) with no animation. The hero text and ElegantShapes still appear normally.
+- **Mobile:** Reduce particle count to ~30 (half of desktop). Connection distance reduced to 120px. This keeps the effect present but lighter on mobile GPUs.
+- **Performance:** The canvas uses `requestAnimationFrame` and simple 2D drawing — no WebGL overhead. The particle count is low enough (~65 total) that this should have zero impact on scrolling or interaction performance.
+- **Canvas sizing:** Use `window.innerWidth` and `window.innerHeight` for the canvas dimensions. Re-initialize on resize.
+
+---
+
+## 6. Color Reference
+
+All particle network colors are derived from the brand palette:
+
+| Element | Color | Opacity | Purpose |
+|---------|-------|---------|---------|
+| Canvas background | `#020d2e` | 100% | Dark base matching Case Studies and Let's Talk pages |
+| Main particles | `#FAFBF3` (Cream) | 15% | Subtle dots, barely visible |
+| Accent particles | `#4A6FA5` (Slate Blue) | 30% | 5 slightly brighter dots for visual interest |
+| Connection lines | `#4A6FA5` (Slate Blue) | 3-6% | Very faint lines between nearby particles |
+
+---
+
+## 7. What This Should NOT Be
+
+- NOT a dense particle field (sparse, 60 particles, not 600)
+- NOT fast-moving (barely perceptible drift, not flowing rivers)
+- NOT interactive (no mouse repulsion or attraction)
+- NOT bright or colorful (muted, low-opacity brand colors)
+- NOT distracting (if you're reading the headline, you shouldn't notice the animation)
+- NOT the AetherFlow demo (that's a tech showcase; this is atmospheric texture)
+
+The closest reference: think of the night sky with very faint stars slowly drifting, connected by barely-visible constellation lines. That's the energy level.
+
+---
+
+## 8. Design Principle
+
+The particle network replaces the hero photograph because the site is evolving from "nature as metaphor" to "technology as atmosphere" on key pages. The homepage hero, Case Studies page, and Let's Talk page now share a cohesive dark, atmospheric visual language. The particle network adds life to the homepage hero specifically because it's the first thing a visitor sees — it should feel like arriving at something alive and intelligent, without being showy about it.

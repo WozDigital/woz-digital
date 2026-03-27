@@ -83,7 +83,7 @@ Woz Digital marketing website for a premium AI consulting firm. React + Vite SPA
 - All animations respect `prefers-reduced-motion: reduce`
 
 **Pages:**
-- `/` — Homepage: Hero (bridge photo bg with navy overlay, angled geometric cut to cream, staggered reveal, Ken Burns, parallax scroll, scroll indicator), What We Believe preview (left/right with sage accent, slide-in beliefs), WOZ Approach preview (animated circles, line draw, pulse glow), Social proof (decorative quotation marks, network pattern bg), Bottom CTA (pull-quote editorial italic, accent line draw, decorative rules)
+- `/` — Homepage: Hero (animated canvas particle network on #020d2e dark bg, cream particles at 15% opacity, slate blue accent particles, connection lines, bottom gradient fade to cream, staggered reveal, parallax scroll, scroll indicator), What We Believe preview (left/right with sage accent, slide-in beliefs), WOZ Approach preview (animated circles, line draw, pulse glow), Social proof (decorative quotation marks, network pattern bg), Bottom CTA (pull-quote editorial italic, accent line draw, decorative rules)
 - `/point-of-view` — Network-node SVG hero, geometric thesis bg, Core Beliefs cards, WOZ Approach section, executive advisory CTA
 - `/advisory` — WOZ methodology deep-dive with Warm-Up/Operate/Zoom phases
 - `/about` — Founder bio with headshot, Behavioral Science section, What We Are Not cards
@@ -92,8 +92,9 @@ Woz Digital marketing website for a premium AI consulting firm. React + Vite SPA
 
 **Global Rules:**
 - Zero em-dashes across all pages (use pipes, commas, or sentence restructuring)
-- Images: `/hero-bridge.jpg` (stone bridge over water), `/hero-forest.jpg` (Matt's autumn forest, unused on homepage), `/matt-wozniak.jpg` (headshot), `/logo-white.png`, `/case-study-1.png`, `/case-study-2.png`, `/case-study-3.png` (abstract geometric art for case studies)
-- Dividers: Wave (hero transitions), Diagonal (cream-to-navy), Arc (navy-to-cream)
+- Images: `/hero-bridge.jpg` (stone bridge over water, no longer used on homepage), `/hero-forest.jpg` (Matt's autumn forest, unused), `/matt-wozniak.jpg` (headshot), `/logo-white.png`, `/case-study-1.png`, `/case-study-2.png`, `/case-study-3.png` (abstract geometric art for case studies)
+- Dividers: All curved/wave/diagonal/arc SVG section dividers removed globally; sections meet with clean straight horizontal edges
+- ParticleNetwork component: canvas-based animated particle field, 60 particles desktop / 30 mobile, prefers-reduced-motion fallback to static bg, cleanup on unmount
 
 **Dev command:** `pnpm --filter @workspace/woz-digital run dev`
 **Port:** 21150 (proxied at `/`)

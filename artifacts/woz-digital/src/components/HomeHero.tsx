@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import ParticleNetwork from './ParticleNetwork';
 
 export default function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -44,37 +44,24 @@ export default function HomeHero() {
 
   const scrollProgress = Math.min(scrollY / (heroHeight * 0.6), 1);
   const textOpacity = Math.max(1 - scrollProgress * 1.5, 0);
-  const parallaxY = scrollY * 0.15;
 
   return (
     <section
       ref={sectionRef}
       className="relative w-full min-h-screen flex items-center overflow-hidden"
+      style={{ backgroundColor: '#020d2e' }}
     >
+      <ParticleNetwork />
+
       <div
-        className="absolute left-0 right-0 top-0 z-0"
+        className="absolute bottom-0 left-0 right-0 pointer-events-none"
         style={{
-          height: '130%',
-          transform: `translateY(${parallaxY}px)`,
-          willChange: 'transform',
+          height: 150,
+          background: 'linear-gradient(to bottom, transparent, #FAFBF3)',
+          zIndex: 1,
         }}
-      >
-        <Image
-          src="/hero-bridge.jpg"
-          alt="Stone bridge over still water surrounded by trees"
-          fill
-          priority
-          quality={85}
-          className="object-cover object-center animate-ken-burns"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(105deg, rgba(0,26,87,0.92) 0%, rgba(0,26,87,0.82) 40%, rgba(0,26,87,0.68) 70%, rgba(0,26,87,0.55) 100%)',
-          }}
-        />
-      </div>
+        aria-hidden="true"
+      />
 
       <div
         className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-40 lg:pt-36 lg:pb-52 w-full"
@@ -150,7 +137,6 @@ export default function HomeHero() {
           />
         </svg>
       </div>
-
     </section>
   );
 }
