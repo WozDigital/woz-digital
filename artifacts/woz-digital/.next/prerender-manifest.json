@@ -1,11 +1,1 @@
-{
-  "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
-  "notFoundRoutes": [],
-  "preview": {
-    "previewModeId": "71c799bdbde350f6b33db73737e8f39f",
-    "previewModeSigningKey": "7794ca519e1a16848a2162a663930534f14d58f8f0e874c40fc48f0c70b81aee",
-    "previewModeEncryptionKey": "b21d0e51c90fecd73b8107b99e87af13a50725b1c08deadd2fbbbd285a61ea55"
-  }
-}
+{"version":4,"routes":{"/blog/from-prompt-engineering-to-intent-engineering":{},"/blog/your-tech-stack-doesnt-matter":{},"/blog/i-cant-believe-ai-is-here":{}},"dynamicRoutes":{"/blog/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/blog/[slug]","routeRegex":"^\\/blog\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"71c799bdbde350f6b33db73737e8f39f","previewModeSigningKey":"7794ca519e1a16848a2162a663930534f14d58f8f0e874c40fc48f0c70b81aee","previewModeEncryptionKey":"b21d0e51c90fecd73b8107b99e87af13a50725b1c08deadd2fbbbd285a61ea55"}}
