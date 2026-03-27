@@ -834,10 +834,6 @@
     display: inline-block;
   }
 
-  .inline-flex {
-    display: inline-flex;
-  }
-
   .table {
     display: table;
   }
@@ -1016,6 +1012,10 @@
 
   .max-w-\[1200px\] {
     max-width: 1200px;
+  }
+
+  .max-w-full {
+    max-width: 100%;
   }
 
   .max-w-sm {
@@ -1961,13 +1961,6 @@
     }
   }
 
-  @media (hover: hover) {
-    .hover\:underline:hover {
-      -webkit-text-decoration-line: underline;
-      text-decoration-line: underline;
-    }
-  }
-
   .focus\:border-\[\#4A6FA5\]:focus {
     border-color: #4a6fa5;
   }
@@ -2545,7 +2538,6 @@
     font-family: var(--font-montserrat), system-ui, sans-serif;
     letter-spacing: .03em;
     cursor: pointer;
-    white-space: nowrap;
     background-color: #4a6fa5;
     border: none;
     border-radius: 4px;

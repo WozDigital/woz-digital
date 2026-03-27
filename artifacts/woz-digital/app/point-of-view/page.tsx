@@ -292,11 +292,6 @@ export default function PointOfViewPage() {
                     </span>
                   </div>
 
-                  {/* Connector arrow between cards (mobile only) */}
-                  {i < wozPhases.length - 1 && (
-                    <div className="md:hidden text-[#001A57]/25 text-2xl mb-6" aria-hidden="true">&#8595;</div>
-                  )}
-
                   {/* Label chip */}
                   <span
                     className="inline-block px-3 py-1 rounded-full text-xs font-medium font-[family-name:var(--font-montserrat)] tracking-wide mb-3"
@@ -311,6 +306,10 @@ export default function PointOfViewPage() {
                   <p className="font-[family-name:var(--font-montserrat)] text-sm text-[#333333] leading-relaxed max-w-xs mx-auto">
                     {phase.body}
                   </p>
+
+                  {i < wozPhases.length - 1 && (
+                    <div className="md:hidden text-[#001A57]/25 text-2xl mt-8" aria-hidden="true">&#8595;</div>
+                  )}
                 </div>
               );
             })}
@@ -382,7 +381,7 @@ export default function PointOfViewPage() {
           </p>
           <Link
             href="#"
-            className="btn-primary text-base px-8 py-4 hover-lift reveal-on-scroll"
+            className="btn-primary text-base px-8 py-4 hover-lift reveal-on-scroll max-w-full text-center"
             style={{ transitionDelay: '200ms' }}
           >
             Download the Executive AI Advisory Overview
