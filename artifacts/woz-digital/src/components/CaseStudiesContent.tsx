@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -10,6 +10,8 @@ import {
   animate,
   useInView,
   useReducedMotion,
+  AnimatePresence,
+  LayoutGroup,
 } from 'framer-motion';
 
 const NAVY = '#001A57';
@@ -31,9 +33,9 @@ interface CaseStudy {
   title: string;
   tags: string;
   statNumber: number | null;
-  statPrefix?: string;
   statSuffix: string;
   statText?: string;
+  teaser: string;
   challenge: string;
   whatWeDid: string;
   outcome: string;
@@ -49,10 +51,11 @@ const caseStudies: CaseStudy[] = [
     tags: 'AI Sales Engine \u00B7 Trigger-Based Outreach Automation \u00B7 Custom AI Tools \u00B7 Ongoing Advisory',
     statNumber: 20,
     statSuffix: '+ qualified leads per day',
+    teaser: 'Built a full AI sales engine that turned manual prospecting into 20+ daily qualified leads.',
     challenge:
       'A nationally recognized clean energy PR firm had hit a growth ceiling \u2014 not for lack of expertise, but because new business development was entirely manual. Prospect research happened one at a time, outreach was sporadic, and the sales development process consumed hours to produce a handful of contacts per month. The team had experimented with AI tools individually but hadn\u2019t connected them into anything that moved the needle on revenue.',
     whatWeDid:
-      'Embedded as a long-term AI partner to build a full sales engine from the ground up. Designed and deployed a trigger-based outreach automation that monitors daily industry news, identifies decision-makers at companies facing the exact challenges the firm solves, and delivers personalized, ready-to-send messages \u2014 reducing hours of manual research to minutes of daily review. Built custom AI tools across the organization including a brand voice quality checker, a strategic messaging framework generator, and internal knowledge retrieval systems that make institutional expertise accessible on demand.',
+      'Embedded as a long-term AI partner to build a full sales engine from the ground up. Designed and deployed a trigger-based outreach automation that monitors daily industry news, identifies decision-makers at companies facing the exact challenges the firm solves, and delivers personalized, ready-to-send messages \u2014 reducing hours of manual research to minutes of daily review. Built custom AI tools across the organization including a brand voice quality checker, a strategic messaging engine, a proposal optimizer, and a lightweight CRM to aggregate outreach channels and track engagement. Approached every build education-first \u2014 framing AI as a quality amplifier, not a content replacement \u2014 which drove genuine adoption across the team.',
     outcome:
       'The outreach engine now generates 20+ qualified, researched leads per day \u2014 up from a process that simply didn\u2019t exist before. What was sporadic, manual prospecting now runs in under 30 minutes of daily effort. Beyond the sales engine, the firm operates with AI embedded across content, proposals, and operations \u2014 with a growing roadmap of next-phase automations. The engagement continues to expand as new opportunities surface.',
     image: '/case-study-1.png',
@@ -65,10 +68,11 @@ const caseStudies: CaseStudy[] = [
     tags: 'Fractional Chief AI Officer \u00B7 HIPAA-Compliant Workflow Automation \u00B7 Clinical Documentation AI',
     statNumber: 8,
     statSuffix: '+ hours saved per clinician per week',
+    teaser: 'Embedded as fractional CAiO to eliminate clinical bottlenecks and free 8+ hours per clinician weekly.',
     challenge:
       'A rapidly growing specialty practice faced an unsustainable bottleneck: clinicians working 60+ hours per week with a nearly one-year backlog for first patient visits. New patient onboarding alone consumed 45\u201360 minutes per patient as clinicians manually reviewed thousands of pages of medical records. Leadership knew AI could help but had no internal expertise to evaluate vendors, navigate HIPAA requirements, or build a strategy that wouldn\u2019t create more problems than it solved.',
     whatWeDid:
-      'Embedded as fractional Chief AI Officer to assess operations, identify bottlenecks, and prioritize AI opportunities across the practice. Identified clinical documentation as the highest-impact quick win and delivered HIPAA-compliant record summarization in weeks \u2014 condensing 1,000+ page reviews into minutes with source links and clinical context. Led vendor evaluation and selection for an AI scribe platform, patient communication hub, and intake optimization \u2014 running demos, managing procurement, and ensuring every tool met HIPAA and clinical quality standards.',
+      'Embedded as fractional Chief AI Officer to assess operations, identify bottlenecks, and prioritize AI opportunities across the practice. Identified clinical documentation as the highest-impact quick win and delivered HIPAA-compliant record summarization in weeks \u2014 condensing 1,000+ page reviews into minutes with source links and clinical context. Led vendor evaluation and selection for an AI scribe platform, patient communication hub, and intake optimization \u2014 running demos, managing RFI processes, and producing vendor-neutral recommendations. Built SOPs and change management plans to drive adoption across the clinical team. Meets with practice leadership regularly to make fast decisions and take operational AI strategy off their plate.',
     outcome:
       'Record summarization now saves 8+ hours per clinician per week, immediately freeing capacity to reduce the patient backlog and shift focus to what matters most \u2014 improving the patient experience. The practice now operates with a live AI strategy and execution roadmap \u2014 not just one automation, but a governed path to scale AI across high-burden workflows. Multiple vendor evaluations completed, tools selected, and the engagement continues to expand as new opportunities surface.',
     image: '/case-study-2.png',
@@ -82,6 +86,7 @@ const caseStudies: CaseStudy[] = [
     statNumber: null,
     statText: 'Zero to AI-equipped in one session',
     statSuffix: '',
+    teaser: 'Took an entire sales team from zero AI experience to hands-on capability in a single session.',
     challenge:
       'A multi-location commercial equipment dealership needed to bring AI into their sales process, but they didn\u2019t need theory. Their field team sold high-ticket capital equipment in a relationship-driven market with sales cycles stretching one to two years. The audience ranged from reps in their 20s who used AI daily to veterans in their 60s and 70s who had tried it once. Whatever was delivered had to land for all of them and had to be practical enough to use the next morning.',
     whatWeDid:
@@ -99,6 +104,7 @@ const caseStudies: CaseStudy[] = [
     statNumber: null,
     statText: 'First AI initiative live with governance in place',
     statSuffix: '',
+    teaser: 'Led a world-renowned institution from vendor evaluation through live AI implementation with full governance.',
     challenge:
       'A world-renowned botanical institution fielded thousands of public inquiries across phone, email, and web with no unified system. Staff relied on scattered knowledge and manual tracking that couldn\u2019t scale during peak season. There was no visibility into volume, response times, or resolution rates. Leadership knew they needed a modern, AI-ready platform but had no internal capacity to evaluate vendors, manage a selection process, or ensure the chosen solution met the organization\u2019s scientific standards.',
     whatWeDid:
@@ -115,6 +121,7 @@ const caseStudies: CaseStudy[] = [
     tags: 'AI Infusion Workshop \u00B7 Strategic Roadmap \u00B7 Use Case Prioritization',
     statNumber: 30,
     statSuffix: '+ AI opportunities identified and prioritized',
+    teaser: 'One workshop surfaced 30+ AI opportunities and sparked an organization-wide AI task force.',
     challenge:
       'A mid-market employee benefits brokerage with approximately 50 employees was deep in manual, document-heavy processes, particularly around their busiest season. Leadership knew AI could help but didn\u2019t know where to start or what was realistic given strict compliance requirements. The team had no AI experience, no internal expertise, and no framework for separating real opportunity from hype. They needed a practical starting point, not a theoretical roadmap.',
     whatWeDid:
@@ -177,32 +184,11 @@ const heroShapes: ShapeConfig[] = [
   { width: 420, height: 100, rotate: 12, top: '48%', left: '-12%', delay: 0.5, opacity: 0.5, mobileHide: true },
 ];
 
-const caseStudyShapeSets: ShapeConfig[][] = [
-  [
-    { width: 400, height: 90, rotate: -10, top: '5%', left: '55%', delay: 0.1, opacity: 0.35 },
-    { width: 250, height: 60, rotate: 15, top: '70%', left: '-5%', delay: 0.3, opacity: 0.28 },
-    { width: 300, height: 75, rotate: -20, top: '40%', left: '78%', delay: 0.2, opacity: 0.25, mobileHide: true },
-  ],
-  [
-    { width: 350, height: 85, rotate: 12, top: '8%', left: '-8%', delay: 0.1, opacity: 0.35 },
-    { width: 280, height: 65, rotate: -18, top: '55%', left: '72%', delay: 0.3, opacity: 0.28 },
-    { width: 200, height: 50, rotate: 8, top: '82%', left: '18%', delay: 0.2, opacity: 0.22, mobileHide: true },
-  ],
-  [
-    { width: 450, height: 100, rotate: -14, top: '10%', left: '60%', delay: 0.1, opacity: 0.35 },
-    { width: 300, height: 70, rotate: 20, top: '60%', left: '-6%', delay: 0.3, opacity: 0.28 },
-    { width: 220, height: 55, rotate: -5, top: '35%', left: '82%', delay: 0.2, opacity: 0.25, mobileHide: true },
-  ],
-  [
-    { width: 380, height: 90, rotate: 10, top: '5%', left: '-5%', delay: 0.1, opacity: 0.35 },
-    { width: 260, height: 60, rotate: -15, top: '65%', left: '68%', delay: 0.3, opacity: 0.28 },
-    { width: 320, height: 80, rotate: 18, top: '40%', left: '78%', delay: 0.2, opacity: 0.22, mobileHide: true },
-  ],
-  [
-    { width: 400, height: 95, rotate: -12, top: '8%', left: '58%', delay: 0.1, opacity: 0.35 },
-    { width: 280, height: 65, rotate: 14, top: '55%', left: '-8%', delay: 0.3, opacity: 0.28 },
-    { width: 250, height: 60, rotate: -25, top: '78%', left: '72%', delay: 0.2, opacity: 0.25, mobileHide: true },
-  ],
+const cardShapes: ShapeConfig[] = [
+  { width: 400, height: 90, rotate: -10, top: '8%', left: '60%', delay: 0.1, opacity: 0.25, mobileHide: true },
+  { width: 300, height: 70, rotate: 15, top: '35%', left: '-5%', delay: 0.3, opacity: 0.2 },
+  { width: 350, height: 85, rotate: -18, top: '58%', left: '75%', delay: 0.2, opacity: 0.22, mobileHide: true },
+  { width: 250, height: 60, rotate: 8, top: '82%', left: '10%', delay: 0.4, opacity: 0.18 },
 ];
 
 const ctaShapes: ShapeConfig[] = [
@@ -220,13 +206,7 @@ function ShapeLayer({ shapes, isSage, noAnim }: { shapes: ShapeConfig[]; isSage:
   );
 }
 
-function CountUpStat({
-  target,
-  suffix,
-}: {
-  target: number;
-  suffix: string;
-}) {
+function CountUpStat({ target, suffix, size = 'large' }: { target: number; suffix: string; size?: 'large' | 'small' }) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const isInView = useInView(ref, { once: true, amount: 0.5 });
@@ -240,10 +220,7 @@ function CountUpStat({
       return;
     }
     if (isInView) {
-      const controls = animate(count, target, {
-        duration: 1.5,
-        ease: 'easeOut',
-      });
+      const controls = animate(count, target, { duration: 1.5, ease: 'easeOut' });
       return controls.stop;
     }
   }, [isInView, count, target, prefersReducedMotion]);
@@ -256,135 +233,60 @@ function CountUpStat({
 
   const hasPlus = suffix.startsWith('+');
   const suffixText = hasPlus ? suffix.slice(1).trim() : suffix;
+  const numSize = size === 'large' ? 'clamp(2.5rem, 5vw, 3.5rem)' : 'clamp(2rem, 4vw, 2.75rem)';
 
   return (
-    <div ref={ref} className="mb-6">
+    <div ref={ref} className="mb-3">
       <div>
-        <span
-          className="font-[family-name:var(--font-raleway)] font-bold text-white"
-          style={{ fontSize: 'clamp(3rem, 6vw, 4.5rem)' }}
-        >
+        <span className="font-[family-name:var(--font-raleway)] font-bold text-white" style={{ fontSize: numSize }}>
           {display}
           {hasPlus && '+'}
         </span>
       </div>
-      <span
-        className="font-[family-name:var(--font-montserrat)] text-white/80 block text-lg lg:text-xl mt-1"
-      >
+      <span className="font-[family-name:var(--font-montserrat)] text-white/80 block text-base mt-1">
         {suffixText}
       </span>
     </div>
   );
 }
 
-function TextStat({ text }: { text: string }) {
+function TextStat({ text, size = 'large' }: { text: string; size?: 'large' | 'small' }) {
+  const prefersReducedMotion = useReducedMotion();
+  const fontSize = size === 'large' ? 'clamp(1.25rem, 2.5vw, 1.75rem)' : 'clamp(1rem, 2vw, 1.5rem)';
   return (
     <motion.div
-      className="mb-6"
-      initial={{ opacity: 0, scale: 0.95 }}
+      className="mb-3"
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, ease: 'easeOut' }}
     >
-      <span
-        className="font-[family-name:var(--font-raleway)] font-bold text-white block"
-        style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}
-      >
+      <span className="font-[family-name:var(--font-raleway)] font-bold text-white block" style={{ fontSize }}>
         {text}
       </span>
     </motion.div>
   );
 }
 
-function CaseStudyBlock({ study, index, noAnim }: { study: CaseStudy; index: number; noAnim: boolean }) {
-  const nextBg = index < caseStudies.length - 1 ? caseStudies[index + 1].bg : SLATE;
-  const isSage = study.bg === SAGE;
+function CardImage({ study, isSage }: { study: CaseStudy; isSage: boolean }) {
+  if (study.image) {
+    return (
+      <div className="relative w-full h-[200px] lg:h-full lg:min-h-[320px]">
+        <Image
+          src={study.image}
+          alt={study.alt}
+          fill
+          className="object-cover"
+          loading="lazy"
+          sizes="(max-width: 1024px) 100vw, 40vw"
+        />
+      </div>
+    );
+  }
 
-  const contentEl = (
-    <motion.div
-      className="relative z-10 flex flex-col justify-center px-6 lg:px-16 py-12 lg:py-20"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: 0.1 } },
-      }}
-    >
-      <motion.h2
-        className="font-[family-name:var(--font-raleway)] font-bold text-white text-2xl lg:text-[2.25rem] leading-tight mb-4"
-        variants={{ hidden: { y: 30, opacity: 0 }, visible: { y: 0, opacity: 1 } }}
-        transition={{ duration: 0.6 }}
-      >
-        {study.title}
-      </motion.h2>
-
-      <motion.p
-        className="font-[family-name:var(--font-montserrat)] text-white/70 text-sm mb-6"
-        variants={{ hidden: { y: 30, opacity: 0 }, visible: { y: 0, opacity: 1 } }}
-        transition={{ duration: 0.6 }}
-      >
-        {study.tags}
-      </motion.p>
-
-      <motion.div
-        variants={{ hidden: { y: 30, opacity: 0 }, visible: { y: 0, opacity: 1 } }}
-        transition={{ duration: 0.6 }}
-      >
-        {study.statNumber !== null ? (
-          <CountUpStat target={study.statNumber} suffix={study.statSuffix} />
-        ) : (
-          <TextStat text={study.statText!} />
-        )}
-      </motion.div>
-
-      {[
-        { label: 'Challenge:', text: study.challenge },
-        { label: 'What we did:', text: study.whatWeDid },
-        { label: 'Outcome:', text: study.outcome },
-      ].map((block) => (
-        <motion.div
-          key={block.label}
-          className="mb-5"
-          variants={{ hidden: { y: 30, opacity: 0 }, visible: { y: 0, opacity: 1 } }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="font-[family-name:var(--font-montserrat)] font-semibold text-[#FAFBF3] text-sm block mb-1">
-            {block.label}
-          </span>
-          <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed">
-            {block.text}
-          </p>
-        </motion.div>
-      ))}
-    </motion.div>
-  );
-
-  const imageEl = study.image ? (
-    <motion.div
-      className="relative z-10 w-full h-[40vh] lg:h-auto lg:min-h-[600px]"
-      initial={{ x: study.imageLeft ? -100 : 100, opacity: 0 }}
-      whileInView={{ x: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
-    >
-      <Image
-        src={study.image}
-        alt={study.alt}
-        fill
-        className="object-cover"
-        loading={index === 0 ? 'eager' : 'lazy'}
-        priority={index === 0}
-        sizes="(max-width: 1024px) 100vw, 50vw"
-      />
-    </motion.div>
-  ) : (
-    <motion.div
-      className="relative z-10 w-full h-[40vh] lg:h-auto lg:min-h-[600px]"
-      initial={{ x: study.imageLeft ? -100 : 100, opacity: 0 }}
-      whileInView={{ x: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+  return (
+    <div
+      className="relative w-full h-[200px] lg:h-full lg:min-h-[320px]"
       style={{
         background: isSage
           ? 'linear-gradient(135deg, #3d524f 0%, #566B68 40%, #6b837f 100%)'
@@ -392,15 +294,7 @@ function CaseStudyBlock({ study, index, noAnim }: { study: CaseStudy; index: num
       }}
     >
       <div className="absolute inset-0 flex items-center justify-center">
-        <svg
-          width="200"
-          height="200"
-          viewBox="0 0 200 200"
-          fill="none"
-          className="opacity-10"
-          aria-hidden="true"
-          role="presentation"
-        >
+        <svg width="120" height="120" viewBox="0 0 200 200" fill="none" className="opacity-10" aria-hidden="true">
           <circle cx="100" cy="100" r="80" stroke="white" strokeWidth="0.5" />
           <circle cx="100" cy="100" r="60" stroke="white" strokeWidth="0.5" />
           <circle cx="100" cy="100" r="40" stroke="white" strokeWidth="0.5" />
@@ -408,17 +302,69 @@ function CaseStudyBlock({ study, index, noAnim }: { study: CaseStudy; index: num
           <line x1="100" y1="20" x2="100" y2="180" stroke="white" strokeWidth="0.5" />
         </svg>
       </div>
-    </motion.div>
+    </div>
+  );
+}
+
+function CaseStudyCard({
+  study,
+  index,
+  noAnim,
+  onOpen,
+  triggerRef,
+}: {
+  study: CaseStudy;
+  index: number;
+  noAnim: boolean;
+  onOpen: () => void;
+  triggerRef: (el: HTMLButtonElement | null) => void;
+}) {
+  const isSage = study.bg === SAGE;
+  const isOdd = index % 2 === 0;
+  const slideX = isOdd ? -20 : 20;
+
+  const imageEl = <CardImage study={study} isSage={isSage} />;
+
+  const contentEl = (
+    <div className="flex flex-col justify-center p-6 lg:p-10">
+      <h2 className="font-[family-name:var(--font-raleway)] font-bold text-white text-xl lg:text-[1.75rem] leading-tight mb-3">
+        {study.title}
+      </h2>
+      <p className="font-[family-name:var(--font-montserrat)] text-white/60 text-[13px] mb-4">
+        {study.tags}
+      </p>
+      {study.statNumber !== null ? (
+        <CountUpStat target={study.statNumber} suffix={study.statSuffix} size="small" />
+      ) : (
+        <TextStat text={study.statText!} size="small" />
+      )}
+      <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-base leading-relaxed mb-5">
+        {study.teaser}
+      </p>
+      <button
+        ref={triggerRef}
+        onClick={onOpen}
+        className="font-[family-name:var(--font-montserrat)] font-medium text-sm text-white hover:text-[#4A6FA5] transition-colors cursor-pointer self-start group"
+        aria-label={`Learn more about ${study.title}`}
+      >
+        Learn More <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+      </button>
+    </div>
   );
 
   return (
-    <article
-      className="relative overflow-hidden"
-      style={{ background: study.bg }}
+    <motion.article
+      className="max-w-[1200px] mx-auto rounded-2xl overflow-hidden"
+      style={{
+        background: study.bg,
+        boxShadow: '0 4px 24px rgba(0,26,87,0.15)',
+      }}
+      initial={noAnim ? false : { y: 40, x: slideX, opacity: 0 }}
+      whileInView={{ y: 0, x: 0, opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <ShapeLayer shapes={caseStudyShapeSets[index] || []} isSage={isSage} noAnim={noAnim} />
-
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2">
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
         {study.imageLeft ? (
           <>
             {imageEl}
@@ -426,31 +372,176 @@ function CaseStudyBlock({ study, index, noAnim }: { study: CaseStudy; index: num
           </>
         ) : (
           <>
-            <div className="order-2 lg:order-1">{contentEl}</div>
             <div className="order-1 lg:order-2">{imageEl}</div>
+            <div className="order-2 lg:order-1">{contentEl}</div>
           </>
         )}
       </div>
+    </motion.article>
+  );
+}
 
-      <div
-        className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none z-20"
-        style={{
-          background: `linear-gradient(to bottom, transparent 0%, ${nextBg} 100%)`,
-        }}
-      />
-    </article>
+function Popover({
+  study,
+  onClose,
+  noAnim,
+  triggerRef,
+}: {
+  study: CaseStudy;
+  onClose: () => void;
+  noAnim: boolean;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+}) {
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab' && popoverRef.current) {
+        const focusable = popoverRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [onClose]);
+
+  const handleClose = useCallback(() => {
+    onClose();
+    requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+    });
+  }, [onClose, triggerRef]);
+
+  const handleOverlayClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
+        handleClose();
+      }
+    },
+    [handleClose]
+  );
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8"
+      initial={noAnim ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={noAnim ? undefined : { opacity: 0 }}
+      transition={noAnim ? { duration: 0 } : { duration: 0.3 }}
+      onClick={handleOverlayClick}
+    >
+      <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
+
+      <motion.div
+        ref={popoverRef}
+        className="relative w-full max-w-[800px] max-h-[85vh] overflow-y-auto rounded-2xl z-10 popover-scroll"
+        style={{ background: study.bg, padding: 'clamp(24px, 4vw, 48px)' }}
+        initial={noAnim ? false : { scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={noAnim ? undefined : { scale: 0.9, opacity: 0 }}
+        transition={noAnim ? { duration: 0 } : { type: 'spring', damping: 25, stiffness: 300 }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={study.title}
+      >
+        <button
+          ref={closeButtonRef}
+          onClick={handleClose}
+          className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors text-2xl leading-none p-2 z-20"
+          aria-label="Close case study"
+        >
+          &times;
+        </button>
+
+        <h2 className="font-[family-name:var(--font-raleway)] font-bold text-white text-2xl lg:text-3xl leading-tight mb-3 pr-10">
+          {study.title}
+        </h2>
+        <p className="font-[family-name:var(--font-montserrat)] text-white/60 text-sm mb-5">
+          {study.tags}
+        </p>
+        {study.statNumber !== null ? (
+          <CountUpStat target={study.statNumber} suffix={study.statSuffix} />
+        ) : (
+          <TextStat text={study.statText!} />
+        )}
+
+        <div className="h-px w-full bg-white/15 my-6" />
+
+        {[
+          { label: 'Challenge:', text: study.challenge },
+          { label: 'What we did:', text: study.whatWeDid },
+          { label: 'Outcome:', text: study.outcome },
+        ].map((block) => (
+          <motion.div
+            key={block.label}
+            className="mb-6"
+            initial={noAnim ? false : { y: 15, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+          >
+            <span className="font-[family-name:var(--font-montserrat)] font-semibold text-[#FAFBF3] text-sm block mb-1">
+              {block.label}
+            </span>
+            <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed">
+              {block.text}
+            </p>
+          </motion.div>
+        ))}
+
+        <div className="h-px w-full bg-white/15 my-6" />
+
+        <div className="text-center">
+          <Link
+            href="/lets-talk"
+            className="inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-sm px-8 py-3.5 rounded-md transition-all hover:-translate-y-0.5"
+            style={{ background: SLATE }}
+          >
+            Request a Strategy Call
+          </Link>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
 export default function CaseStudiesContent() {
   const prefersReducedMotion = useReducedMotion();
   const noAnim = prefersReducedMotion ?? false;
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>(Array(caseStudies.length).fill(null));
 
   return (
-    <div className="relative overflow-x-hidden">
-      <section
-        className="relative z-10 bg-[#001A57] pt-28 pb-20 lg:pt-32 lg:pb-24 px-6 flex items-center overflow-hidden"
-      >
+    <div className="relative overflow-x-hidden" style={{ background: NAVY }}>
+      <section className="relative z-10 pt-28 pb-20 lg:pt-36 lg:pb-28 px-6 flex items-center overflow-hidden">
         <ShapeLayer shapes={heroShapes} isSage={false} noAnim={noAnim} />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full text-center">
@@ -474,16 +565,24 @@ export default function CaseStudiesContent() {
         </div>
       </section>
 
-      <div className="relative z-10">
-        {caseStudies.map((study, i) => (
-          <CaseStudyBlock key={i} study={study} index={i} noAnim={noAnim} />
-        ))}
-      </div>
+      <section className="relative z-10 px-6 pb-20 lg:pb-28">
+        <ShapeLayer shapes={cardShapes} isSage={false} noAnim={noAnim} />
 
-      <section
-        className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden"
-        style={{ background: SLATE }}
-      >
+        <div className="relative z-10 flex flex-col gap-16 lg:gap-20">
+          {caseStudies.map((study, i) => (
+            <CaseStudyCard
+              key={i}
+              study={study}
+              index={i}
+              noAnim={noAnim}
+              onOpen={() => setOpenIndex(i)}
+              triggerRef={(el: HTMLButtonElement | null) => { triggerRefs.current[i] = el; }}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden" style={{ background: SLATE }}>
         <ShapeLayer shapes={ctaShapes} isSage={false} noAnim={noAnim} />
 
         <div className="relative z-10 max-w-3xl mx-auto text-center">
@@ -491,7 +590,7 @@ export default function CaseStudiesContent() {
             className="font-[family-name:var(--font-raleway)] font-bold text-white text-2xl lg:text-[2.5rem] leading-tight mb-8"
             initial={noAnim ? false : { y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             Ready to talk about what&rsquo;s possible?
@@ -499,23 +598,30 @@ export default function CaseStudiesContent() {
           <motion.div
             initial={noAnim ? false : { y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <Link
               href="/lets-talk"
-              className="inline-flex items-center justify-center px-10 py-4 text-base font-medium text-white rounded transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
-              style={{
-                background: NAVY,
-                fontFamily: 'var(--font-montserrat), system-ui, sans-serif',
-                letterSpacing: '0.03em',
-              }}
+              className="inline-block font-[family-name:var(--font-montserrat)] font-medium text-white text-base px-10 py-4 rounded-md transition-all hover:-translate-y-1"
+              style={{ background: NAVY }}
             >
               Request a Strategy Call
             </Link>
           </motion.div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {openIndex !== null && (
+          <Popover
+            study={caseStudies[openIndex]}
+            onClose={() => setOpenIndex(null)}
+            noAnim={noAnim}
+            triggerRef={{ current: triggerRefs.current[openIndex] ?? null }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

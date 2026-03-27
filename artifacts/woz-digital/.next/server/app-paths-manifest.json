@@ -1,5 +1,3 @@
 {
-  "/about/page": "app/about/page.js",
-  "/advisory/page": "app/advisory/page.js",
-  "/page": "app/page.js"
+  "/case-studies/page": "app/case-studies/page.js"
 }
