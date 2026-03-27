@@ -12,7 +12,7 @@ import {
   useReducedMotion,
   AnimatePresence,
 } from 'framer-motion';
-import NetworkTextureBg from './NetworkTextureBg';
+
 
 const NAVY = '#001A57';
 const SLATE = '#4A6FA5';
@@ -601,8 +601,7 @@ export default function CaseStudiesContent() {
         </div>
       </section>
 
-      <section className="relative z-10 py-24 lg:py-32 px-6 overflow-hidden bg-[#020d2e]">
-        <NetworkTextureBg />
+      <section className="relative z-10 py-24 lg:py-32 px-6">
 
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <motion.h2

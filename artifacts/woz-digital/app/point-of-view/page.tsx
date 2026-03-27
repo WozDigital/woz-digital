@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import NetworkTextureBg from '@/components/NetworkTextureBg';
+
 
 export const metadata: Metadata = {
   title: 'What We Believe',
@@ -372,9 +372,8 @@ export default function PointOfViewPage() {
       </section>
 
       {/* ── 7. Bottom CTA (Executive AI Advisory) ──────────── */}
-      <section className="relative bg-[#020d2e] py-10 lg:py-14 px-6 overflow-hidden">
-        <NetworkTextureBg />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
+      <section className="py-10 lg:py-14 px-6">
+        <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-[family-name:var(--font-raleway)] font-bold text-2xl md:text-3xl text-white mb-5 leading-tight reveal-on-scroll">
             There&rsquo;s a deeper level of partnership for the leaders who want it.
           </h2>

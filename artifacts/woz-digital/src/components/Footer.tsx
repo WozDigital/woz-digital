@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import NetworkTextureBg from './NetworkTextureBg';
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#020d2e] text-white overflow-hidden">
-      <NetworkTextureBg />
+    <footer className="relative text-white">
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">

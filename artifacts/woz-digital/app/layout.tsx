@@ -4,6 +4,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollRevealProvider from '@/components/ScrollRevealProvider';
+import NetworkTextureBg from '@/components/NetworkTextureBg';
 
 const raleway = Raleway({
   subsets: ['latin'],
@@ -49,11 +50,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${raleway.variable} ${montserrat.variable}`}>
       <body>
-        <Navbar />
-        <ScrollRevealProvider>
-          <main>{children}</main>
-        </ScrollRevealProvider>
-        <Footer />
+        <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }} aria-hidden="true">
+          <NetworkTextureBg />
+        </div>
+        <div className="relative" style={{ zIndex: 1 }}>
+          <Navbar />
+          <ScrollRevealProvider>
+            <main>{children}</main>
+          </ScrollRevealProvider>
+          <Footer />
+        </div>
       </body>
     </html>
   );

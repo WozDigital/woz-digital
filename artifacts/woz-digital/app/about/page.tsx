@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BeamsBackground } from '@/components/ui/BeamsBackground';
-import NetworkTextureBg from '@/components/NetworkTextureBg';
+
 
 export const metadata: Metadata = {
   title: 'About',
@@ -138,9 +138,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── 5. Bottom CTA ────────────────────────────────────── */}
-      <section className="relative bg-[#020d2e] py-10 lg:py-14 px-6 overflow-hidden">
-        <NetworkTextureBg />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
+      <section className="py-10 lg:py-14 px-6">
+        <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-[family-name:var(--font-raleway)] font-bold text-2xl md:text-3xl text-white mb-6 reveal-on-scroll">
             If this resonates, let&rsquo;s talk.
           </h2>

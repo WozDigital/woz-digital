@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeHero from '@/components/HomeHero';
-import NetworkTextureBg from '@/components/NetworkTextureBg';
+
 
 export const metadata: Metadata = {
   title: 'Woz Digital | AI Strategy & Executive Advisory',
@@ -300,7 +300,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 3. Social Proof ──────────────────────────────────── */}
-      <section className="bg-[#020d2e] pt-20 lg:pt-24 pb-24 lg:pb-28 px-6 relative overflow-hidden">
+      <section className="pt-20 lg:pt-24 pb-24 lg:pb-28 px-6 relative overflow-hidden">
         <NetworkNodeBg opacity={0.05} />
 
         <div className="max-w-4xl mx-auto text-center relative">
@@ -329,8 +329,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 4. Floating CTA Card ──────────────────────────────── */}
-      <section className="bg-[#020d2e] py-20 lg:py-28 px-6 relative overflow-hidden">
-        <NetworkTextureBg />
+      <section className="py-20 lg:py-28 px-6 relative overflow-hidden">
         <FloatingShapesBg />
         <div className="relative z-10 max-w-[800px] mx-auto">
           <div
