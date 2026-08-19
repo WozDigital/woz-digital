@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import CaseStudiesContent from '@/components/CaseStudiesContent';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Case Studies | Real AI Strategy Results \u2014 Woz Digital',
+export const metadata: Metadata = pageMetadata({
+  title: 'Case Studies | Real AI Strategy Results',
   description:
-    'See how Woz Digital helps executives implement AI strategy with real outcomes \u2014 from healthcare automation to sales enablement.',
-};
+    'See how Woz Digital helps executives implement AI strategy with real outcomes, from healthcare automation to sales enablement.',
+  path: '/case-studies',
+});
 
 const jsonLd = {
   '@context': 'https://schema.org',

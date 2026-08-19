@@ -3,6 +3,12 @@
 import { useReducedMotion } from 'framer-motion';
 import { motion } from 'framer-motion';
 import ContactForm from './ContactForm';
+import {
+  EMAIL_INFO,
+  LOCATION_LINE,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+} from '@/data/site';
 
 const PAGE_BG = '#020d2e';
 
@@ -61,6 +67,24 @@ export default function LetsTalkContent() {
         >
           This is a real conversation, not a sales pitch. Tell us what you&rsquo;re exploring and we&rsquo;ll find a time to connect.
         </motion.p>
+
+        <motion.div
+          className="font-[family-name:var(--font-montserrat)] text-white/70 text-sm text-center mb-10 leading-relaxed"
+          initial={noAnim ? false : { y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <p>{LOCATION_LINE}</p>
+          <p className="mt-2">
+            <a href={`tel:${PHONE_TEL}`} className="text-white hover:text-[#4A6FA5] transition-colors">
+              {PHONE_DISPLAY}
+            </a>
+            <span className="text-white/40"> · </span>
+            <a href={`mailto:${EMAIL_INFO}`} className="text-white hover:text-[#4A6FA5] transition-colors">
+              {EMAIL_INFO}
+            </a>
+          </p>
+        </motion.div>
 
         <ContactForm />
 

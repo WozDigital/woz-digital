@@ -1,0 +1,36 @@
+{
+  "redirects": [
+    {
+      "source": "/insights",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/insights/:path*",
+      "destination": "/blog/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/lets-talk",
+      "permanent": true
+    },
+    {
+      "source": "/advisory",
+      "destination": "/how-we-help",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "wozdigital.ai" }],
+      "destination": "https://wozdigital.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.wozdigital.ai" }],
+      "destination": "https://wozdigital.com/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | Woz Digital',
+export const metadata: Metadata = pageMetadata({
+  title: 'Terms of Service',
   description: 'Woz Digital terms of service for wozdigital.com.',
-};
+  path: '/terms',
+});
 
 const sections = [
   {

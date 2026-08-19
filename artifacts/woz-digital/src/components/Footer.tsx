@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import {
+  EMAIL_INFO,
+  LINKEDIN_COMPANY,
+  LOCATION_LINE,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+} from '@/data/site';
 
 export default function Footer() {
   return (
@@ -20,6 +27,25 @@ export default function Footer() {
             <p className="font-[family-name:var(--font-montserrat)] text-white/80 text-sm leading-relaxed max-w-[220px]">
               Your AI strategy partner from clarity to execution.
             </p>
+            <p className="font-[family-name:var(--font-montserrat)] text-white/70 text-sm leading-relaxed mt-4">
+              {LOCATION_LINE}
+            </p>
+            <p className="font-[family-name:var(--font-montserrat)] text-sm mt-2">
+              <a
+                href={`tel:${PHONE_TEL}`}
+                className="text-white/80 hover:text-white transition-colors duration-200"
+              >
+                {PHONE_DISPLAY}
+              </a>
+            </p>
+            <p className="font-[family-name:var(--font-montserrat)] text-sm mt-1">
+              <a
+                href={`mailto:${EMAIL_INFO}`}
+                className="text-white/80 hover:text-white transition-colors duration-200"
+              >
+                {EMAIL_INFO}
+              </a>
+            </p>
           </div>
 
           <div>
@@ -29,7 +55,7 @@ export default function Footer() {
             <nav className="flex flex-col gap-3">
               {[
                 { label: 'What We Believe', href: '/point-of-view' },
-                { label: 'How We Help', href: '/advisory' },
+                { label: 'How We Help', href: '/how-we-help' },
                 { label: 'Case Studies', href: '/case-studies' },
                 { label: 'About', href: '/about' },
                 { label: 'Blog', href: '/blog' },
@@ -66,7 +92,7 @@ export default function Footer() {
 
             <div className="flex items-center gap-4 mb-6">
               <a
-                href="https://www.linkedin.com/company/woz-digital/"
+                href={LINKEDIN_COMPANY}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:text-white hover:border-white/60 transition-all duration-200"

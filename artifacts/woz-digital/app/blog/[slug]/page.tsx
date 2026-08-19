@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { blogPosts, getBlogPost, getRelatedPosts, formatDate } from '@/data/blog-posts';
 import BlogPostCard from '@/components/BlogPostCard';
+import { pageMetadata } from '@/lib/metadata';
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -17,12 +18,17 @@ export async function generateMetadata({
   const post = getBlogPost(slug);
   if (!post) return { title: 'Post Not Found' };
 
-  return {
+  const meta = pageMetadata({
     title: post.title,
     description: post.excerpt,
+    path: `/blog/${post.slug}`,
+    type: 'article',
+  });
+
+  return {
+    ...meta,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      ...meta.openGraph,
       type: 'article',
       publishedTime: post.publishedDate,
     },

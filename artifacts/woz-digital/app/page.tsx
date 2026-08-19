@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeHero from '@/components/HomeHero';
+import { pageMetadata } from '@/lib/metadata';
 
 
 export const metadata: Metadata = {
-  title: 'Woz Digital | AI Strategy & Executive Advisory',
-  description:
-    'Woz Digital helps senior executives cut through AI noise and take decisive action. Premium AI strategy consulting and executive advisory.',
+  ...pageMetadata({
+    title: 'Woz Digital | AI Strategy & Executive Advisory',
+    description:
+      'Woz Digital helps senior executives cut through AI noise and take decisive action. Premium AI strategy consulting and executive advisory.',
+    path: '/',
+  }),
+  title: {
+    absolute: 'Woz Digital | AI Strategy & Executive Advisory',
+  },
 };
 
 function NetworkNodeBg({ opacity = 0.08 }: { opacity?: number }) {
@@ -287,7 +294,7 @@ export default function HomePage() {
 
           <div className="text-center mt-14 reveal-on-scroll" style={{ transitionDelay: '1200ms' }}>
             <Link
-              href="/advisory"
+              href="/how-we-help"
               className="font-[family-name:var(--font-montserrat)] text-sm font-medium text-[#4A6FA5] hover:text-[#001A57] transition-colors group"
             >
               See how we work{' '}
