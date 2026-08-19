@@ -80,7 +80,7 @@ export default function HomeHero() {
               style={{ animationDelay: '0.3s' }}
             >
               AI won&rsquo;t replace your people.
-            </span>
+            </span>{' '}
             <span
               className="text-[#4A6FA5] block hero-fade-in"
               style={{ animationDelay: '0.5s' }}

@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { blogPosts } from '@/data/blog-posts';
 import BlogPostCard from '@/components/BlogPostCard';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog | AI Strategy Insights',
   description:
     'Perspectives on AI strategy, adoption, and implementation from Woz Digital. Practical thinking for executives navigating the AI shift.',
-};
+  path: '/blog',
+});
 
 export default function BlogPage() {
   return (

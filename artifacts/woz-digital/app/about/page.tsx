@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BeamsBackground } from '@/components/ui/BeamsBackground';
+import { pageMetadata } from '@/lib/metadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
   description:
     'Woz Digital: who we are, what we believe, and why we founded a firm focused exclusively on executive-level AI strategy.',
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (
@@ -62,6 +64,9 @@ export default function AboutPage() {
                 </p>
                 <p className="reveal-on-scroll" style={{ transitionDelay: '200ms' }}>
                   Woz Digital exists to fix that gap. Not by building AI systems, but by helping the leaders responsible for these decisions think clearly about what to adopt, what to protect, and how to bring their people along for the ride.
+                </p>
+                <p className="reveal-on-scroll" style={{ transitionDelay: '300ms' }}>
+                  We&rsquo;re based in St. Louis, Missouri, and work with mid-market B2B companies from the St. Louis metro to clients nationwide.
                 </p>
               </div>
             </div>

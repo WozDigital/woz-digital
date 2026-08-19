@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPosts } from '@/data/blog-posts';
 import BlogPostCard from '@/components/BlogPostCard';
+import { pageMetadata } from '@/lib/metadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'What We Believe',
   description:
     "Woz Digital's perspective on AI strategy, executive decision-making, and the forces reshaping industries.",
-};
+  path: '/point-of-view',
+});
 
 function HeroNetworkSVG() {
   return (

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Woz Digital',
+import { pageMetadata } from '@/lib/metadata';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
   description: 'Woz Digital privacy policy. How we collect, use, and protect your information.',
-};
+  path: '/privacy',
+});
 
 const sections = [
   {

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FloatingPaths from '@/components/ui/FloatingPaths';
+import { pageMetadata } from '@/lib/metadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'How We Help',
   description:
     'The WOZ Approach: three phases of AI adoption from individual confidence to organization-wide transformation. Woz Digital works with executive leaders through every stage.',
-};
+  path: '/how-we-help',
+});
 
 function WarmUpIcon() {
   return (
